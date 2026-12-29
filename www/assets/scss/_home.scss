@@ -78,9 +78,6 @@
                             padding: 0 30px;
                         }
                         h1 {
-                            @media #{$laptopsmall} {
-                                margin-top: 400px;
-                            }
                             padding: 0;
                             font-size: 64px;
                             // font-family: $family_barlow_condensed;
@@ -166,11 +163,6 @@
     }
 }
 
-.network {
-    padding: 0px;
-    height: 0px;
-}
-
 .separator {
     background-color: transparent;
     .container {
@@ -192,7 +184,6 @@
 .us-section {
     background-color: $theme-color;
     padding: 200px 0 300px 0;
-    margin-top: -1px;
 
     @media #{$md} {
         padding: 50px 0 150px 0;
@@ -281,8 +272,6 @@
 .services-section {
     background-color: $theme-color2;
     padding: 200px 0 337px 0;
-    margin-top: -1px;
-
     @media #{$md} {
         padding: 50px 0 150px 0;
     }
@@ -483,8 +472,6 @@
 .works-section {
     background-color: $theme-color3;
     padding: 200px 0 350px 0;
-    margin-top: -1px;
-
     @media #{$md} {
         padding: 50px 0 150px 0;
     }
@@ -597,8 +584,6 @@
 .form-section {
     background-color: $theme-color4;
     padding: 200px 0 450px 0;
-    margin-top: -1px;
-
     @media #{$md} {
         padding: 50px 0 150px 0;
     }
@@ -806,8 +791,6 @@
 .contact-section {
     background-color: $theme-color;
     padding: 200px 0 350px 0;
-    margin-top: -1px;
-
     @media #{$medium_device} {
         padding: 200px 0 190px 0;
     }
@@ -1130,181 +1113,3 @@
         }
     }
 }
-
-/* Butons Share { */
-.social_content {
-    text-align: right;
-    width: 100%;
-    display: inline-block;
-    padding: 0;
-    margin-top: -65px;
-    .content_social {
-        height: 0px;
-        display: inline-block;
-        width: 1px;
-        position: absolute;
-        margin-top: -50px;
-        .social {
-            position: absolute;
-            z-index: 0;
-        }
-        .social-toggle {
-            background-position: -216px 0px;
-            z-index: 10;
-            position: absolute;
-            left: -41px;
-            &:hover {
-                background-position: -216px -31px !important;
-                z-index: 10;
-            }
-        }
-        .open {
-            width: 308px !important;
-        }
-        .circle-share {
-            margin: 0 auto;
-            width: 60px;
-            .text {
-                float: left;
-                width: 100%;
-                padding-top: 44%;
-                line-height: 1em;
-                margin-top: -0.5em;
-                text-align: center;
-                color: $primary;
-                .icon {
-                    font-size: 24px;
-                    color: #fff;
-                }
-            }
-            .circle {
-                width: 100%;
-                height: 0;
-                padding-bottom: 100%;
-                background: $primary;
-                -moz-border-radius: 50%;
-                -webkit-border-radius: 50%;
-                border-radius: 50%;
-                -moz-box-shadow: 0 0.0625em 0.1875em rgba(0, 0, 0, 0.12),
-                    0 0.0625em 0.125em rgba(0, 0, 0, 0.24);
-                -webkit-box-shadow: 0 0.0625em 0.1875em rgba(0, 0, 0, 0.12),
-                    0 0.0625em 0.125em rgba(0, 0, 0, 0.24);
-                box-shadow: 0 0.0625em 0.1875em rgba(0, 0, 0, 0.12),
-                    0 0.0625em 0.125em rgba(0, 0, 0, 0.24);
-            }
-        }
-        .social-buttons {
-            margin-top: 12px;
-            overflow: hidden;
-            position: absolute;
-            right: 40px;
-            transition: all 0.3s ease 0s;
-            width: 0;
-            z-index: 1;
-        }
-        .social-buttons-inner {
-            width: 300px;
-            height: 44px;
-        }
-        .button-square {
-            color: #fff;
-            cursor: pointer;
-            display: block;
-            float: left;
-            height: 40px;
-            width: 40px;
-            margin-left: 10px;
-            text-align: center;
-            text-decoration: none;
-            -webkit-transition: all 500ms ease;
-            -moz-transition: all 500ms ease;
-            -o-transition: all 500ms ease;
-            -ms-transition: all 500ms ease;
-            transition: all 500ms ease;
-            -webkit-filter: grayscale(100%);
-            filter: grayscale(100%);
-            &:hover {
-                -webkit-filter: grayscale(0%);
-                filter: grayscale(0%);
-            }
-        }
-        .circle-social {
-            margin: 0 auto;
-            width: 40px;
-            .text {
-                float: left;
-                width: 100%;
-                padding-top: 47%;
-                line-height: 1em;
-                margin-top: -0.5em;
-                text-align: center;
-                color: white;
-                .icon {
-                    font-size: 18px;
-                    color: #fff;
-                }
-            }
-            .circle {
-                width: 100%;
-                height: 0;
-                padding-bottom: 100%;
-                -moz-border-radius: 50%;
-                -webkit-border-radius: 50%;
-                border-radius: 50%;
-                -moz-box-shadow: 0 0.0625em 0.1875em rgba(0, 0, 0, 0.12),
-                    0 0.0625em 0.125em rgba(0, 0, 0, 0.24);
-                -webkit-box-shadow: 0 0.0625em 0.1875em rgba(0, 0, 0, 0.12),
-                    0 0.0625em 0.125em rgba(0, 0, 0, 0.24);
-                box-shadow: 0 0.0625em 0.1875em rgba(0, 0, 0, 0.12),
-                    0 0.0625em 0.125em rgba(0, 0, 0, 0.24);
-            }
-        }
-        .color-facebook {
-            background: #134aa5;
-        }
-
-        .color-twitter {
-            background: #009ee0;
-        }
-
-        .color-linkedin {
-            background: #004eff;
-        }
-
-        .color-behance {
-            background: #07587a;
-        }
-
-        .color-pinterest {
-            background: #ff0000;
-        }
-
-        .color-instagram {
-            background: #0083be;
-        }
-
-        .color-enterprise {
-            background: #4e73df;
-        }
-
-        .color-google-plus {
-            background: #db4437;
-        }
-
-        .color-whatsapp {
-            background: #01e675;
-        }
-    }
-}
-
-// .fixed-top {
-//     z-index: 10000;
-// }
-// .modal {
-//     z-index: 10053;
-// }
-// .modal-backdrop {
-//     z-index: 10052;
-// }
-
-/* } Butons Share */

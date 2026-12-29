@@ -1,0 +1,90 @@
+// @import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@200;400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap");
+
+// Font Family
+
+.quicksand-light {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+}
+.quicksand-regular {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+.quicksand-medium {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+}
+.quicksand-semibold {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+}
+
+.quicksand-bold {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+}
+
+$quicksand_family: "Quicksand", sans-serif;
+// @font-face {
+//     font-family: "Quicksand", sans-serif;
+//     src: url("../fonts/Quicksand/Quicksand-Light.eot");
+//     src: url("../fonts/Quicksand/Quicksand-Light.eot?#iefix") format("embedded-opentype"), url("../fonts/Quicksand/Quicksand-Light.svg#Quicksand-Light") format("svg"),
+//         url("../fonts/Quicksand/Quicksand-Light.ttf") format("truetype"), url("../fonts/Quicksand/Quicksand-Light.woff") format("woff"), url("../fonts/Quicksand/Quicksand-Light.woff2") format("woff2");
+//     font-optical-sizing: auto;
+//     font-weight: 300;
+//     font-style: light;
+// }
+
+// @font-face {
+//     font-family: "Quicksand", sans-serif;
+//     src: url("../fonts/Quicksand/Quicksand-Regular.eot");
+//     src: url("../fonts/Quicksand/Quicksand-Regular.eot?#iefix") format("embedded-opentype"), url("../fonts/Quicksand/Quicksand-Regular.svg#Quicksand-Regular") format("svg"),
+//         url("../fonts/Quicksand/Quicksand-Regular.ttf") format("truetype"), url("../fonts/Quicksand/Quicksand-Regular.woff") format("woff"),
+//         url("../fonts/Quicksand/Quicksand-Regular.woff2") format("woff2");
+//     font-optical-sizing: auto;
+//     font-weight: 400;
+//     font-style: regular;
+// }
+
+// @font-face {
+//     font-family: "Quicksand", sans-serif;
+//     src: url("../fonts/Quicksand/Quicksand-Medium.eot");
+//     src: url("../fonts/Quicksand/Quicksand-Medium.eot?#iefix") format("embedded-opentype"), url("../fonts/Quicksand/Quicksand-Medium.svg#Quicksand-Medium") format("svg"),
+//         url("../fonts/Quicksand/Quicksand-Medium.ttf") format("truetype"), url("../fonts/Quicksand/Quicksand-Medium.woff") format("woff"),
+//         url("../fonts/Quicksand/Quicksand-Medium.woff2") format("woff2");
+//     font-optical-sizing: auto;
+//     font-weight: 500;
+//     font-style: medium;
+// }
+
+// @font-face {
+//     font-family: "Quicksand", sans-serif;
+//     src: url("../fonts/Quicksand/Quicksand-SemiBold.eot");
+//     src: url("../fonts/Quicksand/Quicksand-SemiBold.eot?#iefix") format("embedded-opentype"), url("../fonts/Quicksand/Quicksand-SemiBold.svg#Quicksand-SemiBold") format("svg"),
+//         url("../fonts/Quicksand/Quicksand-SemiBold.ttf") format("truetype"), url("../fonts/Quicksand/Quicksand-SemiBold.woff") format("woff"),
+//         url("../fonts/Quicksand/Quicksand-SemiBold.woff2") format("woff2");
+//     font-optical-sizing: auto;
+//     font-weight: 600;
+//     font-style: semibold;
+// }
+
+// @font-face {
+//     font-family: "Quicksand", sans-serif;
+//     src: url("../fonts/Quicksand/Quicksand-Bold.eot");
+//     src: url("../fonts/Quicksand/Quicksand-Bold.eot?#iefix") format("embedded-opentype"), url("../fonts/Quicksand/Quicksand-Bold.svg#Quicksand-Bold") format("svg"),
+//         url("../fonts/Quicksand/Quicksand-Bold.ttf") format("truetype"), url("../fonts/Quicksand/Quicksand-Bold.woff") format("woff"), url("../fonts/Quicksand/Quicksand-Bold.woff2") format("woff2");
+//     font-optical-sizing: auto;
+//     font-weight: 700;
+//     font-style: bold;
+// }

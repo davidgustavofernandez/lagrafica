@@ -8,14 +8,14 @@ $_e = new ErrorHandler();
 # VARIABLES para el email
 #-----------------------------------------------------------------------
 $email_usuario = 'fernandezdg@gmail.com';
-$email_nombre = 'David Fernandez';
+$email_nombre = 'David G Fernandez';
 
 // $email_usuario = 'test@apsiadis.com.ar';
 // $email_nombre = 'Test tester';
 
 $email_subject = 'Email de muestra';
 $email_title = 'email de muestra';
-$email_url_to = 'developersba.com';
+$email_url_to = 'visioqt.com';
 $email_detail = 'detalle de muestra';
 
 #-----------------------------------------------------------------------
@@ -39,7 +39,7 @@ $mail = new PHPMailer();
 
 try {
     //Server settings
-    $mail->SMTPDebug = 0;                      // Enable verbose debug output
+    $mail->SMTPDebug = 2;                      // Enable verbose debug output
     $mail->isSMTP();                           // Send using SMTP
     $mail->Host       = SMTP_SERVER;           // Set the SMTP server to send through
     $mail->SMTPAuth   = SMTP_AUTHENTICATION;   // Enable SMTP authentication
@@ -61,7 +61,6 @@ try {
     // $mail->addAttachment('/tmp/image.jpg', 'new.jpg'); // Optional name
 
     // Content
-    $mail->CharSet = 'UTF-8';
     $mail->isHTML(true);                                  // Set email format to HTML
     $mail->Subject = $email_subject;
     $mail->Body    = $elbody;

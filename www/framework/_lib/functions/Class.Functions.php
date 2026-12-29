@@ -120,7 +120,7 @@ class Functions
   public function convertMicrotime($time)
   {
     list($usec, $sec) = explode(" ", $time);
-    return ((float)$usec + (float)$sec);
+    return ((float) $usec + (float) $sec);
   }
 
   public function _injection($chain, $filter = true)
@@ -220,7 +220,7 @@ class Functions
     for ($i = 1; $i <= $lopValor; $i++) {
       $ceroString = '0' . $ceroString;
     }
-    $retorno = (string)$ceroString . $valor;
+    $retorno = (string) $ceroString . $valor;
 
     return (string) $retorno;
   }
@@ -252,9 +252,9 @@ class Functions
     // If not specified the default length is 50
     $length = $length == NULL ? 50 : $length;
     // First we remove the html tags and then we cut the string
-    $stringDisplay = substr(strip_tags($string), 0, $length);
+    $stringDisplay = mb_substr(strip_tags($string ?? ''), 0, $length, "utf-8");
     // If the text is greater than the length, an ellipsis is added
-    if (strlen(strip_tags($string)) > $length) {
+    if (strlen(strip_tags($string ?? '')) > $length) {
       $stringDisplay .= $end;
     }
 
@@ -311,9 +311,9 @@ class Functions
    */
   public function escapeString($chain)
   {
-    if (get_magic_quotes_gpc() != 0) {
-      $chain = stripslashes($chain);
-    }
+    // if (get_magic_quotes_gpc() != 0) {
+    //   $chain = stripslashes($chain);
+    // }
     $connex = new mysqli(CONFIG_DB_HOST, CONFIG_DB_USER, CONFIG_DB_PASS, CONFIG_DB_NAME, CONFIG_DB_PORT) or trigger_error($connex->error($connex), E_USER_ERROR);
     $retorno = $connex->real_escape_string($chain);
     $connex->close();
@@ -458,6 +458,10 @@ class Functions
 
     return $retorno;
   }
+  public function new_format_price($number)
+  {
+    return number_format($number, 2, ',', '.');
+  }
 
   public function getYear($fecha)
   {
@@ -510,7 +514,7 @@ class Functions
   {
     $returned = array();
     foreach ($matriz as $section) {
-      if (!empty($section['id_setting_country_language']) && $section['id_setting_country_language'] == $lang && !empty($section['name']) &&  $section['name'] == $valor) {
+      if (!empty($section['id_setting_language']) && $section['id_setting_language'] == $lang && !empty($section['name']) && $section['name'] == $valor) {
         $returned = $section;
       }
     }
@@ -532,7 +536,7 @@ class Functions
     $leng_matriz = count($matriz) - 1;
     $returned = '';
     for ($i = 0; $i <= $leng_matriz; $i++) {
-      if ($matriz[$i]['name'] == $valor && $matriz[$i]['id_setting_country_language'] == $lang) {
+      if ($matriz[$i]['name'] == $valor && $matriz[$i]['id_setting_language'] == $lang) {
         $returned = $matriz[$i]['copy'];
         $returned = str_replace("[[[CONFIG_HOST_NAME_FRONTEND]]]", CONFIG_HOST_NAME_FRONTEND, $returned);
         $returned = str_replace("[[[CONFIG_NAME_SITE]]]", CONFIG_NAME_SITE, $returned);
@@ -551,7 +555,7 @@ class Functions
     $leng_matriz = count($matriz) - 1;
     $returned = '';
     for ($i = 0; $i <= $leng_matriz; $i++) {
-      if ($matriz[$i]['name'] == $valor && $matriz[$i]['id_setting_country_language'] == $lang) {
+      if ($matriz[$i]['name'] == $valor && $matriz[$i]['id_setting_language'] == $lang) {
         $returned = $matriz[$i]['copy'];
       }
     }
@@ -582,8 +586,8 @@ class Functions
 
   public function clean_string($chain)
   {
-    $chain = trim($chain);
-    $chain = strip_tags($chain);
+    $chain = strip_tags(trim($chain));
+    $chain = ($chain);
     return $chain;
   }
 
@@ -653,22 +657,27 @@ class Functions
    */
   public function getCustomUrl($friendly, $slug_parent, $slug, $canonical, $anchor, $section = '')
   {
-    $retorno = $slug_parent . '-' . $slug . '-' . $canonical . '-' . $anchor;
+    $retorno = '';
 
     if ($friendly == true) {
-      if (!empty($slug_parent) && !empty($slug) && empty($anchor)) { // YES: parent_slug - slug | NO: anchor
+      if (!empty($slug_parent) && !empty($slug) && empty($anchor)) // YES: parent_slug - slug | NO: anchor
+      {
         $retorno = CONFIG_HOST_NAME_FRONTEND . $slug_parent . '/' . $slug . '/';
-      } elseif (empty($slug_parent) && !empty($slug) && !empty($anchor)) { // YES: slug - anchor | NO: parent_slug
+      } elseif (empty($slug_parent) && !empty($slug) && !empty($anchor)) // YES: slug - anchor | NO: parent_slug
+      {
         $retorno = CONFIG_HOST_NAME_FRONTEND . $slug . '/' . $anchor;
-      } elseif (empty($slug_parent) && !empty($slug) && empty($anchor)) { // YES: slug | NO: parent_slug - anchor
+      } elseif (empty($slug_parent) && !empty($slug) && empty($anchor)) // YES: slug | NO: parent_slug - anchor
+      {
         $retorno = CONFIG_HOST_NAME_FRONTEND . $slug . '/';
-      } elseif (empty($slug_parent) && empty($slug) && !empty($anchor)) { // YES: anchor | NO: parent_slug - slug
+      } elseif (empty($slug_parent) && empty($slug) && !empty($anchor)) // YES: anchor | NO: parent_slug - slug
+      {
         if (!empty($section) && $section == 'index') {
           $retorno = $anchor;
         } else {
           $retorno = CONFIG_HOST_NAME_FRONTEND . $anchor;
         }
-      } else { // YES: | NO: parent_slug - slug - anchor
+      } else // YES: | NO: parent_slug - slug - anchor
+      {
         $retorno = CONFIG_HOST_NAME_FRONTEND;
       }
     } else if ($friendly == false) {
@@ -683,13 +692,13 @@ class Functions
     return (string) $retorno;
   }
 
-  public function getCustomUrls($path, $slug, $slug_parent, $url_canonical)
+  public function getCustomUrls($path, $slug, $slugs, $url_canonical)
   {
     $retorno = '';
 
     if (CONFIG_URL_FRIENDLY == true) {
-      if (!empty($path) && !empty($slug) && !empty($slug_parent)) {
-        $retorno = CONFIG_HOST_NAME_FRONTEND . $path . '/' . $slug . '/' . $slug_parent . '/';
+      if (!empty($path) && !empty($slug) && !empty($slugs)) {
+        $retorno = CONFIG_HOST_NAME_FRONTEND . $path . '/' . $slug . '/' . $slugs . '/';
       } elseif (!empty($path) && !empty($slug)) {
         $retorno = CONFIG_HOST_NAME_FRONTEND . $path . '/' . $slug . '/';
       } elseif (empty($path) && !empty($slug)) {
@@ -872,7 +881,7 @@ class Functions
       'action' => 'give',
       'query' => $scryptInCrypter,
       'public_key' => base64_encode(CRYPT_VAR_WEB_SERVICE),
-      'personal_key' => base64_encode('I3dnZ8lIEsCXr0jYfAmv')
+      'personal_key' => base64_encode(PERSONAL_API_TOKEN)
     );
 
     $curl->setUrl($webservices);
@@ -893,9 +902,9 @@ class Functions
   }
 
   /*
-  * this function removes a directory and its contents.
-  * use with careful, no undo!
-  */
+   * this function removes a directory and its contents.
+   * use with careful, no undo!
+   */
   public function rmdir_recursive($dir)
   {
     $files = scandir($dir);
@@ -918,7 +927,7 @@ class Functions
   {
     $encoding = mb_detect_encoding($txt, "ASCII,UTF-8,ISO-8859-1");
     if ($encoding == "UTF-8") {
-      $txt = utf8_decode($txt);
+      $txt = mb_convert_encoding($txt, 'ISO-8859-1', mb_detect_encoding($txt));
     }
     return $txt;
   }
@@ -927,7 +936,7 @@ class Functions
   {
     $encoding = mb_detect_encoding($txt, "ASCII,UTF-8,ISO-8859-1");
     if ($encoding == "ISO-8859-1") {
-      $txt = utf8_encode($txt);
+      $txt = mb_convert_encoding($txt, 'UTF-8', mb_list_encodings());
     }
     return $txt;
   }
@@ -936,9 +945,9 @@ class Functions
   {
     $encoding = mb_detect_encoding($txt, "ASCII,UTF-8,ISO-8859-1");
     if ($encoding == "ISO-8859-1") {
-      $txt = utf8_encode($txt);
+      $txt = mb_convert_encoding($txt, 'UTF-8', mb_list_encodings());
     } elseif ($encoding == "UTF-8") {
-      $txt = utf8_decode($txt);
+      $txt = mb_convert_encoding($txt, 'ISO-8859-1', mb_detect_encoding($txt));
     } elseif ($encoding == "ASCII") {
       $txt = $txt;
     }
@@ -1062,10 +1071,103 @@ class Functions
     }
 
     //Convert hexadec to rgb
-    $rgb =  array_map('hexdec', $hex);
+    $rgb = array_map('hexdec', $hex);
     $output = implode(",", $rgb);
 
     //Return rgb(a) color string
     return $output;
+  }
+  
+  function array_sort($array, $on, $order = SORT_ASC)
+  {
+    $new_array = array();
+    $sortable_array = array();
+
+    if (count($array) > 0) {
+      foreach ($array as $k => $v) {
+        if (is_array($v)) {
+          foreach ($v as $k2 => $v2) {
+            if ($k2 == $on) {
+              $sortable_array[$k] = $v2;
+            }
+          }
+        } else {
+          $sortable_array[$k] = $v;
+        }
+      }
+
+      switch ($order) {
+        case SORT_ASC:
+          asort($sortable_array);
+          break;
+        case SORT_DESC:
+          arsort($sortable_array);
+          break;
+      }
+
+      foreach ($sortable_array as $k => $v) {
+        $new_array[$k] = $array[$k];
+      }
+    }
+
+    return $new_array;
+  }
+
+  function printAsHtml($arreglo, $tabulate = 1)
+  {
+    $returned = '';
+    if (is_array($arreglo)) {
+      $returned .= '<span class="array">array </span>';
+      $returned .= '<span class="parenthesis">(</span>';
+      $returned .= '<br>';
+
+      foreach ($arreglo as $k => $v) {
+        // $returned .= '<span class="tabulate square-bracket">[</span>';
+        // if ($tabulate == 1) {
+        //   $returned .= '<span class="tabulate1 apostrophe">\'</span>';
+        // } else if ($tabulate == 2) {
+        //   $returned .= '<span class="tabulate2 apostrophe">\'</span>';
+        // } else if ($tabulate == 3) {
+        //   $returned .= '<span class="tabulate3 apostrophe">\'</span>';
+        // }
+        $returned .= '<span class="tabulate' . $tabulate . ' apostrophe">\'</span>';
+        $returned .= '<span class="varible">' . $this->clean_string($k) . '</span>';
+        $returned .= '<span class="apostrophe">\'</span>';
+        // $returned .= '<span class="square-bracket">]</span>';
+        $returned .= '<span class="equal-greater-than"> => </span>';
+
+        if (is_numeric($v)) {
+          $returned .= '<span class="number">' . $this->clean_string($v) . '</span>';
+          $returned .= ',<br>';
+        } else if (is_bool($v)) {
+          $returned .= '<span class="boolean">' . $this->clean_string($v) . '</span>';
+          $returned .= ',<br>';
+        } else if (is_string($v)) {
+          $returned .= '<span class="apostrophe">\'</span>';
+          $returned .= '<span class="string">' . $this->clean_string($v) . '</span>';
+          $returned .= '<span class="apostrophe">\'</span>';
+          $returned .= ',<br>';
+        } else if (is_array($v)) {
+          $returned .= $this->printAsHtml($v, $tabulate + 1);
+        } else {
+          $returned .= '<span class="apostrophe">\'\'</span>';
+          $returned .= ',<br>';
+        }
+      }
+      // if ($tabulate == 1) {
+      //   $returned .= '<span class="parenthesis">)</span>';
+      // } else {
+      //   $returned .= '<span class="tabulate2 parenthesis">)</span>,<br>';
+      // }
+      $returned .= '<span class="tabulate' . ($tabulate - 1) . ' parenthesis">)</span>,<br>';
+    }
+
+    return $returned;
+  }
+
+  public function isMobileDevice()
+  {
+    $user_agent = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '';
+    return preg_match("/(android|avantgo|blackberry|bolt|boost|cricket|docomo|fone|hiptop|mini|mobi|palm|phone|pie|tablet|up\.browser|up\.link|webos|wos)/i", $user_agent);
   }
 }

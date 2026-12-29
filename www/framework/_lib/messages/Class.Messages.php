@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Messages, System messages
  * 
@@ -12,7 +13,8 @@
  * @package {SMVC} Simple Model View Controller
  * @subpackage framework
  */
-class Messages{	
+class Messages
+{
   /**
    * Configuration values
    * @access private
@@ -23,14 +25,15 @@ class Messages{
    * Constructor sets up
    * @see __construct()
    */
-  public function __construct(){}
+  public function __construct() {}
   /**
    * setMessage function
    * Note: Function that is responsible for setting $_messages according to a given index
    * @uses $indice_1, String
    * @uses $indice_2, String
    */
-  public function setMessage($indice_1, $indice_2){
+  public function setMessage($indice_1, $indice_2)
+  {
     $message = array(
       'global' => array(
         // 2xx: Requests correct
@@ -122,7 +125,8 @@ class Messages{
       ),
       'view_dashboard' => array(
         'initial_title' => 'Seleccione una sección del menú para editar.',
-        'initial_title_detail' => '<h2>Seleccione una sección del menú para editar.</h2> <div class="separador"></div><p>Vaya al menú, en la sección "Administrador" encontrará la lista de secciones que puede administrar.<br>También puedes hacer clic en elUsuario y ver sus datos.<br>Para cerrar sesión puedes ir a la sección Usaurio y haga clic en la opción <a href="index.php?controller=login&amp;action=distroy" style="color:#22a1f0;;">cerrar sesión</a>.</p>', 'dashboard' => 'Dashboard',
+        'initial_title_detail' => '<h2>Seleccione una sección del menú para editar.</h2> <div class="separador"></div><p>Vaya al menú, en la sección "Administrador" encontrará la lista de secciones que puede administrar.<br>También puedes hacer clic en elUsuario y ver sus datos.<br>Para cerrar sesión puedes ir a la sección Usaurio y haga clic en la opción <a href="index.php?controller=login&amp;action=distroy" style="color:#22a1f0;;">cerrar sesión</a>.</p>',
+        'dashboard' => 'Dashboard',
         'section' => 'sección',
         'content_list' => '<i class="fa fa-list" aria-hidden="true"></i> Lista de contenido',
         'content_list_detail' => 'Desde aquí puede acceder a la lista de contenidos de la tabla. También puede editar, eliminar, cambiar el estado y más. ',
@@ -145,6 +149,7 @@ class Messages{
         'cancel' => 'Cancelar',
         'save' => 'Guardar',
         'search' => 'Buscar',
+        'prosess' => 'Procesar',
       ),
       'view_left_nav' => array(
         'dashboard' => '<i class="fa fa-tachometer"></i><span CLASS="nav-label">Dashboard</span>',
@@ -167,6 +172,7 @@ class Messages{
         'repository' => '<i class="fa fa-th-list" aria-hidden="true"></i> Reportes Listado </a>',
         'batch' => '<i class="fa fa-gear fa-fw" aria-hidden="true"></i> Crear Reportes</a>',
         'batchDeleteAll' => '<i class="fa fa-trash-o" aria-hidden="true"></i> Borrar Reportes</a>',
+        'batchStock' => '<i class="fa fa-cogs" aria-hidden="true"></i> Generar Stock</a>',
       ),
       'view_profile_nav' => array(
         'profile' => '<i class="fa fa-user fa-fw"></i> Perfil',
@@ -180,7 +186,7 @@ class Messages{
       ),
       'view_login' => array(
         'wellcome' => 'Bienvenido',
-        'login' => 'Iniciar sesión',
+        'login' => 'Ingresar',
         'forgot' => '¿Olvidó su contraseña?',
         'recover' => 'Recuperar',
         'message' => '<small>{SMVC} Simple Model View Controller</small>',
@@ -210,7 +216,7 @@ class Messages{
         'api_credentials_1' => 'A continuación se muestran las credenciales para poder consumir los servicios de la API.<br>',
         'api_credentials_2' => '\'public_Key\' y \'personal_key\' deben enviarse codificadas en codificación base 64 <br> <br>',
         'api_credentials_3' => 'Lista de entidades (Controladores) que la API puede consumir',
-        'api_credentials_4' => '<strong> Nota: </strong>\'Administrators\' requiere permisos especiales. <br> <strong> private_Key: </strong>' .CRYPT_VAR_WEB_SERVICE_KEY. '<br> <br>',
+        'api_credentials_4' => '<strong> Nota: </strong>\'Administrators\' requiere permisos especiales. <br> <strong> private_Key: </strong>' . CRYPT_VAR_WEB_SERVICE_KEY . '<br> <br>',
         'api_credentials_5' => 'Métodos predefinidos',
         'api_credentials_6' => '<ul><li>Lista</li><li>Listado paginado</li><li>Detalle</li><li>Insertar</li><li>Para actualizar</li><li>Eliminar</li></ul>',
         'api_credentials_7' => 'Ejemplos',
@@ -311,7 +317,10 @@ class Messages{
         '706' => 'Corroborar: <br/> Mensaje faltante',
         // 8xx errores perzonalizados
         '800' => 'Corroborar: <br/> Provincia'
-      )
+      ),
+      'comercios' => array(
+        'detalle' => 'Error en el detalle',
+      ),
     );
     $this->_message = isset($message[$indice_1][$indice_2]) ? $message[$indice_1][$indice_2] : 'Error 1001';
   }
@@ -322,7 +331,8 @@ class Messages{
    * @uses $indice_2, String
    * @return string
    */
-  public function getMessage($indice_1, $indice_2){
+  public function getMessage($indice_1, $indice_2)
+  {
     $this->setMessage($indice_1, $indice_2);
     return $this->_message;
   }
@@ -333,8 +343,9 @@ class Messages{
    * @uses $indice_2, String
    * @return string
    */
-  public function getPageMessage($txt_1='', $indice_1, $indice_2, $txt_2=''){
-    $html = utf8_encode($txt_1 . $this->getMessage($indice_1, $indice_2) . $txt_2);
+  public function getPageMessage($txt_1 = '', $indice_1, $indice_2, $txt_2 = '')
+  {
+    $html = mb_convert_encoding($txt_1 . $this->getMessage($indice_1, $indice_2) . $txt_2, 'UTF-8', mb_list_encodings());
     return $html;
   }
   /**
@@ -344,14 +355,15 @@ class Messages{
    * @uses $data, Array
    * @return string
    */
-  private function _parseTpl($filename, $data){
+  private function _parseTpl($filename, $data)
+  {
     $q = file_get_contents($filename);
-    foreach ($data as $key => $value){
-      if( is_array($value) ){
+    foreach ($data as $key => $value) {
+      if (is_array($value)) {
         print_r($value);
         die('Corroborar template de datos');
       }
-      $q = str_replace('{'.$key.'}', $value, $q);
+      $q = str_replace('{' . $key . '}', $value, $q);
     }
     return $q;
   }
@@ -362,7 +374,8 @@ class Messages{
    * @uses $indice_2, String
    * @return string
    */
-  public function getMessageEntites($indice_1, $indice_2){
+  public function getMessageEntites($indice_1, $indice_2)
+  {
     $this->setMessage($indice_1, $indice_2);
     //return htmlentities($this->_message);
     return $this->_message;
@@ -371,8 +384,8 @@ class Messages{
    * Destroyer erases the object when it is no longer used
    * @see __destruct()
    */
-  public function __destruct(){
+  public function __destruct()
+  {
     //unset($this); // Deprecate
   }
 }
-?>

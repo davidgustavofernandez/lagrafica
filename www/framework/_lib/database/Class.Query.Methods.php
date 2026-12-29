@@ -20,7 +20,8 @@ class QueryMethods extends Query
   private $_key = '';
   private $_fields_relation = array();
   private $_status = '';
-  private $_order = 'field_order';
+  private $_order = '';
+  private $_field_order = 'field_order';
   private $_sort = '';
   private $_fields = array();
   private $_field_applied = '';
@@ -49,8 +50,15 @@ class QueryMethods extends Query
   private $_search_off = array();
   private $_search_filters = array();
 
-  private $posteos_names = array();
-  private $posteos_values = array();
+  private $posteos_names;
+  private $posteos_values;
+
+  /**
+   * $_query_applied, scrypt SQL injected
+   * @access private
+   * @var array
+   */
+  private $_query_applied = '';
 
   public function setPager($paginador)
   {
@@ -200,13 +208,24 @@ class QueryMethods extends Query
   }
 
   /**
+   * setFieldOrder public function
+   * @uses $order, string
+   * Note: Field of a table to apply order
+   */
+  public function setFieldOrder($field_order = '')
+  {
+    $this->_field_order = $field_order;
+  }
+
+  /**
    * setSort public function
    * @uses $sort, string
    * Note: Function that receives the type of order to apply
    */
   public function setSort($sort = '')
   {
-    $this->_sort = $sort;
+    $sort = is_scalar($sort) ? strtoupper(trim((string) $sort)) : 'ASC';
+    $this->_sort = in_array($sort, array('ASC', 'DESC'), true) ? $sort : 'ASC';
   }
 
   /**
@@ -226,8 +245,8 @@ class QueryMethods extends Query
    */
   public function setDataUser($data_user)
   {
-    $this->_data_user     = $data_user;
-    $this->_data_user_id   = $data_user['id_user'];
+    $this->_data_user = $data_user;
+    $this->_data_user_id = $data_user['id_user'];
   }
   /**
    * setDataAdministrator public function
@@ -236,9 +255,9 @@ class QueryMethods extends Query
    */
   public function setDataAdministrator($data_user, $data_user_variable)
   {
-    $this->_data_user       = $data_user;
-    $this->_data_user_id     = $data_user['id_user'];
-    $this->_data_user_variable   = $data_user_variable;
+    $this->_data_user = $data_user;
+    $this->_data_user_id = $data_user['id_user'];
+    $this->_data_user_variable = $data_user_variable;
   }
 
   /**
@@ -314,6 +333,17 @@ class QueryMethods extends Query
   }
 
   /**
+   * state public function
+   * @uses $_query_applied, String
+   * @return $estado, String
+   * Note: This Function return the last query appied on BBDD.
+   */
+  public function getQueryApplied()
+  {
+    return $this->_query_applied;
+  }
+
+  /**
    * select public function
    * @uses $this->generateDatbaseTableField(), Function
    * @uses $this->validateDatbaseTableFields(), Function
@@ -352,103 +382,6 @@ class QueryMethods extends Query
 
         if (!empty($this->_status)) {
           $query .= (!empty($this->_status)) ? ' AND ' . $this->_status . '>=0 ' : ' ';
-        }
-
-        if (!empty($this->_search_filters)) {
-          $nameLength = count($this->_search_filters);
-          $nn = 0;
-          $query .= ' AND ';
-          foreach ($this->_search_filters as $k => $v) {
-            $sepa = $nn < ($nameLength - 1) ? ' AND ' : ' ';
-            $query .= $k . " = '" . $v . "'" . $sepa;
-            $nn = $nn + 1;
-          }
-        }
-
-        if (!empty($this->_order) && $_have_order == true) {
-          $query .= (!empty($this->_order)) ? ' ORDER BY ' . $this->_order . ' ' . $this->_sort . ' ' : ' ';
-        } else if (!empty($this->_key)) {
-          $query .= (!empty($this->_key)) ? ' ORDER BY ' . $this->_key . ' ' . $this->_sort . ' ' : ' ';
-        }
-
-        $queryTotal = $query;
-        // echo $queryTotal;
-        // exit();
-
-        if ($this->_pager == true) {
-          $pager_type = $this->_pager_type;
-          $pager_url = $this->_pager_url;
-          $pager_quantity = $this->_pager_quantity;
-          $pager_start = $this->_pager_page * $this->_pager_quantity;
-          $query .= " LIMIT $pager_start,$pager_quantity ";
-        }
-        $this->setQuery($query);
-        $record = $this->getQuery();
-        $estado = $this->getState();
-
-        if ($estado == 'impact') {
-          $this->setQuery($queryTotal);
-          $rec = $this->getQuery();
-          $est = $this->getState();
-
-          if ($est == 'impact') {
-            if (!empty($rec)) {
-              $this->setTotalRecords(count($rec));
-            }
-          }
-          return $record;
-        }
-      } else {
-        $query = 'SELECT * FROM ' . $this->_table;
-
-        if ($this->_pager == true) {
-          $pager_type = $this->_pager_type;
-          $pager_url = $this->_pager_url;
-          $pager_quantity = $this->_pager_quantity;
-          $pager_start = $this->_pager_page * $this->_pager_quantity;
-          $query .= " LIMIT $pager_start,$pager_quantity ";
-        }
-
-        $this->setQuery($query);
-        $record = $this->getQuery();
-        $estado = $this->getState();
-
-        if ($estado == 'impact') {
-          return $record;
-        }
-      }
-    } else {
-      $this->setState('error');
-    }
-  }
-
-  public function selectActive()
-  {
-    $this->generateDatbaseTableField();
-    $resultValidate = $this->validateDatbaseTableFields();
-
-    if ($resultValidate) {
-      if (!empty($this->_fields) && is_array($this->_fields)) {
-        $s = '';
-        $n = count($this->_fields);
-        $_have_order = false;
-
-        for ($i = 0; $i < $n; $i++) {
-          $s .= $i < ($n - 1) ? $this->_fields[$i] . ', ' : $this->_fields[$i];
-        }
-
-        if (in_array($this->_order, $this->_fields)) {
-          $_have_order = true;
-        }
-
-        $query = 'SELECT ' . $s . ' FROM ' . $this->_table . ' ';
-
-        if (!empty($this->_key)) {
-          $query .= (!empty($this->_key)) ? ' WHERE ' . $this->_key . '>=0 ' : ' ';
-        }
-
-        if (!empty($this->_status)) {
-          $query .= (!empty($this->_status)) ? ' AND ' . $this->_status . '>0 ' : ' ';
         }
 
         if (!empty($this->_search_filters)) {
@@ -726,8 +659,8 @@ class QueryMethods extends Query
 
           $n = $n + 1;
         }
-        // echo 'INSERT INTO '.$this->_table.' '.$finalSet ;
-        // exit();
+        //echo 'INSERT INTO ' . $this->_table . ' ' . $finalSet;
+        //exit();
         $this->setQuery('INSERT INTO ' . $this->_table . ' ' . $finalSet);
         $record = $this->setInsert();
         $estado = $this->getState();
@@ -968,7 +901,7 @@ class QueryMethods extends Query
           $n = $n + 1;
         }
 
-        // echo "UPDATE ".$this->_table." ".$finalSet." where ".$idAplicar."='".$idAplicarValue."' ";
+        // echo "UPDATE " . $this->_table . " " . $finalSet . " where " . $idAplicar . "='" . $idAplicarValue . "' ";
         // exit();
 
         $this->setQuery("UPDATE " . $this->_table . " " . $finalSet . " where " . $idAplicar . "='" . $idAplicarValue . "' ");
@@ -1101,12 +1034,12 @@ class QueryMethods extends Query
           }
         }
 
-        $query = "SELECT " . $this->_order . " FROM " . $this->_table . " WHERE " . $idAplicar . "='" . $idAplicarValue . "' ";
+        $query = "SELECT " . $this->_field_order . " FROM " . $this->_table . " WHERE " . $idAplicar . "='" . $idAplicarValue . "' ";
 
         $this->setQuery($query);
         $record = $this->getQuery();
         $estado = $this->getState();
-        $name_orden = $this->_order;
+        $name_orden = $this->_field_order;
         $old_order = $record['0']->$name_orden;
 
         switch ($direccion) {
@@ -1336,6 +1269,7 @@ class QueryMethods extends Query
         $this->setQuery($query);
         $record = $this->getQuery();
         $estado = $this->getState();
+        $this->_query_applied = $query;
 
         $record[] = $idAplicar; //CAMPO KEY primario
 
@@ -1481,7 +1415,7 @@ class QueryMethods extends Query
 
         $_have_order = false;
 
-        if (in_array($this->_order, $this->_fields)) {
+        if (in_array($this->_order, $this->_fields) || (!empty($this->_order) && $this->_order != 'field_order')) {
           $_have_order = true;
         }
 
@@ -1494,6 +1428,9 @@ class QueryMethods extends Query
         } else if (!empty($this->_key)) {
           $query .= (!empty($this->_key)) ? ' ORDER BY ' . $this->_key . ' ' . $this->_sort . ' ' : ' ';
         }
+
+        // echo $query;
+        // exit();
 
         $this->setQuery($query);
         $record = $this->getQuery();
@@ -1537,10 +1474,13 @@ class QueryMethods extends Query
   {
     $this->generateDatbaseTableField();
     $resultValidate = $this->validateDatbaseTableFields();
+
     $searching = false;
 
     if ($resultValidate) {
+
       if (!empty($this->_field_applied_array[0]) && !empty($this->_fields) && is_array($this->_fields) && !empty($this->_request) && is_array($this->_request)) {
+
         $this->posteos_names = array_keys($this->_request);
         $this->posteos_values = array_values($this->_request);
 
@@ -1650,11 +1590,11 @@ class QueryMethods extends Query
         if ($estado == 'impact') {
           return $record;
         } else {
-          $this->setState('error');
+          $this->setState('error impact');
         }
       }
     } else {
-      $this->setState('error');
+      $this->setState('error validate');
     }
   }
 
@@ -1719,6 +1659,17 @@ class QueryMethods extends Query
 
         if (!empty($this->_status)) {
           $query .= (!empty($this->_status)) ? ' and ' . $this->_status . '>=0 ' : ' ';
+        }
+
+        if (!empty($this->_search_filters)) {
+          $nameLength = count($this->_search_filters);
+          $nn = 0;
+          $query .= ' AND ';
+          foreach ($this->_search_filters as $k => $v) {
+            $sepa = $nn < ($nameLength - 1) ? ' AND ' : ' ';
+            $query .= $k . " = '" . $v . "'" . $sepa;
+            $nn = $nn + 1;
+          }
         }
 
         if (!empty($this->_order) && $_have_order == true) {
@@ -1816,7 +1767,7 @@ class QueryMethods extends Query
           $n = $n + 1;
         }
 
-        $query = "SELECT * FROM " . $this->_table . " where " . $stingWhere . " AND status='1' ";
+        $query = "SELECT * FROM " . $this->_table . " where " . $stingWhere . " AND status='1' LIMIT 0,10 ";
         // print_r($query);
         // exit();
 
@@ -1973,7 +1924,7 @@ class QueryMethods extends Query
           $stingFilter .= ' AND ';
         }
 
-        $stingWhere = '';
+        $stingWhere = '(';
         $namesArrayLength = count($this->_search_on);
         $n = 0;
         foreach ($this->_search_on as $key => $value) {
@@ -1981,6 +1932,7 @@ class QueryMethods extends Query
           $stingWhere .= $value . " like '%" . $search_value . "%'" . $separador;
           $n = $n + 1;
         }
+        $stingWhere .= ')';
 
         if (!empty($this->_search_off[0])) {
           $valueReturns = '';
@@ -2003,6 +1955,7 @@ class QueryMethods extends Query
         $this->setQuery($query);
         $record = $this->getQuery();
         $estado = $this->getState();
+        $this->_query_applied = $query;
 
         if ($estado == 'impact') {
           return $record;
@@ -2019,6 +1972,7 @@ class QueryMethods extends Query
     $this->setQuery($valor);
     $record = $this->getQuery();
     $estado = $this->getState();
+    $this->_query_applied = $valor;
 
     if ($estado == 'impact') {
       return $record;
@@ -2029,6 +1983,7 @@ class QueryMethods extends Query
     $this->setQuery($valor);
     $record = $this->setManyInjection();
     $estado = $this->getState();
+    $this->_query_applied = $valor;
 
     if ($estado == 'impact') {
       return $record;
@@ -2078,10 +2033,10 @@ class QueryMethods extends Query
       $pager_start = $this->_pager_page * $this->_pager_quantity;
       $query .= " LIMIT $pager_start,$pager_quantity ";
     }
-    /*
-    echo $query;
-    exit();
-    */
+
+    // echo $query;
+    // exit();
+
     $this->setQuery($query);
     $record = $this->getQuery();
     $estado = $this->getState();
@@ -2097,6 +2052,28 @@ class QueryMethods extends Query
       return $record;
     } else {
       $this->setState('error');
+    }
+  }
+  /**
+  ###TRATAR
+   * injectionDirect public function
+   * @uses $valor, String
+   * @uses $this->setQuery(), Function
+   * @uses $this->setInsert(), Function
+   * @uses $this->getState(), Function
+   * @return $estado, String
+   * Note: Function charged with applying Querys directly.
+   */
+  public function injectionDirect($valor)
+  {
+    $this->setQuery($valor);
+    $record = $this->setInjection();
+    $estado = $this->getState();
+
+    if ($estado == 'impact') {
+      return 'impact';
+    } else {
+      return $estado;
     }
   }
   /**
@@ -2139,6 +2116,8 @@ class QueryMethods extends Query
         }
 
         $query = "SELECT " . $theQuery['SELECT'] . " FROM  " . $theQuery['FROM'] . "  WHERE " . $idAplicar . "=" . $idAplicarValue . " " . $theQuery['AND'];
+        // echo $query;
+        // exit();
 
         $this->setQuery($query);
         $record = $this->getQuery();
@@ -2174,7 +2153,7 @@ class QueryMethods extends Query
 
     if (file_exists($path)) {
       $bbdd = unserialize(file_get_contents($path));
-      $bbdd_total_number = count(array_keys($bbdd));
+      // $bbdd_total_number = count(array_keys($bbdd));
       $bbdd_name = array_keys($bbdd);
 
       if (isset($bbdd)) {
@@ -2375,11 +2354,11 @@ class QueryMethods extends Query
           if (!empty($prefijo_databse[0]) && $prefijo_databse[0] . '_' == CONFIG_DB_PREFIX) {
             $this->_configDatabaseMethodsTablaNames[$tablas[$j]->Name] = true;
             $dato_tabla_comment = explode(';', $tablas[$j]->Comment);
-            $table_use_alias          = (!empty($dato_tabla_comment[0]) && $dato_tabla_comment[0] == 'false') ? false : true;
-            $table_rules              = (!empty($dato_tabla_comment[1]) && $dato_tabla_comment[1] == 'false') ? false : true;
-            $table_save_data_on_file  = (!empty($dato_tabla_comment[2]) && $dato_tabla_comment[2] == 'false') ? false : true;
-            $table_father_son         = empty($dato_tabla_comment[3]) ? false : $dato_tabla_comment[3];
-            $table_alias              = empty($dato_tabla_comment[4]) ? false : $dato_tabla_comment[4];
+            $table_use_alias = (!empty($dato_tabla_comment[0]) && $dato_tabla_comment[0] == 'false') ? false : true;
+            $table_rules = (!empty($dato_tabla_comment[1]) && $dato_tabla_comment[1] == 'false') ? false : true;
+            $table_save_data_on_file = (!empty($dato_tabla_comment[2]) && $dato_tabla_comment[2] == 'false') ? false : true;
+            $table_father_son = empty($dato_tabla_comment[3]) ? false : $dato_tabla_comment[3];
+            $table_alias = empty($dato_tabla_comment[4]) ? false : $dato_tabla_comment[4];
 
             if ($table_alias == false && $table_use_alias == false) {
               $table_alternate_name = ucwords(str_replace('_', '', $prefijo_databse[1]));
@@ -3010,8 +2989,8 @@ class QueryMethods extends Query
     //print_r($this->_data_user);
 
     if (!empty($fieldsArray) && is_array($fieldsArray)) {
-      $fieldsString     = '';
-      $fieldsStrinCount   = count($fieldsArray);
+      $fieldsString = '';
+      $fieldsStrinCount = count($fieldsArray);
       $fieldsStrinCounter = 0;
 
       foreach ($fieldsArray as $key => $value) {

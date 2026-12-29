@@ -1,4 +1,5 @@
 <?php
+
 /**
  * settingsModel, Model "base"
  *
@@ -8,7 +9,8 @@
  * @package {SMVC} Simple Model View Controller
  * @subpackage Controller
  */
-class settingsModel extends AppAbstractConnectInstance{
+class settingsModel extends AppAbstractConnectInstance
+{
     /**
      * $_table, name of the table to be used (it will be implemented as the name of the controller)
      * @access private
@@ -96,13 +98,13 @@ class settingsModel extends AppAbstractConnectInstance{
     /**
      * $_p, instance of Propagate
      * @access private
-     * @var string
+     * @var object
      */
     private $_p;
     /**
      * $_f, instance of Functions
      * @access private
-     * @var class
+     * @var object
      */
     private $_f;
     /**
@@ -161,7 +163,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $this->_p, Instance
      * Note: Set the propagate instance
      */
-    public function setPropagate($p){
+    public function setPropagate($p)
+    {
         $this->_p = $p;
     }
     /**
@@ -170,7 +173,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $this->_f, Instance
      * Note: Set the instance Functions
      */
-    public function setFunctions($f){
+    public function setFunctions($f)
+    {
         $this->_f = $f;
     }
     /**
@@ -178,7 +182,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $table, String
      * Note: Controller = name table
      */
-    public function setTable($table){
+    public function setTable($table)
+    {
         $this->_table = $table;
     }
     /**
@@ -186,7 +191,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $fields, Array
      * Note: Set of fields to use
      */
-    public function setFields($fields){
+    public function setFields($fields)
+    {
         $this->_fields = $fields;
     }
     /**
@@ -194,7 +200,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $field_applied, Array
      * Note: Set of specific field to use
      */
-    public function setFieldApplied($field_applied){
+    public function setFieldApplied($field_applied)
+    {
         $this->_field_applied = $field_applied;
     }
     /**
@@ -202,7 +209,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $field_applied_array, Array
      * Note: Set of specific fields to use
      */
-    public function setFieldAppliedArray($field_applied_array){
+    public function setFieldAppliedArray($field_applied_array)
+    {
         $this->_field_applied_array = (array)$field_applied_array;
     }
     /**
@@ -210,7 +218,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses valor, Variable
      * Note: setPager, indicates if pager applies
      */
-    public function setPager($pager=false){
+    public function setPager($pager = false)
+    {
         $this->_pager = $pager;
     }
     /**
@@ -218,7 +227,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $pager_quantity, number
      * Note: Amount per page
      */
-    public function setPagerQuantity($pager_quantity){
+    public function setPagerQuantity($pager_quantity)
+    {
         $this->_pager_quantity = $pager_quantity;
     }
     /**
@@ -226,7 +236,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $pager_page, number
      * Note: Actual page
      */
-    public function setPagerPage($pager_page){
+    public function setPagerPage($pager_page)
+    {
         $this->_pager_page = $pager_page;
     }
     /**
@@ -234,23 +245,26 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $key, number
      * Note: Primary KEY of the table
      */
-    public function setKey($key=''){
-        $this->_key = $key;	
+    public function setKey($key = '')
+    {
+        $this->_key = $key;
     }
     /**
      * setRelationKey public function
      * @uses $fields_relation, array
      * Note: Fields Key Relation, Secondary Relations of a Table
      */
-    public function setRelationKey($fields_relation=''){
-        $this->_fields_relation = $fields_relation;	
+    public function setRelationKey($fields_relation = '')
+    {
+        $this->_fields_relation = $fields_relation;
     }
     /**
      * setStatus public function
      * @uses $status, number
      * Note: Status field of a table (logical deletion applied)
      */
-    public function setStatus($status=''){
+    public function setStatus($status = '')
+    {
         $this->_status = $status;
     }
     /**
@@ -258,7 +272,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $order, string
      * Note: Field of a table to apply order
      */
-    public function setOrder($order=''){
+    public function setOrder($order = '')
+    {
         $this->_order = $order;
     }
     /**
@@ -266,7 +281,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $sort, string
      * Note: Order ASC DESC to apply in consultations
      */
-    public function setSort($sort=''){
+    public function setSort($sort = '')
+    {
         $this->_sort = $sort;
     }
     /**
@@ -274,7 +290,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $rules, string
      * Note: Set of rules / exceptions to apply
      */
-    public function setRules($rules){
+    public function setRules($rules)
+    {
         $this->_rules = $rules;
     }
     /**
@@ -282,7 +299,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $fields, Array
      * Note: Generate a physical file with all the information (JSON into media/_data/controller.php)
      */
-    public function setSaveOnFile($variable){
+    public function setSaveOnFile($variable)
+    {
         $this->_save_data_on_file = $variable;
     }
     /**
@@ -290,7 +308,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $data_admin, array
      * Note: set the data of the logged in user
      */
-    public function setDataUser($data_admin){
+    public function setDataUser($data_admin)
+    {
         $this->_data_admin = $data_admin;
     }
     /**
@@ -298,15 +317,17 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $_total_records, String
      * Note: Quantity of records, loaded after a select type query.
      */
-    private function setTotalRecords($total_records=0){
-        $this->_total_records = $total_records;	
+    private function setTotalRecords($total_records = 0)
+    {
+        $this->_total_records = $total_records;
     }
     /**
      * setSearchOn public function
      * @uses $search_on, String
      * Note: Matrix with fields where the search is applied
      */
-    public function setSearchOn($search_on){
+    public function setSearchOn($search_on)
+    {
         $this->_search_on = $search_on;
     }
     /**
@@ -314,16 +335,18 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $search_filters, String
      * Note: Array of fields and value, to be applied 
      */
-    public function setSearchFilters($search_filters){
+    public function setSearchFilters($search_filters)
+    {
         $this->_search_filters = $search_filters;
     }
     /**
      * setParamFilter public function
      * @uses $_params_filter, String
      * Note: Function that seta array with fields to be omitted in the insert.
-    */
-    public function setParamFilter($params_filter){
-        $this->_params_filter = $params_filter;	
+     */
+    public function setParamFilter($params_filter)
+    {
+        $this->_params_filter = $params_filter;
     }
     /**
      * getCrypter public function
@@ -331,7 +354,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses Crypt(), Class
      * Note: Instance of Crypt, class that handles the encryption of the values saved in session
      */
-    public function getCrypter(){
+    public function getCrypter()
+    {
         $path = dirname(__FILE__) . '/../_lib/crypt/Class.Crypt.php';
         require_once($path);
         $this->_crypter = new Crypt();
@@ -341,8 +365,9 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses $_total_records, String
      * Note: Returns the number of records after a consultation
      */
-    public function getTotalRecords(){
-        return $this->_total_records;	
+    public function getTotalRecords()
+    {
+        return $this->_total_records;
     }
     /**
      * getStructureDatabase public function
@@ -356,32 +381,34 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses CONFIG_DB_NAME, Constant
      * Note: Returns the structure of the database is the most important of the implementation of scaffolding. Everything related to the structure and meta data to solve the different views etc. etc. are inherited from the array $structure_bbddv
      */
-    public function getStructureDatabase(){
+    public function getStructureDatabase()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
 
-        $path = dirname(__FILE__).'/../_lib/database/structure/data.inc';
+        $path = dirname(__FILE__) . '/../_lib/database/structure/data.inc';
 
         // Is the bbdd cached?
-        if(file_exists($path)){
-          $estructura_bbdd = unserialize(file_get_contents($path));
-          // Exist
-          if( !array_key_exists(CONFIG_DB_NAME, $estructura_bbdd) ){
-            // The Database does not match the one in the cache. Delete the cache database
-            $estructura_bbdd = $cl->getDatabaseDump(true);
-          }
-        }else{ 
+        if (file_exists($path)) {
+            $estructura_bbdd = unserialize(file_get_contents($path));
+            // Exist
+            if (!array_key_exists(CONFIG_DB_NAME, $estructura_bbdd)) {
+                // The Database does not match the one in the cache. Delete the cache database
+                $estructura_bbdd = $cl->getDatabaseDump(true);
+            }
+        } else {
             // NO exist;
             $estructura_bbdd = $cl->getDatabaseDump(true);
         }
-        
+
         return $estructura_bbdd;
     }
     /**
      * getRecordsPaged public function
      * Note: Return array with list of record sets, filtering and paging
      */
-    public function getRecordsPaged(){
+    public function getRecordsPaged()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -399,9 +426,9 @@ class settingsModel extends AppAbstractConnectInstance{
         $estadoSelect = $cl->state();
         $this->setTotalRecords($cl->getTotalRecords());
 
-        if($estadoSelect=='impact'){
+        if ($estadoSelect == 'impact') {
             return $resultSelect;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -409,7 +436,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * getRecordsAll public function
      * Note: Returns an array with the list of record sets, without paging. Use to know the amount of record resulting from a select.
      */
-    public function getRecordsAll(){
+    public function getRecordsAll()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -425,7 +453,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * getActivate public function
      * Note: Changes the "logical" state of a row in the Database. Use to change the state of the active field (status=0/1)
      */
-    public function getActivate(){
+    public function getActivate()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -435,10 +464,10 @@ class settingsModel extends AppAbstractConnectInstance{
         $cl->setRequest($_GET);
         $cl->setFieldApplied($this->_field_applied);
         $resultActivate = $cl->activate();
-        
-        if($resultActivate=='impact'){
+
+        if ($resultActivate == 'impact') {
             return $resultActivate;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -446,7 +475,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * getDelete public function
      * Note: Applies a "logical" deletion of a row in the data base. Use to delete (status=-1)
      */
-    public function getDelete(){
+    public function getDelete()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -458,9 +488,9 @@ class settingsModel extends AppAbstractConnectInstance{
         //$cl->setRules($this->_rules);
         $resultDelete = $cl->delete();
 
-        if($resultDelete=='impact'){
+        if ($resultDelete == 'impact') {
             return $resultDelete;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -468,7 +498,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * getEdit public function
      * Note: Array with the fields that the view will present as a form. Use to obtain record set to edit
      */
-    public function getEdit(){
+    public function getEdit()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -480,17 +511,17 @@ class settingsModel extends AppAbstractConnectInstance{
         //$cl->setFieldApplied($this->_field_applied);
         $resultSingle = $cl->selectSingle();
 
-        if(!empty($resultSingle[0]->password)){
-            $crypt_text = $this->_table==CONFIG_DB_PREFIX.'users' ? CRYPT_VAR_USERS : CRYPT_VAR;
+        if (!empty($resultSingle[0]->password)) {
+            $crypt_text = $this->_table == CONFIG_DB_PREFIX . 'users' ? CRYPT_VAR_USERS : CRYPT_VAR;
             $this->getCrypter();
             $this->_crypter->setKey($crypt_text);
             $deCrypter = $this->_crypter->getDecrypt($resultSingle[0]->password);
-            $resultSingle[0]->password = $deCrypter; 
+            $resultSingle[0]->password = $deCrypter;
         }
 
-        if($resultSingle!='error'){
+        if ($resultSingle != 'error') {
             return $resultSingle;
-        }else{
+        } else {
             return 'error1';
         }
     }
@@ -498,18 +529,19 @@ class settingsModel extends AppAbstractConnectInstance{
      * getTalos01 public function
      * Note: It treats the data of a query of type ID and inserts the data, in addition it treats data passed by GET, POST and REQUEST. It deals with the data posted. Use to Insert.
      */
-    public function getTalos01(){
+    public function getTalos01()
+    {
         # Aplicamos spread() 
-        $_GET['id_user'] = $this->_p->spread('get','id_user',0);
-        $_POST['id_user'] = $this->_p->spread('post','id_user',0);
-        $_REQUEST['id_user'] = $this->_p->spread('request','id_user',0);
+        $_GET['id_user'] = $this->_p->spread('get', 'id_user', 0);
+        $_POST['id_user'] = $this->_p->spread('post', 'id_user', 0);
+        $_REQUEST['id_user'] = $this->_p->spread('request', 'id_user', 0);
 
-        if(!empty($_GET['id_user'])){
+        if (!empty($_GET['id_user'])) {
             $theIdUsuario = $_GET['id_user'];
-        }elseif(!empty($_POST['id_user'])){
+        } elseif (!empty($_POST['id_user'])) {
             $theIdUsuario = $_POST['id_user'];
-        }elseif(!empty($_REQUEST['id_user'])){
-            $theIdUsuario = $_REQUEST['id_user']; 
+        } elseif (!empty($_REQUEST['id_user'])) {
+            $theIdUsuario = $_REQUEST['id_user'];
         }
 
         $cl = new QueryMethods();
@@ -521,9 +553,9 @@ class settingsModel extends AppAbstractConnectInstance{
         $cl->setRules($this->_rules);
         $resultInsertar = $cl->insert();
 
-        if($resultInsertar!='error'){
+        if ($resultInsertar != 'error') {
             return $resultInsertar;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -531,18 +563,19 @@ class settingsModel extends AppAbstractConnectInstance{
      * getTalos02 public function
      * Note: Array with the fields that the view will present as a form. Use for Updates.
      */
-    public function getTalos02(){
+    public function getTalos02()
+    {
         # Aplicamos spread() 
-        $_GET['id_user'] = $this->_p->spread('get','id_user',0);
-        $_POST['id_user'] = $this->_p->spread('post','id_user',0);
-        $_REQUEST['id_user'] = $this->_p->spread('request','id_user',0);
+        $_GET['id_user'] = $this->_p->spread('get', 'id_user', 0);
+        $_POST['id_user'] = $this->_p->spread('post', 'id_user', 0);
+        $_REQUEST['id_user'] = $this->_p->spread('request', 'id_user', 0);
 
-        if(!empty($_GET['id_user'])){ 
+        if (!empty($_GET['id_user'])) {
             $theIdUsuario = $_GET['id_user'];
-        }elseif(!empty($_POST['id_user'])){
+        } elseif (!empty($_POST['id_user'])) {
             $theIdUsuario = $_POST['id_user'];
-        }elseif(!empty($_REQUEST['id_user'])){
-            $theIdUsuario = $_REQUEST['id_user']; 
+        } elseif (!empty($_REQUEST['id_user'])) {
+            $theIdUsuario = $_REQUEST['id_user'];
         }
         // print_r($_REQUEST);
         // exit();
@@ -558,9 +591,9 @@ class settingsModel extends AppAbstractConnectInstance{
 
         $resultUpdate = $cl->update();
 
-        if($resultUpdate!='error'){
+        if ($resultUpdate != 'error') {
             return $resultUpdate;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -568,7 +601,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * getDisposition public function
      * Note: Apply an index change on the ORDER field of the table, Use to change the state of the order
      */
-    public function getDisposition(){
+    public function getDisposition()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -580,9 +614,9 @@ class settingsModel extends AppAbstractConnectInstance{
         $cl->setFieldApplied($this->_field_applied);
         $result = $cl->disposition();
 
-        if($result=='impact'){
+        if ($result == 'impact') {
             return $result;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -590,7 +624,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * getFilterPaged public function
      * Note: Obtain a list of record sets filtered and paginated. Use to Filter
      */
-    public function getFilterPaged(){
+    public function getFilterPaged()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -602,7 +637,7 @@ class settingsModel extends AppAbstractConnectInstance{
         $cl->setRequest($_GET);
         $cl->setFieldAppliedArray($this->_field_applied_array);
 
-        if($this->_pager){
+        if ($this->_pager) {
             $cl->setPager($this->_pager);
             $cl->setPagerQuantity($this->_pager_quantity);
             $cl->setPagerPage($this->_pager_page);
@@ -612,9 +647,9 @@ class settingsModel extends AppAbstractConnectInstance{
         $estadoFilter = $cl->state();
         $this->setTotalRecords($cl->getTotalRecords());
 
-        if($estadoFilter=='impact'){
+        if ($estadoFilter == 'impact') {
             return $resultFilter;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -622,7 +657,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * getExport public function
      * Note: It obtains a list of record sets so that the view can generate the download of them in XLS format. Use to export data in .xls format
      */
-    public function getExport(){
+    public function getExport()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -637,17 +673,18 @@ class settingsModel extends AppAbstractConnectInstance{
 
         $this->setTotalRecords($cl->getTotalRecords());
 
-        if($estadoSelect=='impact'){
+        if ($estadoSelect == 'impact') {
             return $resultExport;
-        }else{
+        } else {
             return 'error';
-        }        
+        }
     }
     /**
      * getPreview public function
      * Note: Get the detail of record sets so that the view can only show them. Use to show content
      */
-    public function getPreview(){
+    public function getPreview()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -657,9 +694,9 @@ class settingsModel extends AppAbstractConnectInstance{
         $cl->setRequest($_GET);
         $resultSingle = $cl->selectSingle();
 
-        if($resultSingle!='error'){
+        if ($resultSingle != 'error') {
             return $resultSingle;
-        }else{
+        } else {
             return 'error1';
         }
     }
@@ -667,7 +704,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * getDuplicate public function
      * Note: Duplicate a record in a table given an ID. Use for Duplicate
      */
-    public function getDuplicate(){
+    public function getDuplicate()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -680,9 +718,9 @@ class settingsModel extends AppAbstractConnectInstance{
         //$cl->setRules($this->_rules);
         $resultDuplicate = $cl->duplicate();
 
-        if($resultDuplicate=='impact'){
+        if ($resultDuplicate == 'impact') {
             return $resultDuplicate;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -690,7 +728,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * getRecordsPagedAjax public function
      * Note: Return array with list of record sets, filtering and paging
      */
-    public function getRecordsPagedAjax(){
+    public function getRecordsPagedAjax()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -708,9 +747,9 @@ class settingsModel extends AppAbstractConnectInstance{
         $estadoSelect = $cl->state();
         $this->setTotalRecords($cl->getTotalRecords());
 
-        if($estadoSelect=='impact'){
+        if ($estadoSelect == 'impact') {
             return $resultSelect;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -719,7 +758,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * getRecordsPagedAjaxFull public function
      * Note: Return array with list of record sets, filtering and paging
      */
-    public function getRecordsPagedAjaxFull(){
+    public function getRecordsPagedAjaxFull()
+    {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
         $cl->setTable($this->_table);
@@ -731,7 +771,7 @@ class settingsModel extends AppAbstractConnectInstance{
         $cl->setRequest($_GET);
         $cl->setFieldAppliedArray($this->_field_applied_array);
 
-        if($this->_pager){
+        if ($this->_pager) {
             $cl->setPager($this->_pager);
             $cl->setPagerQuantity($this->_pager_quantity);
             $cl->setPagerPage($this->_pager_page);
@@ -741,9 +781,9 @@ class settingsModel extends AppAbstractConnectInstance{
         $estadoSelect = $cl->state();
         $this->setTotalRecords($cl->getTotalRecords());
 
-        if($estadoSelect=='impact'){
+        if ($estadoSelect == 'impact') {
             return $resultSelect;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -756,79 +796,80 @@ class settingsModel extends AppAbstractConnectInstance{
      * @uses dirname(), Function
      * Note: Generates physical file of the database.
      */
-    public function reloadDatabase(){
-      $returned = '';
-      $cl = new QueryMethods();
-      $cl->setConn($this->_conn);
-      $path = dirname(__FILE__).'/../_lib/database/structure/data.inc';
-      // echo $path;
-      $database_size = number_format( filesize( $path )/1024 ,2).' Kb <br>';
-      $returned .= "The last modification of data.inc was: " . date(DATETIME_FORMAT, filemtime($path)) . " <br> With a weight of: " . $database_size;
-      # Actualize
-      $estructura_bbdd = $cl->getDatabaseDump(true,true,true);
-      $database_size = number_format( filesize( $path )/1024 ,2).' Kb <br>';
-      $returned .= "Current modification of data.inc: " . date(DATETIME_FORMAT, filemtime($path)) . " <br> With a weight of: " . $database_size;
+    public function reloadDatabase()
+    {
+        $returned = '';
+        $cl = new QueryMethods();
+        $cl->setConn($this->_conn);
+        $path = dirname(__FILE__) . '/../_lib/database/structure/data.inc';
+        // echo $path;
+        $database_size = number_format(filesize($path) / 1024, 2) . ' Kb <br>';
+        $returned .= "The last modification of data.inc was: " . date(DATETIME_FORMAT, filemtime($path)) . " <br> With a weight of: " . $database_size;
+        # Actualize
+        $estructura_bbdd = $cl->getDatabaseDump(true, true, true);
+        $database_size = number_format(filesize($path) / 1024, 2) . ' Kb <br>';
+        $returned .= "Current modification of data.inc: " . date(DATETIME_FORMAT, filemtime($path)) . " <br> With a weight of: " . $database_size;
 
-      return $returned;
+        return $returned;
     }
     /**
-    * getMakeFile public function
+     * getMakeFile public function
      * Note: Generates an Object with the records of the table that is physically saved. Use to generate physical object
-    */
-    public function getMakeFile(){
-        if($this->_save_data_on_file==true){
-            if(in_array('field_order',$this->_fields)){
-                $data_table = $this->getInjection("SELECT * FROM ".$this->_table." WHERE status='1' or status='3' order by field_order asc");
-            }else if($this->_table==CONFIG_DB_PREFIX.'paises'){
-                $data_table = $this->getInjection("SELECT * FROM ".$this->_table." WHERE status='1' or status='3' order by name asc");
-            }else{
-                if($this->_table==CONFIG_DB_PREFIX.'administrators'){
-                    $data_table = $this->getInjection("SELECT id_administrator, api_token, access_api FROM ".$this->_table." WHERE status='1' or status='3'");
-                }else{
-                    $data_table = $this->getInjection("SELECT * FROM ".$this->_table." WHERE status='1' or status='3'");
+     */
+    public function getMakeFile()
+    {
+        if ($this->_save_data_on_file == true) {
+            if (in_array('field_order', $this->_fields)) {
+                $data_table = $this->getInjection("SELECT * FROM " . $this->_table . " WHERE status='1' or status='3' order by field_order asc");
+            } else if ($this->_table == CONFIG_DB_PREFIX . 'paises') {
+                $data_table = $this->getInjection("SELECT * FROM " . $this->_table . " WHERE status='1' or status='3' order by name asc");
+            } else {
+                if ($this->_table == CONFIG_DB_PREFIX . 'administrators') {
+                    $data_table = $this->getInjection("SELECT id_administrator, api_token, access_api FROM " . $this->_table . " WHERE status='1' or status='3'");
+                } else {
+                    $data_table = $this->getInjection("SELECT * FROM " . $this->_table . " WHERE status='1' or status='3'");
                 }
             }
 
-            if(!empty($data_table)){
-                if($this->_table!=CONFIG_DB_PREFIX.'administrators' && $this->_table!=CONFIG_DB_PREFIX.'users'){
+            if (!empty($data_table)) {
+                if ($this->_table != CONFIG_DB_PREFIX . 'administrators' && $this->_table != CONFIG_DB_PREFIX . 'users') {
                     $data_table_encode = json_encode($data_table);
                     $data_table_decode = json_decode($data_table_encode, true);
 
-                    $path = dirname(__FILE__).'/../../material/_data/'.$this->_table.'.inc';
+                    $path = dirname(__FILE__) . '/../../material/_data/' . $this->_table . '.inc';
 
-                    if(file_exists($path)){
+                    if (file_exists($path)) {
                         @unlink($path);
                     }
 
-                    $dump_fp = fopen($path,"w");
+                    $dump_fp = fopen($path, "w");
 
-                    if($dump_fp != false){
+                    if ($dump_fp != false) {
                         fwrite($dump_fp, serialize($data_table_decode));
                         fclose($dump_fp);
                     }
                 }
-                if($this->_table==CONFIG_DB_PREFIX.'administrators')
-                {
+                if ($this->_table == CONFIG_DB_PREFIX . 'administrators') {
                     $data_table_encode = json_encode($data_table);
                     $data_table_decode = json_decode($data_table_encode, true);
                     $data_table_encypt = array();
 
-                    foreach($data_table_decode as $k=>$v){
+                    foreach ($data_table_decode as $k => $v) {
                         $indice = $k;
                         $data_table_encypt[$indice]['ia'] = $v['id_administrator'];
                         $data_table_encypt[$indice]['at'] = $v['api_token'];
                         $data_table_encypt[$indice]['aa'] = $v['access_api'];
                     }
 
-                    $path = dirname(__FILE__).'/../../material/_data/'.CONFIG_DB_PREFIX.'oauth.inc';
+                    $path = dirname(__FILE__) . '/../../material/_data/' . CONFIG_DB_PREFIX . 'oauth.inc';
 
-                    if(file_exists($path)){
+                    if (file_exists($path)) {
                         @unlink($path);
                     }
 
-                    $dump_fp = fopen($path,"w");
+                    $dump_fp = fopen($path, "w");
 
-                    if($dump_fp != false){
+                    if ($dump_fp != false) {
                         fwrite($dump_fp, serialize($data_table_encypt));
                         fclose($dump_fp);
                     }
@@ -852,18 +893,19 @@ class settingsModel extends AppAbstractConnectInstance{
         }
     }
     /**
-    * getInjection public function
+     * getInjection public function
      * Note: Inject a query directly into the database. Use to inject code directly
-    */
-    public function getInjection($query){
-        if(!empty($query)){
+     */
+    public function getInjection($query)
+    {
+        if (!empty($query)) {
             $cl = new QueryMethods();
             $cl->setConn($this->_conn);
             $resultSelect = $cl->injection($query);
             $estadoSelect = $cl->state();
 
             return $resultSelect;
-        }else{
+        } else {
             return 'error';
         }
     }
@@ -873,8 +915,8 @@ class settingsModel extends AppAbstractConnectInstance{
      * Note: Clears the object when it is no longer used
      * @see __destruct()
      */
-    public function __destruct(){
+    public function __destruct()
+    {
         //unset($this);
     }
 }
-?>

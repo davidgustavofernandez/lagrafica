@@ -111,7 +111,8 @@ if ($action == 'contact') {
   $tracking_accion = 'Contacto - Nuevo';
   require_once(dirname(__FILE__) . '/_common_tracking.php');
 
-  if (!preg_match("/^(?:(?:00)?(549|595)?)?0?(?:(11|9)|[2368]\d)(?:(?=\d{0,2}15)\d{2})??\d{8}$/", $cell_phone)) {
+  // if (!preg_match("/^(?:(?:00)?(549|595)?)?0?(?:(11|9)|[2368]\d)(?:(?=\d{0,2}15)\d{2})??\d{8}$/", $cell_phone)) {
+  if (!preg_match('/\A[0-9]+\z/', $cell_phone)) {
     $data = array(
       'error' => true,
       'code' => '01',
@@ -184,10 +185,10 @@ if ($action == 'contact') {
         'newsletter' => $newsletter,
         'terms_and_conditions' => $terms_and_conditions,
 
-        'date' => $_f->date_decode(date('Y-m-d h:i:s'), TIME_ZONE, DATETIME_FORMAT),
-        'modified' => $_f->date_decode(date('Y-m-d h:i:s'), TIME_ZONE, DATETIME_FORMAT),
+        'create_at' => $_f->date_decode(date('Y-m-d h:i:s'), TIME_ZONE, DATETIME_FORMAT),
+        'update_at' => $_f->date_decode(date('Y-m-d h:i:s'), TIME_ZONE, DATETIME_FORMAT),
         'public_key' => base64_encode(CRYPT_VAR_WEB_SERVICE),
-        'personal_key' => base64_encode('7usWlQCZ4v2L6Q0CrZYKzwwnh')
+        'personal_key' => base64_encode(PERSONAL_API_TOKEN)
       );
 
       $_r->setUrl($webservices);
@@ -211,7 +212,7 @@ if ($action == 'contact') {
         $data = json_decode($ret);
 
         # If it returns an integer that is the id_users
-        if (is_int($data->data) && $data->error != 'true') {
+        if (is_object($data) && isset($data->data, $data->error) && is_int($data->data) && $data->error === false) {
 
           if ($email_to_user === true || $email_to_admins === true) {
             $path_settings_emails = dirname(__FILE__) . '/material/_data/' . CONFIG_DB_PREFIX . 'settings_emails.inc';
@@ -380,7 +381,7 @@ if ($action == 'contact') {
               'controller' => 'administrators',
               'action' => 'filterPaged',
               'public_key' => base64_encode(CRYPT_VAR_WEB_SERVICE),
-              'personal_key' => base64_encode('7usWlQCZ4v2L6Q0CrZYKzwwnh'),
+              'personal_key' => base64_encode(PERSONAL_API_TOKEN),
               'private_key' => base64_encode(CRYPT_VAR_WEB_SERVICE_KEY),
               'status' => '1'
             );

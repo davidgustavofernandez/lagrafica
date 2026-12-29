@@ -1202,7 +1202,7 @@ class DataType extends AppAbstractConnectInstance{
         // console.log(fields);
         $('#".$field."_".$field_applay."').autocomplete({
             paramName: 'search',
-            minChars: 3,
+            minChars: 2,
             serviceUrl: '".CONFIG_HOST_NAME_BACKEND."index.php?controller=".$controller."&action=".$action."&search_on=".$seekers."',
             onSelect: function (suggestion) {
                 console.log('You selected: ' + suggestion.value + ', ' + suggestion.data);

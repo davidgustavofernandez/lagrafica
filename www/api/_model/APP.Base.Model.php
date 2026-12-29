@@ -156,6 +156,12 @@ class AppBaseModel extends AppAbstractConnectInstance
      */
     private $_save_data_on_file;
     /**
+     * $_query_result, last sql applied
+     * @access private
+     * @var array
+     */
+    private $_query_applied = '';
+    /**
      * __construct function
      * @see __construct()
      * Note: Constructor sets up
@@ -378,7 +384,7 @@ class AppBaseModel extends AppAbstractConnectInstance
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
 
-        $path = dirname(__FILE__) . '/../../framework/_lib/database/structure/data.txt';
+        $path = dirname(__FILE__) . '/../../framework/_lib/database/structure/data.inc';
 
         // Is the bbdd cached?
         if (file_exists($path)) {
@@ -491,9 +497,10 @@ class AppBaseModel extends AppAbstractConnectInstance
         $cl->setFieldApplied($this->_field_applied);
 
         $resultDetalle = $cl->selectSingle();
+        $this->_query_applied = $cl->getQueryApplied();
 
         if ($resultDetalle != 'error') {
-            return $resultDetalle;
+            return [$resultDetalle, $this->_query_applied];
         } else {
             return 'error1';
         }
@@ -510,6 +517,10 @@ class AppBaseModel extends AppAbstractConnectInstance
         $cl->setSort($this->_sort);
         $cl->setRequest($_GET);
         $cl->setFieldAppliedArray($this->_field_applied_array);
+
+        // echo $this->_order;
+        // echo $this->_sort;
+        // exit();
 
         if ($this->_pager) {
             $cl->setPager($this->_pager);
@@ -746,12 +757,13 @@ class AppBaseModel extends AppAbstractConnectInstance
 
         $result = $cl->seeker();
         $estado = $cl->state();
+        $this->_query_applied = $cl->getQueryApplied();
         /*
 		print_r($estado);
 		exit();
 		*/
         if ($estado == 'impact') {
-            return $result;
+            return [$result, $this->_query_applied];
         } else {
             return 'error';
         }
@@ -776,66 +788,6 @@ class AppBaseModel extends AppAbstractConnectInstance
         }
     }
 
-    public function getMakeFile()
-    {
-        if ($this->_save_data_on_file == true) {
-            if (in_array('field_order', $this->_fields)) {
-                $data_table = $this->getInjection("SELECT * FROM " . $this->_table . " WHERE status='1' or status='3' order by field_order asc");
-            } else {
-                if ($this->_table == CONFIG_DB_PREFIX . 'administrators') {
-                    $data_table = $this->getInjection("SELECT id_administrator, api_token, access_api FROM " . $this->_table . " WHERE status='1' or status='3'");
-                } else {
-                    $data_table = $this->getInjection("SELECT * FROM " . $this->_table . " WHERE status='1' or status='3'");
-                }
-            }
-
-            if (!empty($data_table)) {
-                if ($this->_table != CONFIG_DB_PREFIX . 'administrators' && $this->_table != CONFIG_DB_PREFIX . 'users') {
-                    $data_table_encode = json_encode($data_table);
-                    $data_table_decode = json_decode($data_table_encode, true);
-
-                    $path = dirname(__FILE__) . '/../../material/_data/' . $this->_table . '.inc';
-
-                    if (file_exists($path)) {
-                        @unlink($path);
-                    }
-
-                    $dump_fp = fopen($path, "w");
-
-                    if ($dump_fp != false) {
-                        fwrite($dump_fp, serialize($data_table_decode));
-                        fclose($dump_fp);
-                    }
-                }
-                if ($this->_table == CONFIG_DB_PREFIX . 'administrators') {
-                    $data_table_encode = json_encode($data_table);
-                    $data_table_decode = json_decode($data_table_encode, true);
-                    $data_table_encypt = array();
-
-                    foreach ($data_table_decode as $k => $v) {
-                        $indice = $k;
-                        $data_table_encypt[$indice]['ia'] = $v['id_administrator'];
-                        $data_table_encypt[$indice]['at'] = $v['api_token'];
-                        $data_table_encypt[$indice]['aa'] = $v['access_api'];
-                    }
-
-                    $path = dirname(__FILE__) . '/../../material/_data/' . CONFIG_DB_PREFIX . 'oauth.inc';
-
-                    if (file_exists($path)) {
-                        @unlink($path);
-                    }
-
-                    $dump_fp = fopen($path, "w");
-
-                    if ($dump_fp != false) {
-                        fwrite($dump_fp, serialize($data_table_encypt));
-                        fclose($dump_fp);
-                    }
-                }
-            }
-        }
-    }
-
     public function getInjection($query)
     {
         if (!empty($query)) {
@@ -857,8 +809,9 @@ class AppBaseModel extends AppAbstractConnectInstance
             $cl->setConn($this->_conn);
             $resultSelect = $cl->injection($query);
             $estadoSelect = $cl->state();
+            $this->_query_applied = $cl->getQueryApplied();
 
-            return $resultSelect;
+            return [$resultSelect, $this->_query_applied];
         } else {
             return 'error';
         }
@@ -871,7 +824,8 @@ class AppBaseModel extends AppAbstractConnectInstance
             $cl->setConn($this->_conn);
             $resultSelect = $cl->injection2($query);
             $estadoSelect = $cl->state();
-            return $resultSelect;
+            $this->_query_applied = $cl->getQueryApplied();
+            return [$resultSelect, $this->_query_applied];
         } else {
             return 'error';
         }
@@ -881,7 +835,7 @@ class AppBaseModel extends AppAbstractConnectInstance
      * getFilterPaged public function
      * Note: Obtain a list of record sets filtered and paginated. Use to Filter
      */
-    public function getFilterPaged()
+    public function getFilterPaged($request = null)
     {
         $cl = new QueryMethods();
         $cl->setConn($this->_conn);
@@ -891,15 +845,22 @@ class AppBaseModel extends AppAbstractConnectInstance
         $cl->setStatus($this->_status);
         $cl->setOrder($this->_order);
         $cl->setSort($this->_sort);
-        $cl->setRequest($_GET);
+        $cl->setRequest(is_array($request) ? $request : $_GET);
         $cl->setFieldAppliedArray($this->_field_applied_array);
 
-        /*if($this->_pager)
-        {*/
-        $cl->setPager($this->_pager);
-        $cl->setPagerQuantity($this->_pager_quantity);
-        $cl->setPagerPage($this->_pager_page);
-        //}
+        // /*if($this->_pager)
+        // {*/
+        // $cl->setPager($this->_pager);
+        // $cl->setPagerQuantity($this->_pager_quantity);
+        // $cl->setPagerPage($this->_pager_page);
+        // //}
+        if ($this->_pager) {
+            $cl->setPager($this->_pager);
+            $cl->setPagerType($this->_pager_type);
+            $cl->setPagerUrl($this->_pager_url);
+            $cl->setPagerPage($this->_pager_page);
+            $cl->setPagerQuantity($this->_pager_quantity);
+        }
 
         $resultFilter = $cl->filterPaged();
         $estadoFilter = $cl->state();

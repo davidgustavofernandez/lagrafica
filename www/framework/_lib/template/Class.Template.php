@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Templates, It is responsible for incorporating DOM and XPATH content into the XHTML extension templates
  * 
@@ -13,7 +14,8 @@
  * @package {SMVC} Simple Model View Controller
  * @subpackage classes
  */
-class Templates{
+class Templates
+{
   /**
    * xpath
    * @access private
@@ -55,7 +57,8 @@ class Templates{
    * @return string
    * Note: Set the skin directory to apply
    */
-  public function setSkinPath($skin_path='Default'){
+  public function setSkinPath($skin_path = 'Default')
+  {
     $this->_skin_path = $skin_path;
   }
   /**
@@ -64,7 +67,8 @@ class Templates{
    * @return string
    * Note:Set the template to apply
    */
-  public function setTemplate($value){
+  public function setTemplate($value)
+  {
     $this->_template = $value;
   }
   /**
@@ -78,17 +82,18 @@ class Templates{
    * @uses DOMXPath, Class
    * Note: Instance DOMDocument y DOMXPath
    */
-  public function setIni(){
+  public function setIni()
+  {
     # instantiate DOMDocument
     $this->xmlt = new DOMDocument();
     # we load the XHTML
-    $this->xmlt->load( utf8_encode( $this->_skin_path . $this->_template ) );
+    $this->xmlt->load(mb_convert_encoding($this->_skin_path . $this->_template, 'UTF-8', mb_list_encodings()));
     # We make the inclusions
-    $this->xmlt->xinclude( );
+    $this->xmlt->xinclude();
     # We validate the document
     // $xmlt->validate( );
     # instantiated DOMXPath
-    $this->xpath = new DOMXPath( $this->xmlt );
+    $this->xpath = new DOMXPath($this->xmlt);
   }
   /**
    * setData function
@@ -101,10 +106,11 @@ class Templates{
    * @uses htmlspecialchars(), Convert special characters to HTML entities
    * Note: Add content to the collection
    */
-  public function setData($path, $indice=0, $data){
-    if( !empty($path) && !empty($data) ){
+  public function setData($path, $indice = 0, $data)
+  {
+    if (!empty($path) && !empty($data)) {
       # We indicate the DOM path where we will locate the content, for example "/html/head/title"
-      $this->_res = $this->xpath->query( $path, $this->xmlt );
+      $this->_res = $this->xpath->query($path, $this->xmlt);
       $this->_res->item($indice)->nodeValue = htmlspecialchars($data);
     }
   }
@@ -118,14 +124,15 @@ class Templates{
    * @uses appendChild(), Adds new child at the end of the children
    * Note: Create a new element with your code inside and incorporate it as a child
    */
-  public function addChild($reference_tag, $position, $element, $code, $attribute='',$attribute_value=''){
+  public function addChild($reference_tag, $position, $element, $code, $attribute = '', $attribute_value = '')
+  {
     $reference = $this->xmlt->getElementsByTagName($reference_tag)->item($position);
-    $node = $this->xmlt->createElement($element,$code);
-    
-    if(!empty($attribute)&&!empty($attribute_value)){
-      $node->setAttribute($attribute,$attribute_value);
+    $node = $this->xmlt->createElement($element, $code);
+
+    if (!empty($attribute) && !empty($attribute_value)) {
+      $node->setAttribute($attribute, $attribute_value);
     }
-    
+
     $newnode = $reference->appendChild($node);
   }
   /**
@@ -138,16 +145,17 @@ class Templates{
    * @uses appendChild(), Adds new child at the end of the children
    * Note: Incorporates as the last child of a node, an element with attributes
    */
-  public function addFile($reference_tag, $position, $element, $attributes){
+  public function addFile($reference_tag, $position, $element, $attributes)
+  {
     $reference = $this->xmlt->getElementsByTagName($reference_tag)->item($position);
     $node = $this->xmlt->createElement($element);
-    
-    if(!empty($attributes) && is_array($attributes)){
-      foreach($attributes as $key=> $value){
-        $node->setAttribute($key,$value);
+
+    if (!empty($attributes) && is_array($attributes)) {
+      foreach ($attributes as $key => $value) {
+        $node->setAttribute($key, $value);
       }
     }
-    
+
     $newnode = $reference->appendChild($node);
   }
   /**
@@ -159,17 +167,18 @@ class Templates{
    * @uses setAttribute(), Adds new attribute
    * Note: Search and change the values of the attributes of a tag
    */
-  public function setChangeAttribute($reference_tag, $delete_attributes, $new_attributes){
+  public function setChangeAttribute($reference_tag, $delete_attributes, $new_attributes)
+  {
     $reference = $this->xpath->evaluate($reference_tag);
-    
-    if(!empty($delete_attributes) && is_array($delete_attributes)){
-      foreach($delete_attributes as $attribut){
+
+    if (!empty($delete_attributes) && is_array($delete_attributes)) {
+      foreach ($delete_attributes as $attribut) {
         $reference->item(0)->removeAttribute($attribut);
       }
     }
-    if(!empty($new_attributes)&&!empty($new_attributes)){
-      foreach($new_attributes as $key=> $value){
-        $reference->item(0)->setAttribute($key,$value);
+    if (!empty($new_attributes) && !empty($new_attributes)) {
+      foreach ($new_attributes as $key => $value) {
+        $reference->item(0)->setAttribute($key, $value);
       }
     }
   }
@@ -181,7 +190,8 @@ class Templates{
    * @uses saveHTML(), Method of DOMDocument
    * Note: Returns the modified content
    */
-  public function getTemplate(){
+  public function getTemplate()
+  {
     return html_entity_decode($this->xmlt->saveHTML());
   }
   /**
@@ -189,9 +199,8 @@ class Templates{
    * Note: Clears the object when it is no longer used
    * @see __destruct()
    */
-  public function __destruct(){
+  public function __destruct()
+  {
     //unset($this);
   }
 }
-
-?>

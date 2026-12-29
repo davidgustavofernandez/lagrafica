@@ -37,23 +37,12 @@ ExpiresByType application/x-javascript "access plus 216000 seconds"
 <IfModule mod_rewrite.c>
 # Activar RewriteEngine
 RewriteEngine On
-RewriteBase /
+RewriteBase /proyectos/agencialagrafica/agencialagrafica.com/www/
 RewriteCond %{SCRIPT_FILENAME} !-d
 RewriteCond %{SCRIPT_FILENAME} !-f
-# Reescribir la URL solicitada por el usuario
-# Entrada:  viaje/SLUG/
-# Salida:   viaje.php?slug=SLUG
 RewriteRule ^home/ index.php [L]
 RewriteRule ^seccion/([A-Za-z0-9-_]+)/?$ secciones.php?slug=$1 [L]
 RewriteRule ^servicios/([A-Za-z0-9-_]+)/?$ servicios.php?slug=$1 [L]
-# RewriteRule ^viaje/([A-Za-z0-9-_]+)/?$ viaje.php?slug=$1 [L]
-# RewriteRule ^ruta/([A-Za-z0-9-_]+)/?$ ruta.php?slug=$1 [L]
-# RewriteRule ^contacto/ contacto.php [L]
-# RewriteRule ^login/([A-Za-z0-9-_]+)/?$ login.php?msn=$1 [L]
-# RewriteRule ^login/ login.php [L]
-# RewriteRule ^registro/ registro.php [L]
-# RewriteRule ^viajes/ viajes.php [L]
-# RewriteRule ^viaje/ viaje.php [L]
-# RewriteRule ^ruta/ ruta.php [L]
+
 </IfModule>
 # END FRAMEWORK

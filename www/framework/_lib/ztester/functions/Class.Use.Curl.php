@@ -166,7 +166,7 @@ class UseCurl
 	$curl = curl_init();
 	
 	//curl_setopt($curl, CURLOPT_HTTPAUTH, CURLAUTH_BASIC ) ;
-	//curl_setopt($curl, CURLOPT_USERPWD, "username:password");
+	//curl_setopt($curl, CURLOPT_USERPWD, "");
 	//curl_setopt($curl, CURLOPT_SSLVERSION,3);
 	//curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
 	//curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 2);

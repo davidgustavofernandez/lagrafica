@@ -1,0 +1,48 @@
+footer {
+    background: $primary;
+    color: $white;
+    padding: 2.5rem 0;
+    h5,
+    p {
+        color: white;
+    }
+    .text-muted {
+        color: white !important;
+    }
+
+    .container {
+        .social {
+            padding: 0;
+            text-align: center;
+            width: 100%;
+            .social-buttons {
+                margin-bottom: 0;
+                display: inline-block;
+                li {
+                    display: inline-block;
+                    padding: 10px;
+                    padding: 8px 3px 0px 3px;
+                    a {
+                        display: block;
+                        height: 24px;
+                        width: 24px;
+                        border-radius: 100%;
+                        color: #212529;
+                        outline: none;
+                        -webkit-transition: all 0.3s;
+                        -moz-transition: all 0.3s;
+                        transition: all 0.3s;
+                        text-align: center;
+                        &:hover {
+                            background-color: #000;
+                            color: #fff;
+                        }
+                        .bi {
+                            margin-top: -4px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

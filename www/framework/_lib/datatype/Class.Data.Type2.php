@@ -188,7 +188,7 @@ class DataType
                         if (file_exists($this->_typeArray['PATHPHYSICAL'] . 'thumb/' . $value) || file_exists($this->_typeArray['PATHPHYSICAL'] . 'small/' . $value) || file_exists($this->_typeArray['PATHPHYSICAL'] . 'big/' . $value) || file_exists($this->_typeArray['PATHPHYSICAL'] . 'media/' . $value)) {
                             $extencion = explode(".", $value);
                             $extArchivo = '.' . strtolower($extencion[1]);
-                            $extImages = array(".jpg", ".jpeg", ".gif", ".png");
+                            $extImages = array(".jpg", ".jpeg", ".gif", ".png", ".webp");
 
                             if (file_exists($this->_typeArray['PATHPHYSICAL'] . 'thumb/' . $value)) {
                                 $in_path = 'thumb/';
@@ -224,10 +224,10 @@ class DataType
                                 $this->_result .= '<img src="' . $imagen_mostrar . '" border="1" style="border-color:#CCCCCC;">';
                             } else {
                                 if (in_array($extArchivo, $extImages)) {
-                                    $this->_result .= '<a href="' . $imagen_mostrar_pop . '" rel="superbox[image]" class="pop_' . $this->_typeArray['NAME'] . '"><img src="' . $imagen_mostrar . '" border="0" style="border-color:#CCCCCC;"></a>';
+                                    $this->_result .= '<a href="' . $imagen_mostrar_pop . '" rel="superbox[image]" class="pop_' . $this->_typeArray['NAME'] . '"><img src="' . $imagen_mostrar . '" border="0" style="border-color:#CCCCCC; max-height: 80px;"></a>';
                                     $this->_colector .= $this->magnificPpoUp('pop_' . $this->_typeArray['NAME'] . '', 'image', '' . $imagen_mostrar_pop . '');
                                 } else {
-                                    $this->_result .= '<a href="' . $imagen_mostrar_pop . '" rel="superbox[iframe][800x600]" class="pop_' . $this->_typeArray['NAME'] . '"><img src="' . $imagen_mostrar . '" border="0" style="border-color:#CCCCCC;"></a>';
+                                    $this->_result .= '<a href="' . $imagen_mostrar_pop . '" rel="superbox[iframe][800x600]" class="pop_' . $this->_typeArray['NAME'] . '"><img src="' . $imagen_mostrar . '" border="0" style="border-color:#CCCCCC; max-height: 80px;"></a>';
                                     $this->_colector .= $this->magnificPpoUp('pop_' . $this->_typeArray['NAME'] . '', 'iframe', '' . $imagen_mostrar_pop . '');
                                 }
                             }
@@ -624,7 +624,7 @@ class DataType
                     if (!empty($value)) {
                         $extencion = explode(".", $value);
                         $extArchivo = '.' . strtolower($extencion[1]);
-                        $extImages = array(".jpg", ".jpeg", ".gif", ".png");
+                        $extImages = array(".jpg", ".jpeg", ".gif", ".png", ".webp");
 
                         if (file_exists($this->_typeArray['PATHPHYSICAL'] . 'thumb/' . $value)) {
                             $in_path = 'thumb/';
@@ -660,10 +660,10 @@ class DataType
                             $this->_result .= '<img src="' . $imagen_mostrar . '" border="1" style="border-color:#CCCCCC;">';
                         } else {
                             if (in_array($extArchivo, $extImages)) {
-                                $this->_result .= '<a href="' . $imagen_mostrar_pop . '" rel="superbox[image]"  class="pop_' . $this->_typeArray['NAME'] . '"><img src="' . $imagen_mostrar . '" border="0" style="border-color:#CCCCCC;"></a>';
+                                $this->_result .= '<a href="' . $imagen_mostrar_pop . '" rel="superbox[image]"  class="pop_' . $this->_typeArray['NAME'] . '"><img src="' . $imagen_mostrar . '" border="0" style="border-color:#CCCCCC; max-height: 80px;"></a>';
                                 $this->_colector .= $this->magnificPpoUp('pop_' . $this->_typeArray['NAME'] . '', 'iframe', '' . $imagen_mostrar_pop . '');
                             } else {
-                                $this->_result .= '<a href="' . $imagen_mostrar_pop . '" rel="superbox[iframe][800x600]" class="pop_' . $this->_typeArray['NAME'] . '"><img src="' . $imagen_mostrar . '" border="0" style="border-color:#CCCCCC;"></a>';
+                                $this->_result .= '<a href="' . $imagen_mostrar_pop . '" rel="superbox[iframe][800x600]" class="pop_' . $this->_typeArray['NAME'] . '"><img src="' . $imagen_mostrar . '" border="0" style="border-color:#CCCCCC; max-height: 80px;"></a>';
                                 $this->_colector .= $this->magnificPpoUp('pop_' . $this->_typeArray['NAME'] . '', 'iframe', '' . $imagen_mostrar_pop . '');
                             }
                         }

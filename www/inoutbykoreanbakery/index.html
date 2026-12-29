@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>In Out by Borean Bakery</title>
+        <!-- Bootstrap 5 CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="./assets/css/styles.css" rel="stylesheet" />
+        <style>
+            /* Estilos personalizados para aproximar el layout del sitio de referencia */
+
+            .hero {
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.03));
+                padding: 4rem 0;
+            }
+            .card-product {
+                border: 0;
+                border-radius: 0.8rem;
+                transition: transform 0.18s ease, box-shadow 0.18s ease;
+            }
+            .card-product:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+            .badge-tag {
+                background: rgba(255, 255, 255, 0.06);
+                border-radius: 0.5rem;
+                padding: 0.25rem 0.5rem;
+                font-size: 0.8rem;
+            }
+            .nav-scrolled {
+                background: #ffffff;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+            }
+
+            /* Responsive tweaks */
+            @media (max-width: 767px) {
+                .hero {
+                    padding: 2rem 0;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+            <symbol id="bi-whatsapp" viewBox="0 0 16 16">
+                <path
+                    d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+            </symbol>
+
+            <symbol id="icon-brand-grey" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 15.875 10.583">
+                <g style="fill: #ea6927; fill-opacity: 1">
+                    <path
+                        style="fill: #ea6927; fill-opacity: 1; stroke-width: 0.0511361"
+                        d="M151.167 51.75c.228-.06.397-.355.526-.912.019-.081.047-.21.063-.284.028-.126.09-.37.121-.48.018-.06.083-.217.102-.242a.452.452 0 0 1 .189-.15c.075-.021.197-.001.343.056.246.096.402.246.538.514.083.163.135.38.221.911.018.107.072.285.11.358.041.083.136.16.209.17.11.017.202 0 .272-.05a.839.839 0 0 0 .193-.24.197.197 0 0 1 .028-.042 2.625 2.625 0 0 0 .306-.848c.058-.335.042-.899-.034-1.168a2.202 2.202 0 0 0-.279-.657c-.19-.285-.398-.385-.806-.384-.228 0-.42.038-.776.156-.198.066-.338.076-.452.033-.093-.034-.214-.15-.311-.298-.12-.181-.248-.26-.423-.258-.191.001-.32.091-.436.301-.142.262-.239.62-.309 1.141a8.527 8.527 0 0 0-.006 1.42c.055.405.158.708.292.851.099.107.192.137.319.103zM150.437 52.837c.008-.005.066-.07.13-.145.064-.074.176-.193.247-.263a.568.568 0 0 0 .127-.149c-.002-.011-.02-.028-.038-.037-.066-.03-.374.055-.553.154-.173.097-.257.169-.234.201.005.007.055.053.11.101.055.048.114.101.131.118.032.032.056.037.08.02zM151.867 52.776c.054-.048.113-.098.131-.112a1.02 1.02 0 0 0 .164-.156c0-.017-.105-.117-.172-.163-.23-.158-.509-.202-.703-.11-.083.038-.08.042.198.335.05.052.125.139.168.193a.395.395 0 0 0 .097.098c.01 0 .063-.038.117-.085zM148.47 53.224c.095-.048.138-.081.27-.213.286-.286.482-.607.75-1.226.027-.065.128-.342.164-.453.125-.387.232-.848.296-1.285.095-.641.125-1.45.065-1.745a.868.868 0 0 0-.22-.421c-.122-.122-.176-.14-.406-.13-.19.006-.273.03-.364.103a.257.257 0 0 1-.065.042c-.02 0-.185.177-.263.284a1.555 1.555 0 0 0-.175.284c0 .015.02.02.17.04.133.019.246.06.288.106.042.045.028.051-.14.061-.26.016-.427.072-.47.158-.034.068-.072.16-.095.23-.019.055-.03.086-.065.17-.006.014-.03.087-.053.162a1.999 1.999 0 0 1-.053.156c-.025.046-.098.339-.09.36.006.017.019.02.058.012.227-.04.377-.045.493-.015.094.025.165.064.171.093.004.02-.008.023-.074.023a1.2 1.2 0 0 0-.718.22c-.07.053-.091.113-.112.321l-.026.25-.027.23c-.033.287-.042.389-.033.402.01.016.073.008.18-.024.164-.048.229-.06.346-.06.067 0 .135.004.152.009.036.01.04.043.007.055-.218.077-.57.258-.663.34-.071.062-.085.12-.085.377 0 .488.103.838.297 1.012a.419.419 0 0 0 .3.128c.064 0 .096-.01.19-.056zM151.167 53.48a4.6 4.6 0 0 1 .376-.401.584.584 0 0 0 .118-.138c0-.013-.081-.105-.18-.204-.289-.289-.358-.35-.397-.35-.027 0-.092.058-.297.264a2.328 2.328 0 0 0-.263.287c0 .014.075.102.166.195.167.172.27.287.34.38.022.029.046.052.054.052a.353.353 0 0 0 .083-.085z"
+                        transform="matrix(1.26472 0 0 1.26472 -186.779 -60.372)" />
+                    <path
+                        style="fill: #ea6927; fill-opacity: 1; stroke-width: 0.0511361"
+                        d="M151.215 55.715c.24-.064.44-.182.636-.378.262-.262.425-.566.534-.994.048-.19.088-.51.088-.71 0-.33-.094-.845-.162-.887-.02-.011-.077.021-.206.117-.143.107-.2.16-.2.188 0 .012.035.07.078.129.109.149.213.305.255.381l.054.098c.044.081.006.122-.052.054a.174.174 0 0 1-.038-.063c0-.01-.005-.018-.01-.018-.007 0-.021-.02-.033-.044a1.282 1.282 0 0 0-.087-.137 4.342 4.342 0 0 1-.08-.114c-.05-.08-.187-.233-.205-.23-.02.005-.385.34-.508.469a.5.5 0 0 0-.092.112c0 .01.043.077.095.147.195.267.426.676.397.705-.011.01-.051-.04-.148-.186-.18-.27-.419-.573-.452-.573-.01 0-.131.148-.284.345-.118.153-.14.184-.248.355-.06.094-.08.112-.096.087-.023-.038.309-.588.493-.816a.184.184 0 0 0 .04-.073c0-.012-.083-.103-.186-.201-.3-.289-.395-.373-.422-.373-.015 0-.053.037-.097.098l-.089.118c-.039.05-.235.329-.28.398-.085.133-.126.079-.045-.06l.084-.147c.037-.063.149-.229.277-.41.051-.072.048-.098-.016-.143a1.23 1.23 0 0 1-.089-.068.949.949 0 0 0-.119-.081l-.075-.043-.033.035a.95.95 0 0 0-.092.153c-.234.465-.25 1.103-.044 1.699.084.24.136.348.26.534.168.254.39.452.594.528.15.056.387.056.602-.001zM158.245 55.808c.004-.007.009-.364.011-.793.005-1.037.048-1.57.178-2.208.04-.194.07-.151.048.065-.04.376-.073 1.197-.09 2.282-.01.594-.008.605.066.614.038.004.147-.045.211-.095a.608.608 0 0 0 .163-.248c.029-.088.03-.098.023-.741a21.06 21.06 0 0 0-.06-1.627 6.541 6.541 0 0 1-.024-.52c0-.239.003-.273.031-.357a.835.835 0 0 1 .064-.145c.033-.053.131-.135.16-.135.027 0 .216-.063.298-.1.188-.085.47-.29.584-.423.136-.161.243-.343.296-.508.03-.09.041-.298.023-.396a.796.796 0 0 0-.172-.345.568.568 0 0 0-.153-.112l-.09-.044-.216.001c-.231 0-.278.01-.69.128-.21.06-.308.074-.396.054-.151-.033-.21-.145-.234-.44a3 3 0 0 0-.062-.479c-.071-.256-.27-.425-.57-.482-.192-.037-.557-.017-.714.04-.326.116-.387.278-.318.854.05.417.013.561-.145.561-.082 0-.148-.034-.327-.167-.257-.192-.403-.252-.616-.252-.307 0-.544.179-.695.524-.11.251-.126.526-.04.72.039.09.155.237.243.306.147.115.405.221.681.281.143.031.334.05.663.063.49.02.666.058.791.171.083.075.1.105.139.251.029.11.03.134.035 1.175.003.65 0 1.187-.01 1.386a21.03 21.03 0 0 0-.017.562c-.003.272.007.306.114.398.09.077.244.141.276.115.039-.033.047-.193.042-.81-.005-.62-.021-.962-.064-1.421l-.026-.285c-.021-.226-.003-.248.053-.067.034.11.065.25.082.372l.027.182c.007.049.022.189.033.312l.035.358c.008.075.017.376.02.67.008.564.014.713.033.744.02.033.287.043.306.011z"
+                        transform="matrix(1.26472 0 0 1.26472 -186.779 -60.372)" />
+                    <path
+                        style="fill: #ea6927; fill-opacity: 1; stroke-width: 0.0511361"
+                        d="M156.165 56.047a.525.525 0 0 0 .228-.254c.16-.311.262-.709.323-1.247.03-.267.034-.958.008-1.198-.044-.396-.136-.729-.247-.893-.065-.096-.1-.127-.181-.163-.133-.059-.282-.011-.414.133-.148.161-.251.438-.365.977-.138.656-.256.907-.442.942-.065.012-.263-.03-.367-.077-.386-.175-.585-.535-.686-1.237-.073-.507-.189-.697-.426-.697a.417.417 0 0 0-.128.02.572.572 0 0 0-.218.214.892.892 0 0 1-.06.091c-.01.007-.02.027-.11.205-.192.384-.282.886-.243 1.365.052.655.325 1.244.65 1.406.15.074.431.116.64.095.19-.02.26-.035.472-.103.415-.131.52-.143.656-.072.092.048.196.151.272.268a.606.606 0 0 0 .21.22c.09.047.118.052.24.048.098-.003.126-.01.188-.043z"
+                        transform="matrix(1.26472 0 0 1.26472 -186.779 -60.372)" />
+                </g>
+            </symbol>
+            <symbol id="facebook" viewBox="0 0 16 16">
+                <path
+                    d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z" />
+            </symbol>
+            <symbol id="instagram" viewBox="0 0 16 16">
+                <path
+                    d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z" />
+            </symbol>
+        </svg>
+        <!-- Topbar similar -->
+        <div class="topbar text-center desktop">
+            <div class="container d-flex justify-content-between align-items-center">
+                <div class="d-none d-md-block">Envíos a domicilio</div>
+                <div class="logo">In out by korean bakery</div>
+                <div class="d-none d-md-block">Contacto: +57 310 5502996</div>
+            </div>
+        </div>
+
+        <!-- Navbar -->
+        <nav id="mainNav" class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <svg class="bi me-1" width="60px" height="40px">
+                        <use href="#icon-brand-grey"></use>
+                    </svg>
+                    <!-- <img src="./assets/img/brand.svg" alt="logo" /> -->
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    </ul>
+                    <!-- <form class="d-flex ms-lg-3" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Buscar" />
+                        <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+                    </form> -->
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <!-- <header class="hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-5 fw-bold">Bienvenido a <span class="text-primary">In Out by Borean Bakery</span></h1>
+                        <p class="lead">Ejemplo de réplica usando Bootstrap 5 — catálogo, llamadas a la acción y diseño responsive.</p>
+                        <div class="mt-4">
+                            <a href="#productos" class="btn btn-primary btn-lg me-2">Ver Productos</a>
+                            <a href="#contacto" class="btn btn-outline-secondary btn-lg">Contáctanos</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-none d-lg-block text-center">
+                        <img src="https://placehold.co/560x360?text=Hero+Image" class="img-fluid rounded" alt="hero" />
+                    </div>
+                </div>
+            </div>
+        </header> -->
+
+        <!-- Hero Desktop -->
+        <div id="myCarousel" class="carousel slide desktop" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('./assets/img/hero/BIBIM-BAP_2.jpg')">
+                    <div class="container">
+                        <div class="carousel-caption text-start">
+                            <h1 class="quicksand-bold">BIBIM-BAP</h1>
+                            <p>Salsa picante tradicional o Teriyaki.<br />Acompañado con rábano y sopa de Miso.</p>
+                            <p><a class="btn btn-lg btn-primary" href="#productos">Ver más</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('./assets/img/hero/Arroz-con-Bulgogi-2.jpg')">
+                    <div class="container">
+                        <div class="carousel-caption text-end">
+                            <h1 class="quicksand-bold">Arroz con<br />Bulgogi</h1>
+                            <p>Ternera marinada con salsa de soja, <br />azúcar, aceite de sésamo y ajo..</p>
+                            <p><a class="btn btn-lg btn-primary" href="#productos">Ver más</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('./assets/img/hero/KIMBAP.jpg')">
+                    <div class="container">
+                        <div class="carousel-caption text-start">
+                            <h1 class="quicksand-bold">KIMBAP</h1>
+                            <p>Rollo de arroz: un trozo de kim (alga) <br />cubierto con bap (arroz) bien sazonado y <br />enrollado en su relleno</p>
+                            <p><a class="btn btn-lg btn-primary" href="#productos">Ver más</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <!-- Hero Desktop -->
+        <div id="myCarouselMobile" class="carousel slide mobile" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#myCarouselMobile" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide Mobile 1"></button>
+                <button type="button" data-bs-target="#myCarouselMobile" data-bs-slide-to="1" aria-label="Slide Mobile 2"></button>
+                <button type="button" data-bs-target="#myCarouselMobile" data-bs-slide-to="2" aria-label="Slide Mobile 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('./assets/img/hero/BIBIM-BAP_1_mobile.jpg')">
+                    <div class="container">
+                        <div class="carousel-caption text-start">
+                            <h1 class="quicksand-bold">BIBIM-BAP</h1>
+                            <p>Salsa picante tradicional o Teriyaki.<br />Acompañado con rábano y sopa de Miso.</p>
+                            <p><a class="btn btn-primary btn-sm" href="#productos">Ver más</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('./assets/img/hero/Arroz-con-Bulgogi-mobile.jpg')">
+                    <div class="container">
+                        <div class="carousel-caption text-end">
+                            <h1 class="quicksand-bold">Arroz con<br />Bulgogi</h1>
+                            <p>Ternera marinada con salsa de soja, <br />azúcar, aceite de sésamo y ajo..</p>
+                            <p><a class="btn btn-primary btn-sm" href="#bulgogi">Ver más</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('./assets/img/hero/KINGBAP-mobile.jpg')">
+                    <div class="container">
+                        <div class="carousel-caption text-start">
+                            <h1 class="quicksand-bold">KIMBAP</h1>
+                            <p>Rollo de arroz: un trozo de kim (alga) <br />cubierto con bap (arroz) bien sazonado y <br />enrollado en su relleno</p>
+                            <p><a class="btn btn-primary btn-sm" href="#kimbap">Ver más</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#myCarouselMobile" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#myCarouselMobile" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <div class="bg-gradient-primary text-secondary px-4 py-5 text-center">
+            <div class="py-5">
+                <h1 class="display-5 fw-bold text-white">¿Quienes somos?</h1>
+                <div class="col-lg-6 mx-auto">
+                    <p class="fs-5 mb-4">Somos una empresa de panaderia y platos típicos coreanos, ubicados en Bogotá, Colombia.</p>
+                    <!-- <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                        <button type="button" class="btn btn-outline-info btn-lg px-4 me-sm-3 fw-bold">Custom button</button>
+                        <button type="button" class="btn btn-outline-light btn-lg px-4">Secondary</button>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Productos -->
+        <section id="productos" class="py-5">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Productos del día</h2>
+                    <!-- <div>
+                        <span class="badge-tag me-2">En promoción</span>
+                        <span class="badge-tag">Novedades</span>
+                    </div> -->
+                </div>
+
+                <div class="row g-4">
+                    <!-- Producto 1 -->
+                    <div class="col-sm-6 col-md-4 col-lg-3" id="ramen">
+                        <div class="card card-product h-100">
+                            <img src="./assets/img/products/ramen.png" class="card-img-top" alt="ramen" />
+                            <div class="card-body">
+                                <h5 class="card-title">Ramen</h5>
+                                <p class="card-text small text-muted">Caldo con fideos ramen, verduras fritas y algas, bien sustancioso sabroso.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <strong>$0,00</strong>
+                                        <div class="text-success small">En stock</div>
+                                    </div>
+                                    <div>
+                                        <div
+                                            class="btn b-whatsapp text-white rounded-pill contactAction"
+                                            data-channel="whatsapp"
+                                            data-phone="+573105502996"
+                                            data-email=""
+                                            data-subject=""
+                                            data-body="In Out by Borean Bakery, me interesa el producto: Ramen">
+                                            <svg class="bi bi-icons-lg" width="17px" height="17px">
+                                                <use href="#bi-whatsapp"></use>
+                                            </svg>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-product="Ramen">Ver</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Producto 2 -->
+                    <div class="col-sm-6 col-md-4 col-lg-3" id="kimbap">
+                        <div class="card card-product h-100">
+                            <img src="./assets/img/products/kimba.png" class="card-img-top" alt="kimbap" />
+                            <div class="card-body">
+                                <h5 class="card-title">KIMBAP</h5>
+                                <p class="card-text small text-muted">Rollo de arroz: un trozo de kim (alga) cubierto con bap (arroz) bien sazonado y enrollado en su relleno</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <strong>$0,00</strong>
+                                        <div class="text-danger small">Últimas unidades</div>
+                                    </div>
+                                    <div>
+                                        <div
+                                            class="btn b-whatsapp text-white rounded-pill contactAction"
+                                            data-channel="whatsapp"
+                                            data-phone="+573105502996"
+                                            data-email=""
+                                            data-subject=""
+                                            data-body="In Out by Borean Bakery, me interesa el producto: KIMBAP">
+                                            <svg class="bi bi-icons-lg" width="17px" height="17px">
+                                                <use href="#bi-whatsapp"></use>
+                                            </svg>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-product="kimbap">Ver</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Producto 3 -->
+                    <div class="col-sm-6 col-md-4 col-lg-3" id="bulgogi">
+                        <div class="card card-product h-100">
+                            <img src="./assets/img/products/arroz con bulgoki.png" class="card-img-top" alt="Arroz con Bulgogi" />
+                            <div class="card-body">
+                                <h5 class="card-title">Arroz con Bulgogi</h5>
+                                <p class="card-text small text-muted">Ternera marinada con salsa de soja, azúcar, aceite de sésamo y ajo.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <strong>$0,00</strong>
+                                        <div class="text-muted small">Preventa</div>
+                                    </div>
+                                    <div>
+                                        <div
+                                            class="btn b-whatsapp text-white rounded-pill contactAction"
+                                            data-channel="whatsapp"
+                                            data-phone="+573105502996"
+                                            data-email=""
+                                            data-subject=""
+                                            data-body="In Out by Borean Bakery, me interesa el producto: Arroz con Bulgogi">
+                                            <svg class="bi bi-icons-lg" width="17px" height="17px">
+                                                <use href="#bi-whatsapp"></use>
+                                            </svg>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-product="Arroz con Bulgogi">Ver</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Producto 4 -->
+                    <div class="col-sm-6 col-md-4 col-lg-3">
+                        <div class="card card-product h-100">
+                            <img src="./assets/img/products/arroz con jaeyuk.png" class="card-img-top" alt="arroz-con-yaeyuk" />
+                            <div class="card-body">
+                                <h5 class="card-title">Arroz con Yaeyuk</h5>
+                                <p class="card-text small text-muted">carne de cerdo marinada en pasta de chile, salteada con cebolla, tofu y kimchi.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <strong>$0,00</strong>
+                                        <div class="text-success small">En stock</div>
+                                    </div>
+                                    <div>
+                                        <div
+                                            class="btn b-whatsapp text-white rounded-pill contactAction"
+                                            data-channel="whatsapp"
+                                            data-phone="+573105502996"
+                                            data-email=""
+                                            data-subject=""
+                                            data-body="In Out by Borean Bakery, me interesa el producto: Arroz con Yaeyuk">
+                                            <svg class="bi bi-icons-lg" width="17px" height="17px">
+                                                <use href="#bi-whatsapp"></use>
+                                            </svg>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-product="Arroz con Yaeyuk">Ver</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="#" class="btn btn-outline-dark">Ver todos los productos</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios / Info -->
+        <section id="servicios" class="py-5 bg--light bg-gradient-primary">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white rounded shadow-sm h-100">
+                            <h5>Garantía</h5>
+                            <p class="small text-muted">Todos nuestros productos el más riguros cuidado en su elaboración.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white rounded shadow-sm h-100">
+                            <h5>Envíos</h5>
+                            <p class="small text-muted">Envíos a domicilio.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white rounded shadow-sm h-100">
+                            <h5>Atención</h5>
+                            <p class="small text-muted">Martes a Viernes 8am - 5pm, Sábado 8am - 4pm. Vía chat y teléfono.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto" class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 d-flex-column">
+                        <h2 class="mb-3">Contáctanos</h2>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="name" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Mensaje</label>
+                                <textarea class="form-control" id="message" rows="4" required></textarea>
+                            </div>
+                            <button class="btn btn-primary" type="submit">Enviar</button>
+                        </form>
+                    </div>
+                    <div class="col-md-6 d-flex-column h-100">
+                        <div class="row">
+                            <div class="col-12 map" style="background-image: url('./assets/img/map.jpg')">
+                                <div class="my-3 p-4 bg-white rounded shadow-sm">
+                                    <h5>Visítanos</h5>
+                                    <p class="small text-muted mb-0">Carrera 46#94-83 , Bogotá, Colombia — Tel: +57 310 5502996</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5 class="mb-3">In Out by Borean Bakery</h5>
+                        <p class="small text-muted">Diseño de ejemplo replicando la estructura visual del sitio de referencia.</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="social nav col-md-2 justify-content-center">
+                            <ul class="list-inline social-buttons">
+                                <li>
+                                    <a href="https://www.facebook.com/profile.php?id=61563000187009&sfnsn=wa" target="_blank">
+                                        <svg class="bi" width="24px" height="24px">
+                                            <use xlink:href="#facebook"></use>
+                                        </svg>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.instagram.com/inout_bykoreanbakery/" target="_blank">
+                                        <svg class="bi" width="24px" height="24px">
+                                            <use xlink:href="#instagram"></use>
+                                        </svg>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <small>© <span id="year"></span> In Out by Borean Bakery - Todos los derechos reservados.</small>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Quick view modal -->
+        <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Vista rápida</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img src="https://placehold.co/600x600?text=Producto" class="img-fluid rounded" alt="prod" />
+                            </div>
+                            <div class="col-md-6">
+                                <h5 id="modalProductTitle">Producto</h5>
+                                <p class="small text-muted">Descripción extendida del producto para la vista rápida.</p>
+                                <p><strong>$0,00</strong></p>
+                                <div class="d-grid">
+                                    <!-- <button class="btn btn-primary">Agregar al carrito</button> -->
+                                    <button class="btn btn-outline-secondary mt-2" data-bs-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- jquery -->
+        <script type="text/javascript" src="./assets/lib/jquery/3.1.1/jquery-3.1.1.min.js"></script>
+
+        <!-- Scripts -->
+        <script type="text/javascript" src="./assets/js/scripts.js"></script>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            // Pequeñas interacciones JS para mejorar la réplica
+            document.getElementById("year").textContent = new Date().getFullYear();
+
+            // Cambiar estilo del navbar al hacer scroll
+            window.addEventListener("scroll", function () {
+                const nav = document.getElementById("mainNav");
+                if (window.scrollY > 10) nav.classList.add("nav-scrolled");
+                else nav.classList.remove("nav-scrolled");
+            });
+
+            // Manejar envío de formulario (simulado)
+            document.getElementById("contactForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const name = document.getElementById("name").value;
+                alert("Gracias, " + name + "! Tu mensaje fue enviado (simulado).");
+                this.reset();
+            });
+
+            // Rellenar modal con datos del producto
+            const quickModal = document.getElementById("quickViewModal");
+            quickModal.addEventListener("show.bs.modal", function (event) {
+                const button = event.relatedTarget;
+                const product = button.getAttribute("data-product") || "Producto";
+                document.getElementById("modalProductTitle").textContent = product;
+            });
+        </script>
+        <script>
+            $(document).ready(function () {
+                function eventHandler(event, selector) {
+                    event.stopPropagation();
+                    event.preventDefault();
+                    if (event.type === "touchend") selector.off("click");
+                }
+
+                // Cart
+                $(".map").on("touchend click", function (event) {
+                    eventHandler(event, $(this));
+                    window.open("https://maps.app.goo.gl/gnqoiy4TPxmNew3b9");
+                });
+            });
+        </script>
+    </body>
+</html>

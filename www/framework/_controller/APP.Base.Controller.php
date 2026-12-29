@@ -1,4 +1,5 @@
 <?php
+
 /**
  * AppBaseController, Controller "base"
  * 
@@ -9,12 +10,13 @@
  * @package {SMVC} Simple Model View Controller
  * @subpackage Controller
  */
-class AppBaseController{
-# THIS ALWAYS GOES {
+class AppBaseController
+{
+    # THIS ALWAYS GOES {
     /**
      * $_c, instance of Configurations
      * @access private
-     * @var string
+     * @var object
      */
     private $_c;
     /**
@@ -44,25 +46,25 @@ class AppBaseController{
     /**
      * $_rules, will be the set of rules to apply when a KEY is foreign
      * @access private
-     * @var string
+     * @var object
      */
     private $_rules;
     /**
      * $_rules_instructions, when a KEY is foreign, it arranges the parameterized queries to apply for the realizations between tables
      * @access private
-     * @var string
+     * @var array
      */
     private $_rules_instructions = array();
     /**
      * $_p, instance of Propagate
      * @access private
-     * @var string
+     * @var object
      */
     private $_p;
     /**
      * $_f, instance of Functions
      * @access private
-     * @var string
+     * @var object
      */
     private $_f;
     /**
@@ -107,6 +109,12 @@ class AppBaseController{
      * @var array
      */
     private $_fields_show = array();
+    /**
+     * $_fields_show, fields to be displayed in lists and forms (It is configured)
+     * @access private
+     * @var array
+     */
+    private $_fields_show_fild = array();
     /**
      * $_fields_relation, will be the set of fields in a table that have a relation with another table (KEY FORANEO)
      * @access private
@@ -166,7 +174,19 @@ class AppBaseController{
      * @access private
      * @var string
      */
-    private $_order = 'field_order';
+    private $_order = '';
+    /**
+     * $_field_order, It is the name of the column that applies a particular order to the records.
+     * @access private
+     * @var string
+     */
+    private $_field_order = 'field_order';
+    /**
+     * $_has_order, Indicates if there is a column that applies special order in the table
+     * @access private
+     * @var string
+     */
+    private $_has_order = false;
     /**
      * $_sort, order to apply in the consultations (ASC - DESC)
      * @access private
@@ -234,14 +254,15 @@ class AppBaseController{
      * @see __construct()
      * Note: Constructor
      */
-    function __construct(){}
+    function __construct() {}
     /**
      * setConfigurations public function
      * @uses setConfigurations(), Class
      * @uses $this->_c, Instance
      * Note: Set list of supported file extensions to upload and download into the system
      */
-    public function setConfigurations($c){
+    public function setConfigurations($c)
+    {
         $this->_c = $c;
     }
     /**
@@ -250,7 +271,8 @@ class AppBaseController{
      * @uses $this->_m, Instance
      * Note: Set global messages
      */
-    public function setMessages($m){
+    public function setMessages($m)
+    {
         $this->_m = $m;
     }
     /**
@@ -259,7 +281,8 @@ class AppBaseController{
      * @uses $this->_p, Instance
      * Note: Set the propagate instance
      */
-    public function setPropagate($p){
+    public function setPropagate($p)
+    {
         $this->_p = $p;
     }
     /**
@@ -268,7 +291,8 @@ class AppBaseController{
      * @uses $this->_f, Instance
      * Note: Set the instance Functions
      */
-    public function setFunctions($f){
+    public function setFunctions($f)
+    {
         $this->_f = $f;
     }
     /**
@@ -282,14 +306,15 @@ class AppBaseController{
      * @uses $this->_controller, String
      * Note: It treats the sessions, it propagates and it has the data of the user administrator in memory with its set of permissions
      */
-    public function setSessions(){
-        require_once( dirname(__FILE__) . '/APP.Sessions.php');
+    public function setSessions()
+    {
+        require_once(dirname(__FILE__) . '/APP.Sessions.php');
         $this->_ses = new AppSessions();
-        $this->_ses->setControlador(str_replace('Controller','',$this->_controller));
+        $this->_ses->setControlador(str_replace('Controller', '', $this->_controller));
         $this->_ses->setSessionControl();
         $this->_ses->setSessionValidateController();
-        $this->_data_admin = $this->_ses->getSessionVariableArray('admin_data',true);
-        $this->_data_admin_permissions = $this->_ses->getSessionVariableArray('admin_permissions',true);
+        $this->_data_admin = $this->_ses->getSessionVariableArray('admin_data', true);
+        $this->_data_admin_permissions = $this->_ses->getSessionVariableArray('admin_permissions', true);
     }
     /**
      * setFilesPath public function
@@ -299,17 +324,19 @@ class AppBaseController{
      * @uses $path, String
      * Note: Set the paths of the images
      */
-    public function setFilesPath($path=''){
-        $directory = dirname(__FILE__) . '/../../material/'.$this->_table.'/';
+    public function setFilesPath($path = '')
+    {
+        $directory = dirname(__FILE__) . '/../../material/' . $this->_table . '/';
         $this->_files_path_physical = empty($path) ? $directory : $path;
-        $this->_files_path_host = CONFIG_HOST_NAME_FRONTEND.'material/'.$this->_table.'/';
+        $this->_files_path_host = CONFIG_HOST_NAME_FRONTEND . 'material/' . $this->_table . '/';
     }
     /**
      * setAction public function
      * @uses $action, String
      * Note: Set the method or action to apply
      */
-    public function setAction($action){
+    public function setAction($action)
+    {
         $this->_action = $action;
     }
     /**
@@ -317,7 +344,8 @@ class AppBaseController{
      * @uses $prefix, String
      * Note: Set the prefix of the table
      */
-    public function setPrefix($prefix){
+    public function setPrefix($prefix)
+    {
         $this->_prefix = $prefix;
     }
     /**
@@ -325,7 +353,8 @@ class AppBaseController{
      * @uses $database, String
      * Note: Set the name of database to use
      */
-    public function setDatabase($database){
+    public function setDatabase($database)
+    {
         $this->_database = $database;
     }
     /**
@@ -338,7 +367,8 @@ class AppBaseController{
      * @uses $this->getRules(), Function
      * Note: Set the controller to apply, instantiate the path of the records, the model, file upload and rules
      */
-    public function setController($controller){
+    public function setController($controller)
+    {
         $this->_table = $controller;
         $this->_controller = $controller;
         $this->setSessions();
@@ -349,11 +379,11 @@ class AppBaseController{
         //$this->_controller = $controller;
         $this->getRules();
 
-        if($this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules']===true){
+        if ($this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'] === true) {
             $this->_model->setRules($this->_rules_instructions);
         }
 
-        if($this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file']===true){
+        if ($this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'] === true) {
             $this->_save_data_on_file = true;
         }
     }
@@ -362,7 +392,8 @@ class AppBaseController{
      * @uses valor, Variable
      * Note: setPager, indicates if pager applies
      */
-    public function setPager($pager=false){
+    public function setPager($pager = false)
+    {
         $this->_pager = $pager;
     }
     /**
@@ -370,7 +401,8 @@ class AppBaseController{
      * @uses $pager_page, String
      * Note: Apply the page of the pager
      */
-    public function setPagerPage($pager_page){
+    public function setPagerPage($pager_page)
+    {
         $this->_pager_page = (int) $pager_page;
     }
     /**
@@ -378,7 +410,8 @@ class AppBaseController{
      * @uses $order, String
      * Note: Indicate what the field to take into account to apply the "ORDER BY" in the query
      */
-    public function setOrder($order){
+    public function setOrder($order)
+    {
         $this->_order = $order;
     }
     /**
@@ -386,7 +419,8 @@ class AppBaseController{
      * @uses $sort, String
      * Note: Indicates the type of order to be applied ASC / DESC
      */
-    public function setSort($sort){
+    public function setSort($sort)
+    {
         $this->_sort = $sort;
     }
     /**
@@ -394,7 +428,8 @@ class AppBaseController{
      * @uses $search_on, String
      * Note: Array with fields where the search is applied
      */
-    public function setSearchOn($search_on){
+    public function setSearchOn($search_on)
+    {
         $this->_search_on = $search_on;
     }
     /**
@@ -402,7 +437,8 @@ class AppBaseController{
      * @uses $search_on, String
      * Note: Array with fields to return
      */
-    public function setSearchOff($search_off){
+    public function setSearchOff($search_off)
+    {
         $this->_search_off = $search_off;
     }
     /**
@@ -410,16 +446,18 @@ class AppBaseController{
      * @uses $search_filters, String
      * Note: Array of fields and value, to be applied 
      */
-    public function setSearchFilters($search_filters){
+    public function setSearchFilters($search_filters)
+    {
         $this->_search_filters = $search_filters;
     }
     /**
      * setParamFilter public function
-     * @uses $_params_filter, String
-     * Note: Function that seta array with fields to be omitted in the insert.
-    */
-    public function setParamFilter($params_filter){
-        $this->_params_filter = $params_filter;	
+     * @uses $params_filter, String
+     * Note: Function that sets an array with fields to be omitted on insertion.
+     */
+    public function setParamFilter($params_filter)
+    {
+        $this->_params_filter = $params_filter;
     }
     /**
      * getModel public function
@@ -431,11 +469,12 @@ class AppBaseController{
      * @uses getStructureDatabase(), Method
      * Note: Instance the Model
      */
-    public function getModel(){
-        $path = dirname(__FILE__) . '/../'.FOLDER_MODEL.'APP.Base.Model.php';
+    public function getModel()
+    {
+        $path = dirname(__FILE__) . '/../' . FOLDER_MODEL . 'APP.Base.Model.php';
 
         if (file_exists($path) == false) {
-            trigger_error ('Model `' . $path . '` does not exist.', E_USER_NOTICE);
+            trigger_error('Model `' . $path . '` does not exist.', E_USER_NOTICE);
             return false;
         }
 
@@ -451,11 +490,12 @@ class AppBaseController{
      * @uses FOLDER_VIEW, Constant
      * Note: Includes the View
      */
-    public function getView(){
-        $path = dirname(__FILE__) . '/../'.FOLDER_VIEW.'APP.Base.View.php';
+    public function getView()
+    {
+        $path = dirname(__FILE__) . '/../' . FOLDER_VIEW . 'APP.Base.View.php';
 
         if (file_exists($path) == false) {
-            trigger_error ('View `' . $path . '` does not exist.', E_USER_NOTICE);
+            trigger_error('View `' . $path . '` does not exist.', E_USER_NOTICE);
             return false;
         }
         return $path;
@@ -467,15 +507,25 @@ class AppBaseController{
      * @uses Upload(), Class
      * Note: Upload Instance (treats uploads of files)
      */
-    public function getUpload(){
-        if($_POST){
+    public function getUpload()
+    {
+        if ($_POST) {
             $path = dirname(__FILE__) . '/../_lib/upload/Class.Upload.php';
+            $images_quality = FILES_QUALITY;
+
+            # SETTINGS
+            $path_settings = dirname(__FILE__) . '/../../material/_data/' . CONFIG_DB_PREFIX . 'settings.inc';
+            if (function_exists('file_get_contents') && file_exists($path_settings)) {
+                $static_settings_array = unserialize(file_get_contents($path_settings));
+                $images_quality = !empty($static_settings_array[0]['images_quality']) ? "" . $static_settings_array[0]['images_quality'] : FILES_QUALITY;
+            }
+
             require_once($path);
             $this->_posted = new Upload();
             # Fields Name Secure
             $this->_posted->setFilesNamesSecure(FILES_NAMES_SECURE);
             # Fields Quality
-            $this->_posted->setFilesQuality(FILES_QUALITY);
+            $this->_posted->setFilesQuality($images_quality);
         }
     }
     /**
@@ -489,12 +539,13 @@ class AppBaseController{
      * @uses $this->getRules(), Method
      * Note: Instance the rules to apply in case the data is a foreign KEY having prepared queries, queries related to its controller.
      */
-    public function getRules(){
-        $path = dirname(__FILE__) . '/../'.FOLDER_MODEL.'_rules/'.$this->_controller.'.php';
+    public function getRules()
+    {
+        $path = dirname(__FILE__) . '/../' . FOLDER_MODEL . '_rules/' . $this->_controller . '.php';
 
         if (file_exists($path) == false) {
             return false;
-        }else{
+        } else {
             require_once($path);
             $this->_rules = new Rules();
             $this->_rules->setPrefix($this->_prefix);
@@ -507,42 +558,53 @@ class AppBaseController{
      * @uses Crypt(), Class
      * Note: Instance of Crypt, class that handles the encryption of the values saved in session
      */
-    public function getCrypter(){
+    public function getCrypter()
+    {
         $path = dirname(__FILE__) . '/../_lib/crypt/Class.Crypt.php';
         require_once($path);
         $this->_crypter = new Crypt();
     }
-# } THIS ALWAYS GOES
+
+    private function encryptPasswordSc1($password)
+    {
+        if (!defined('CPS_SECURE_CRYPT_MASTER_PASSWORD') || CPS_SECURE_CRYPT_MASTER_PASSWORD === '') {
+            throw new RuntimeException('Secure password encryption is not configured.');
+        }
+
+        require_once(dirname(__FILE__) . '/../_lib/crypt/Class.Secure.Crypt.php');
+        $secureCrypt = new SecureCrypt(CPS_SECURE_CRYPT_MASTER_PASSWORD);
+        return 'SC1:' . $secureCrypt->encrypt($password);
+    }
+    # } THIS ALWAYS GOES
     /**
-      * List of available ACTIONS
-      * Note: Each action as controller has its equivalent as model (model) and view (view)
-      * The controller is in charge of receiving the interactions, processing them and arranging them for the model and then calls the view, each controller implements its correlation with the MODEL and its VISTA. A controller can dispense with the model but not with his view. Each controller has its equilibrium in the DB to respond to the Scaffolding system, but it may not have equibalence such as: start, login (This is configured in the config class in the setExceptionsApi () method)
-      * /
+     * List of available ACTIONS
+     * Note: Each action as controller has its equivalent as model (model) and view (view)
+     * The controller is in charge of receiving the interactions, processing them and arranging them for the model and then calls the view, each controller implements its correlation with the MODEL and its VISTA. A controller can dispense with the model but not with his view. Each controller has its equilibrium in the DB to respond to the Scaffolding system, but it may not have equibalence such as: start, login (This is configured in the config class in the setExceptionsApi () method)
+     * /
     /**
      * index public function
      * @uses $this->_action, Variable
      * @uses $this->getView(), Method, Apply the view
      * Note: index, initial method for each controller.
      */
-    public function index(){
+    public function index()
+    {
         $this->setPager(true);
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => true,'FORM' => false)),
-            'METHOD' => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+            'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
             'ONLYKEY' => false
         );
         $this->_setCampos($setCamposRules);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
-        // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -562,22 +624,23 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: list, it deals with a list of recordsets
      */
-    public function listed(){
+    public function listed()
+    {
         $this->setPager(true);
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => true,'FORM' => false)),
-            'METHOD' => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+            'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
             'ONLYKEY' => false
         );
         $this->_setCampos($setCamposRules);
-        $this->_model->setTable($this->_prefix.$this->_table);		
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
         $this->_model->setOrder($this->_order);
         $this->_model->setSort($this->_sort);
         // We ask if we apply paging
-        if($this->_pager==true){
+        if ($this->_pager == true) {
             /*$pagerActive = true;
             $pagerQuantity = $this->_pager_quantity;
             $pagerPage = $this->_pager_page;*/
@@ -587,13 +650,11 @@ class AppBaseController{
         }
         // We ask the model for all the items
         $resultSelect = $this->_model->getRecordsPaged();
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
-        // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
-        
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
+
         $action = $this->_action;
         require_once($this->getView());
     }
@@ -612,29 +673,30 @@ class AppBaseController{
     public function activate()
     {
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => true,'FORM' => false)),
-            'METHOD' => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+            'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
             'ONLYKEY' => false
         );
-        
+
         $this->_setCampos($setCamposRules);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setFieldApplied($this->_status);
         $this->_model->setSaveOnFile($this->_save_data_on_file);
 
         $resultActivate = $this->_model->getActivate();
-        if($this->_save_data_on_file==true){
+
+        if ($this->_save_data_on_file == true) {
             $this->_model->getMakeFile();
         }
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -651,27 +713,26 @@ class AppBaseController{
      * @uses $this->_structureBbdd, Array, It is an associative matrix that contains the structure of the database and the meta data to apply in each controller, action and view
      * Note: edit, generate the form to be able to modify the data
      */
-    public function edit(){
+    public function edit()
+    {
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => true,'FORM' => false)),
-            'METHOD' => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+            'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
             'ONLYKEY' => false
         );
         $this->_setCampos($setCamposRules);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setSaveOnFile($this->_save_data_on_file);
 
         $resultEdit = $this->_model->getEdit();
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
-        // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -683,19 +744,18 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: create, generate the form to create a new recordset
      */
-    public function create(){
+    public function create()
+    {
         $setCamposRules = array(
             'TYPE' => '',
             'METHOD' => '',
             'ONLYKEY' => true
         );
         $this->_setCampos($setCamposRules);
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
-        // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -707,16 +767,15 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: search engine, generates the form to apply a search
      */
-    public function search(){
-        $setCamposRules = array('TYPE' => '','METHOD' => '','ONLYKEY' => true);
-        
+    public function search()
+    {
+        $setCamposRules = array('TYPE' => '', 'METHOD' => '', 'ONLYKEY' => true);
+
         $this->_setCampos($setCamposRules);
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
-        // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -732,37 +791,30 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: insert, receive and process the input of the create method
      */
-    public function talos01(){
-        $crypt_text = $this->_table=='users' ? CRYPT_VAR_USERS : CRYPT_VAR;
-
+    public function talos01()
+    {
         # Aplicamos spread()
-        if(!empty($_GET['password'])){ 
-            $this->getCrypter();
-            $this->_crypter->setKey($crypt_text);
-            $inCrypter = $this->_crypter->getEncrypt($this->_p->spread('get','password',''));
-            $_GET['password'] = $inCrypter; 
+        if (!empty($_GET['password'])) {
+            $inCrypter = $this->encryptPasswordSc1($this->_p->spread('get', 'password', ''));
+            $_GET['password'] = $inCrypter;
         }
-        if(!empty($_POST['password'])){
-            $this->getCrypter();
-            $this->_crypter->setKey($crypt_text);
-            $inCrypter = $this->_crypter->getEncrypt($this->_p->spread('post','password',''));
-            $_POST['password'] = $inCrypter; 
+        if (!empty($_POST['password'])) {
+            $inCrypter = $this->encryptPasswordSc1($this->_p->spread('post', 'password', ''));
+            $_POST['password'] = $inCrypter;
         }
-        if(!empty($_REQUEST['password'])){ 
-            $this->getCrypter();
-            $this->_crypter->setKey($crypt_text);
-            $inCrypter = $this->_crypter->getEncrypt($this->_p->spread('request','password',''));
-            $_REQUEST['password'] = $inCrypter; 
+        if (!empty($_REQUEST['password'])) {
+            $inCrypter = $this->encryptPasswordSc1($this->_p->spread('request', 'password', ''));
+            $_REQUEST['password'] = $inCrypter;
         }
-        
+
         $setCamposRules = array(
             'TYPE' => '',
-            'METHOD' => array(array('GET' => false,'POST' => true,'REQUEST' => false,'FILES' => true)),
+            'METHOD' => array(array('GET' => false, 'POST' => true, 'REQUEST' => false, 'FILES' => true)),
             'ONLYKEY' => true
         );
         $this->_setCampos($setCamposRules);
         $this->_model->setKey($this->_key);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setSaveOnFile($this->_save_data_on_file);
 
@@ -781,21 +833,21 @@ class AppBaseController{
          * @uses $this->getUploadDelete(), Method that relieves if you are instructed to delete a pre-existing file
          * @uses $this->getUpload(), Method to apply the UPLOAD
          */
-        if(!empty($resultInsertar)){
+        if (!empty($resultInsertar)) {
             # Table
-            $this->_posted->setTable($this->_prefix.$this->_table);
+            $this->_posted->setTable($this->_prefix . $this->_table);
             # Fields
             $this->_posted->setFields($this->_fields);
             # Result of insert
             $this->_posted->setKey($resultInsertar);
             # Primary Key
-            $this->_posted->setPryKey($this->_key); 
+            $this->_posted->setPryKey($this->_key);
             # Files
             $this->_posted->setFiles($_FILES);
             # Set POST
             $this->_posted->setPosteos($_POST);
             # Physical URLs
-            $this->_posted->setFolderDestino(array($this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical));
+            $this->_posted->setFolderDestino(array($this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical));
             # Allowed extensions
             $this->_posted->setExtPermitidas($this->_c->getExtensionsAvailable());
             # Set the UPLOAD FILES
@@ -807,14 +859,14 @@ class AppBaseController{
         }
 
         # QUESTION IF YOU GENERATE A FILE FILE
-        if($this->_save_data_on_file==true){
+        if ($this->_save_data_on_file == true) {
             $this->_model->getMakeFile();
         }
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -829,39 +881,32 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: update, receive and process the input of the create method
      */
-    public function talos02(){
-        $crypt_text = $this->_table=='users' ? CRYPT_VAR_USERS : CRYPT_VAR;
-
+    public function talos02()
+    {
         # Aplicamos spread()
-        if(!empty($_GET['password'])){ 
-            $this->getCrypter();
-            $this->_crypter->setKey($crypt_text);
-            $inCrypter = $this->_crypter->getEncrypt($this->_p->spread('get','password',''));
-            $_GET['password'] = $inCrypter; 
+        if (!empty($_GET['password'])) {
+            $inCrypter = $this->encryptPasswordSc1($this->_p->spread('get', 'password', ''));
+            $_GET['password'] = $inCrypter;
         }
-        if(!empty($_POST['password'])){
-            $this->getCrypter();
-            $this->_crypter->setKey($crypt_text);
-            $inCrypter = $this->_crypter->getEncrypt($this->_p->spread('post','password',''));
-            $_POST['password'] = $inCrypter; 
+        if (!empty($_POST['password'])) {
+            $inCrypter = $this->encryptPasswordSc1($this->_p->spread('post', 'password', ''));
+            $_POST['password'] = $inCrypter;
         }
-        if(!empty($_REQUEST['password'])){ 
-            $this->getCrypter();
-            $this->_crypter->setKey($crypt_text);
-            $inCrypter = $this->_crypter->getEncrypt($this->_p->spread('request','password',''));
-            $_REQUEST['password'] = $inCrypter; 
+        if (!empty($_REQUEST['password'])) {
+            $inCrypter = $this->encryptPasswordSc1($this->_p->spread('request', 'password', ''));
+            $_REQUEST['password'] = $inCrypter;
         }
 
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => false,'FORM' => true)),
-            'METHOD' => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => false, 'FORM' => true)),
+            'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
             'ONLYKEY' => false
         );
         $this->_setCampos($setCamposRules);
         $this->_model->setKey($this->_key);
         $this->_model->setRelationKey($this->_fields_relation);
         $this->_model->setStatus($this->_status);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setSaveOnFile($this->_save_data_on_file);
 
@@ -881,29 +926,29 @@ class AppBaseController{
          * @uses $this->getUploadDelete(), Method that relieves if you are instructed to delete a pre-existing file
          * @uses $this->getUpload(), Method to apply the UPLOAD
          */
-        if(!empty($resultUpdate)){
-            $this->_posted->setTable($this->_prefix.$this->_table);
+        if (!empty($resultUpdate)) {
+            $this->_posted->setTable($this->_prefix . $this->_table);
             $this->_posted->setFields($this->_fields);
             $this->_posted->setKey($resultUpdate);
             $this->_posted->setPryKey($this->_key);
             $this->_posted->setFiles($_FILES);
             $this->_posted->setPosteos($_POST);
-            $this->_posted->setFolderDestino(array($this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical));
+            $this->_posted->setFolderDestino(array($this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical, $this->_files_path_physical));
             $this->_posted->setExtPermitidas($this->_c->getExtensionsAvailable());
             $this->_posted->setUpload();
-            
+
             $return_upload_delete = $this->_posted->getUploadDelete();
             $return_upload = $this->_posted->getUpload();
         }
 
-        if($this->_save_data_on_file==true){
+        if ($this->_save_data_on_file == true) {
             $this->_model->getMakeFile();
         }
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -919,30 +964,31 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: delete, delete "logical" field status
      */
-    public function delete(){
+    public function delete()
+    {
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => true,'FORM' => false)),
-            'METHOD'    => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+            'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
             'ONLYKEY' => false
         );
         $this->_setCampos($setCamposRules);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setFieldApplied($this->_status);
         $this->_model->setSaveOnFile($this->_save_data_on_file);
 
         $resultDelete = $this->_model->getDelete();
 
-        if($this->_save_data_on_file==true){
+        if ($this->_save_data_on_file == true) {
             $this->_model->getMakeFile();
         }
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -960,31 +1006,33 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: delete, apply logical order implementing field 'order'
      */
-    public function disposition(){
+    public function disposition()
+    {
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => true,'FORM' => false)),
-            'METHOD' => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+            'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
             'ONLYKEY' => false
         );
         $this->_setCampos($setCamposRules);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
         $this->_model->setOrder($this->_order);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setFieldOrder($this->_field_order);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setFieldApplied($this->_order);
         $this->_model->setSaveOnFile($this->_save_data_on_file);
 
         $result = $this->_model->getDisposition();
 
-        if($this->_save_data_on_file==true){
+        if ($this->_save_data_on_file == true) {
             $this->_model->getMakeFile();
         }
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -1003,15 +1051,16 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: delete, apply logical order implementing field 'order'
      */
-    public function export(){
+    public function export()
+    {
         $this->setPager(false);
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => false,'FORM' => false,'FULL' => true)),
+            'TYPE' => array(array('LIST' => false, 'FORM' => false, 'FULL' => true)),
             'METHOD' => '',
             'ONLYKEY' => ''
         );
         $this->_setCampos($setCamposRules);
-        $this->_model->setTable($this->_prefix.$this->_table);		
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
@@ -1019,12 +1068,10 @@ class AppBaseController{
         $this->_model->setSort($this->_sort);
 
         $resultExport = $this->_model->getExport();
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
-        // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
         $action = $this->_action;
 
         require_once($this->getView());
@@ -1046,17 +1093,18 @@ class AppBaseController{
      * @uses $this-> getView(), Method, Apply the view
      * Note: list, treat a list of record sets but filtered and paged
      */
-    public function filterPaged(){
+    public function filterPaged()
+    {
         $this->setPager(true);
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => true,'FORM' => false)),
-            'METHOD' => array(array('GET' => true,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+            'METHOD' => array(array('GET' => true, 'POST' => true, 'REQUEST' => true, 'FILES' => false)),
             'ONLYKEY' => false
         );
         $this->_setCampos($setCamposRules);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
-        $this->_model->setTable($this->_prefix.$this->_table);		
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setOrder($this->_order);
         $this->_model->setSort($this->_sort);
@@ -1064,7 +1112,7 @@ class AppBaseController{
         $arrayFields = $this->_fields;
         $this->_model->setFieldAppliedArray($arrayFields);
 
-        if($this->_pager==true){
+        if ($this->_pager == true) {
             $pagerActive = true;
             $pagerQuantity = $this->_pager_quantity;
             $pagerPage = $this->_pager_page;
@@ -1076,11 +1124,10 @@ class AppBaseController{
 
         $resultFilter = $this->_model->getFilterPaged();
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
-        // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -1096,28 +1143,26 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: preview, shows the contents of a record set in view mode.
      */
-    public function preview(){
+    public function preview()
+    {
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => true,'FORM' => false)),
-            'METHOD' => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+            'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
             'ONLYKEY' => false
         );
         $this->_setCampos($setCamposRules);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
 
         $resultPreview = $this->_model->getPreview();
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
-        // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
-        // print_r($table_fields);
-        // exit();
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
+
         $action = $this->_action;
         require_once($this->getView());
     }
@@ -1132,169 +1177,156 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: duplicate, duplicate a specific record
      */
-    public function duplicate(){
+    public function duplicate()
+    {
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => true,'FORM' => false)),
-            'METHOD'  => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+            'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
             'ONLYKEY' => false
         );
         $this->_setCampos($setCamposRules);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setFieldApplied($this->_status);
         $this->_model->setSaveOnFile($this->_save_data_on_file);
 
         $resultDuplicate = $this->_model->getDuplicate();
-        if($this->_save_data_on_file==true){
+        if ($this->_save_data_on_file == true) {
             $this->_model->getMakeFile();
         }
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
-        // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
     }
 
-    public function listedAjax(){
+    public function listedAjax()
+    {
         $this->setPager(true);
-        if(!empty($_GET['length'])){ 
-            $length = $this->_p->spread('get','length',0);
+        if (!empty($_GET['length'])) {
+            $length = $this->_p->spread('get', 'length', 0);
         }
-        if(!empty($_POST['length'])){ 
-            $length = $this->_p->spread('post','length',0);
+        if (!empty($_POST['length'])) {
+            $length = $this->_p->spread('post', 'length', 0);
         }
-        if(!empty($_REQUEST['length'])){ 
-            $length = $this->_p->spread('request','length',0);
-        }
-
-        if(!empty($_GET['draw'])){ 
-            $draw = $this->_p->spread('get','draw',0);
-        }
-        if(!empty($_POST['draw'])){ 
-            $draw = $this->_p->spread('post','draw',0);
-        }
-        if(!empty($_REQUEST['draw'])){ 
-            $draw = $this->_p->spread('request','draw',0);
+        if (!empty($_REQUEST['length'])) {
+            $length = $this->_p->spread('request', 'length', 0);
         }
 
-        if(!empty($_GET['order'])){ 
-            $order = $this->_p->spread('get','order','');
+        if (!empty($_GET['draw'])) {
+            $draw = $this->_p->spread('get', 'draw', 0);
         }
-        if(!empty($_POST['order'])){ 
-            $order = $this->_p->spread('post','order','');
+        if (!empty($_POST['draw'])) {
+            $draw = $this->_p->spread('post', 'draw', 0);
         }
-        if(!empty($_REQUEST['order'])){ 
-            $order = $this->_p->spread('request','order','');
-        }
-
-        if(!empty($_GET['columns'])){ 
-            $columns = $this->_p->spread('get','columns','');
-        }
-        if(!empty($_POST['columns'])){ 
-            $columns = $this->_p->spread('post','columns','');
-        }
-        if(!empty($_REQUEST['columns'])){ 
-            $columns = $this->_p->spread('request','columns','');
+        if (!empty($_REQUEST['draw'])) {
+            $draw = $this->_p->spread('request', 'draw', 0);
         }
 
-        if(!empty($_GET['order'])){ 
-            $order = $this->_p->spread('get','order','');
+        if (!empty($_GET['order'])) {
+            $order = $this->_p->spread('get', 'order', '');
         }
-        if(!empty($_POST['order'])){ 
-            $order = $this->_p->spread('post','order','');
+        if (!empty($_POST['order'])) {
+            $order = $this->_p->spread('post', 'order', '');
         }
-        if(!empty($_REQUEST['order'])){ 
-            $order = $this->_p->spread('request','order','');
-        }
-
-        if(!empty($_GET['start'])){ 
-            $start = $this->_p->spread('get','start',0);
-        }
-        if(!empty($_POST['start'])){ 
-            $start = $this->_p->spread('post','start',0);
-        }
-        if(!empty($_REQUEST['start'])){ 
-            $start = $this->_p->spread('request','start',0);
+        if (!empty($_REQUEST['order'])) {
+            $order = $this->_p->spread('request', 'order', '');
         }
 
-        if(!empty($_GET['search'])){ 
-            $search = $this->_p->spread('get','search','');
+        if (!empty($_GET['columns'])) {
+            $columns = $this->_p->spread('get', 'columns', '');
         }
-        if(!empty($_POST['search'])){ 
-            $search = $this->_p->spread('post','search','');
+        if (!empty($_POST['columns'])) {
+            $columns = $this->_p->spread('post', 'columns', '');
         }
-        if(!empty($_REQUEST['search'])){ 
-            $search = $this->_p->spread('request','search','');
+        if (!empty($_REQUEST['columns'])) {
+            $columns = $this->_p->spread('request', 'columns', '');
+        }
+
+        if (!empty($_GET['start'])) {
+            $start = $this->_p->spread('get', 'start', 0);
+        }
+        if (!empty($_POST['start'])) {
+            $start = $this->_p->spread('post', 'start', 0);
+        }
+        if (!empty($_REQUEST['start'])) {
+            $start = $this->_p->spread('request', 'start', 0);
+        }
+
+        if (!empty($_GET['search'])) {
+            $search = $this->_p->spread('get', 'search', '');
+        }
+        if (!empty($_POST['search'])) {
+            $search = $this->_p->spread('post', 'search', '');
+        }
+        if (!empty($_REQUEST['search'])) {
+            $search = $this->_p->spread('request', 'search', '');
         }
 
         $start = !empty($start) ? $start : 0;
 
         $page_pager = $start / $length;
 
-        // echo $columns[$order[0]['column']]['data'];
-        // exit();
+        $a_order = empty($order[0]['column']) ? 0 : $order[0]['column'];
 
-        $search_leavel = !empty($columns[$order[0]['column']]['data']) ? $columns[$order[0]['column']]['data'] : '';
+        $search_leavel = (!empty($a_order) && !empty($columns[$a_order]['data'])) ? $columns[$a_order]['data'] : '';
         $search_text = !empty($search['value']) ? $search['value'] : '';
-        $_GET[$search_leavel]=$search_text;
-        $_POST[$search_leavel]=$search_text;
-        $_REQUEST[$search_leavel]=$search_text;
-        $_GET['searching']=true;
+        $_GET[$search_leavel] = $search_text;
+        $_POST[$search_leavel] = $search_text;
+        $_REQUEST[$search_leavel] = $search_text;
+        $_GET['searching'] = true;
 
-        $length = !empty($length) ? $this->_pager_quantity=$length : $this->_pager_quantity ;
+        $length = !empty($length) ? $this->_pager_quantity = $length : $this->_pager_quantity;
         // $draw = !empty($draw) ? $this->_pager_page=$draw-1 : $this->_pager_page;
-        $sort = !empty($order[0]['dir']) ? $this->_sort=$order[0]['dir'] : $this->_sort;
-        $order = !empty($order) ? $this->_order=$columns[$order[0]['column']]['data'] : $this->_order;
+        $sort = !empty($order[0]['dir']) ? $this->_sort = $order[0]['dir'] : $this->_sort;
+        $order = !empty($a_order) ? $this->_order = $columns[$a_order]['data'] : $this->_order;
 
         // print_r($search);
         // exit();
 
-        if(empty($search['value']))
-        {
+        if (empty($search['value'])) {
             $setCamposRules = array(
-                'TYPE' => array(array('LIST' => true,'FORM' => false)),
-                'METHOD' => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+                'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+                'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
                 'ONLYKEY' => false
             );
 
             $this->_setCampos($setCamposRules);
-            $this->_model->setTable($this->_prefix.$this->_table);		
+            $this->_model->setTable($this->_prefix . $this->_table);
             $this->_model->setFields($this->_fields);
             $this->_model->setKey($this->_key);
             $this->_model->setRelationKey($this->_fields_relation);
             $this->_model->setStatus($this->_status);
             $this->_model->setOrder($order);
             $this->_model->setSort($sort);
-            
-            if($this->_pager==true){
+
+            if ($this->_pager == true) {
                 $this->_model->setPager(true);
                 $this->_model->setPagerQuantity($length);
                 $this->_model->setPagerPage($page_pager);
             }
             // We ask the model for all the items
             $resultSelect = $this->_model->getRecordsPagedAjax();
-        }
-        else
-        {
+        } else {
             $setCamposRules = array(
-                'TYPE' => array(array('LIST' => true,'FORM' => false)),
-                'METHOD' => array(array('GET' => true,'POST' => false,'REQUEST' => false,'FILES' => false)),
+                'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+                'METHOD' => array(array('GET' => true, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
                 'ONLYKEY' => false
             );
             $this->_setCampos($setCamposRules);
-            $this->_model->setTable($this->_prefix.$this->_table);		
+            $this->_model->setTable($this->_prefix . $this->_table);
             $this->_model->setFields($this->_fields);
             $this->_model->setKey($this->_key);
             $this->_model->setStatus($this->_status);
             $this->_model->setOrder($order);
             $this->_model->setSort($sort);
-            
+
             $arrayFields = $this->_fields;
             $this->_model->setFieldAppliedArray($arrayFields);
 
@@ -1302,8 +1334,8 @@ class AppBaseController{
             // echo $search_text;
             // echo $_REQUEST[$search_leavel];
             // exit();
-    
-            if($this->_pager==true){
+
+            if ($this->_pager == true) {
                 $this->_model->setPager(true);
                 $this->_model->setPagerQuantity($length);
                 $this->_model->setPagerPage($page_pager);
@@ -1311,52 +1343,54 @@ class AppBaseController{
             // We ask the model for all the items
             $resultSelect = $this->_model->getRecordsPagedAjaxFull();
         }
-        
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
-        // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
         $action = $this->_action;
         require_once($this->getView());
     }
+
     public function seeker()
-	{
-        
+    {
         $setCamposRules = array(
-			'TYPE' => array(array(
-                'LIST' 		=> true,
-                'FORM' 		=> true
-            )),
-                'METHOD' => array(array(
-                'GET' 		=> true,
-                'POST' 		=> true,
-                'REQUEST' 	=> false,
-                'FILES' 	=> true
-            )),
-			'ONLYKEY' => false
-		);
-		$this->_setCampos($setCamposRules);
-		$this->_model->setKey($this->_key);
+            'TYPE' => array(
+                array(
+                    'LIST' => true,
+                    'FORM' => true
+                )
+            ),
+            'METHOD' => array(
+                array(
+                    'GET' => true,
+                    'POST' => true,
+                    'REQUEST' => false,
+                    'FILES' => true
+                )
+            ),
+            'ONLYKEY' => false
+        );
+        $this->_setCampos($setCamposRules);
+        $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setSearchOn($this->_search_on);
-        $this->_model->setSearchOff($this->_search_off);	
+        $this->_model->setSearchOff($this->_search_off);
         $this->_model->setSearchFilters($this->_search_filters);
         $this->_model->setFields($this->_fields);
-		// $arrayFields = $this->_fields;
+        // $arrayFields = $this->_fields;
         // $this->_model->setFieldAppliedArray($arrayFields);
         $result = $this->_model->getSeeker();
         // print_r($this->_params_filter);
         // exit();
 
-		$table_name 			= $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-		$table_fields		 	= $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
-		$action = $this->_action;
-		require_once($this->getView());
-	}
+        $action = $this->_action;
+        require_once($this->getView());
+    }
 
     /**
      * exportBatch public function
@@ -1372,23 +1406,24 @@ class AppBaseController{
      * @uses $this->getView(), Method, Apply the view
      * Note: delete, apply logical order implementing field 'order'
      */
-    public function exportBatch(){
+    public function exportBatch()
+    {
 
-        $_REQUEST['amount'] = $this->_p->spread('request','amount',5000);
-        if(!empty($_REQUEST['amount'])){
-            $amount = $_REQUEST['amount']; 
+        $_REQUEST['amount'] = $this->_p->spread('request', 'amount', 5000);
+        if (!empty($_REQUEST['amount'])) {
+            $amount = $_REQUEST['amount'];
         }
 
         $this->_amount = $amount;
-        
+
         $this->setPager(false);
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => false,'FORM' => false,'FULL' => true)),
+            'TYPE' => array(array('LIST' => false, 'FORM' => false, 'FULL' => true)),
             'METHOD' => '',
             'ONLYKEY' => ''
         );
         $this->_setCampos($setCamposRules);
-        $this->_model->setTable($this->_prefix.$this->_table);		
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
@@ -1396,12 +1431,12 @@ class AppBaseController{
         $this->_model->setSort($this->_sort);
 
         $resultExportBranch = $this->_model->getExportBatch();
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
         // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
         // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
         $action = $this->_action;
 
         require_once($this->getView());
@@ -1410,27 +1445,28 @@ class AppBaseController{
      * exportBatchList public function
      * Note: List all files on 'reports' folder
      */
-    public function exportBatchList(){
+    public function exportBatchList()
+    {
 
         $setCamposRules = array(
-            'TYPE' => array(array('LIST' => true,'FORM' => false)),
-            'METHOD' => array(array('GET' => false,'POST' => false,'REQUEST' => false,'FILES' => false)),
+            'TYPE' => array(array('LIST' => true, 'FORM' => false)),
+            'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
             'ONLYKEY' => false
         );
         $this->_setCampos($setCamposRules);
         $this->_model->setController($this->_controller);
         $this->_model->setKey($this->_key);
         $this->_model->setStatus($this->_status);
-        $this->_model->setTable($this->_prefix.$this->_table);
+        $this->_model->setTable($this->_prefix . $this->_table);
         $this->_model->setFields($this->_fields);
         $this->_model->setSaveOnFile($this->_save_data_on_file);
 
         $resultExportBatchList = $this->_model->getExportBatchList();
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -1439,28 +1475,29 @@ class AppBaseController{
      * ExportBatchFileDelete public function
      * Note: Delete one spesific file on 'reports' folder
      */
-    public function exportBatchFileDelete(){
-        if(!empty($_GET['file'])){
-            $file = $this->_p->spread('get','file','');
+    public function exportBatchFileDelete()
+    {
+        if (!empty($_GET['file'])) {
+            $file = $this->_p->spread('get', 'file', '');
         }
-        if(!empty($_POST['file'])){
-            $file = $this->_p->spread('post','file','');
+        if (!empty($_POST['file'])) {
+            $file = $this->_p->spread('post', 'file', '');
         }
-        if(!empty($_REQUEST['file'])){
-            $file = $this->_p->spread('request','file','');
+        if (!empty($_REQUEST['file'])) {
+            $file = $this->_p->spread('request', 'file', '');
         }
-        if(!empty($file)){
+        if (!empty($file)) {
             $this->_model->setController($this->_controller);
             $resultExportBatchFileDelete = $this->_model->getExportBatchFileDelete($file);
-        }else{
+        } else {
             $resultExportBatchFileDelete = false;
         }
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
-        
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
+
         $action = $this->_action;
         require_once($this->getView());
     }
@@ -1468,21 +1505,22 @@ class AppBaseController{
      * ExportBatchEraseAllFiles public function
      * Note: Delete all files on 'reports' folder
      */
-    public function exportBatchEraseAllFiles(){
+    public function exportBatchEraseAllFiles()
+    {
 
         $this->_model->setController($this->_controller);
         $resultEraseAllExportBatch = $this->_model->getExportBatchEraseAllFiles();
 
-        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
-        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+        $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
     }
 
-# THIS ALWAYS GOES TO THE END {
+    # THIS ALWAYS GOES TO THE END {
     /**
      * _setCampos public function
      * @uses $this->_model->_fields, Array
@@ -1496,69 +1534,70 @@ class AppBaseController{
      * Take the value of the Database from the Comment field
      * Also add to the arrays the fields that are in the matrices $ _GET, $ _POST, $ _REQUEST, $ _FILES according to the need can be combined.
      */
-    public function _setCampos($setCamposRules){
-        if (is_array($setCamposRules)){
-            if (isset($setCamposRules['TYPE']) && is_array($setCamposRules['TYPE'])){
-                $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_alternatename'];
+    public function _setCampos($setCamposRules)
+    {
+        if (is_array($setCamposRules)) {
+            if (isset($setCamposRules['TYPE']) && is_array($setCamposRules['TYPE'])) {
+                $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
                 // $table_show_in_list = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinlist'];
                 // $table_show_in_form = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_showinform'];
-                $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_save_data_on_file'];
-                $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_rules'];
-                $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+                $table_save_data_on_file = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_save_data_on_file'];
+                $table_rules = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_rules'];
+                $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
                 // $this->_save_data_on_file = $table_save_data_on_file;
                 // $this->_save_data_on_file = empty($table_save_data_on_file) ? false : true;
 
-                foreach ($setCamposRules['TYPE'] as $structure){
-                    if($structure['LIST']===true){
-                        foreach($table_fields as $key => $value){
+                foreach ($setCamposRules['TYPE'] as $structure) {
+                    if ($structure['LIST'] === true) {
+                        foreach ($table_fields as $key => $value) {
                             $field = $key;
                             $field_alternate_name = $table_fields[$key]['alternatename'];
                             $field_list = $table_fields[$key]['showinlist'];
                             $field_primary_key = $table_fields[$key]['key'];
-                            if($field_list=='true'){
+                            if ($field_list == 'true') {
                                 $this->_fields[] = $key;
                                 $this->_fields_show[] = $field_alternate_name;
-                                $this->_fields_show_fild[] = array('field'=>$key, 'name'=>$field_alternate_name,'field-type'=>$field_primary_key);
+                                $this->_fields_show_fild[] = array('field' => $key, 'name' => $field_alternate_name, 'field-type' => $field_primary_key);
                             }
-                            if($field_primary_key=='PRI'){
+                            if ($field_primary_key == 'PRI') {
                                 $this->_key = $key;
                             }
-                            if($field_primary_key=='MUL'){
+                            if ($field_primary_key == 'MUL') {
                                 $this->_fields_relation[] = $key;
                             }
                         }
                     }
-                    if($structure['FORM']===true){
-                        foreach($table_fields as $key=> $value){
+                    if ($structure['FORM'] === true) {
+                        foreach ($table_fields as $key => $value) {
                             $field = $key;
                             $field_alternate_name = $table_fields[$key]['alternatename'];
                             $field_form = $table_fields[$key]['showinform'];
                             $field_primary_key = $table_fields[$key]['key'];
-                            if($field_form=='true'){
+                            if ($field_form == 'true') {
                                 $this->_fields[] = $key;
                                 $this->_fields_show[] = $field_alternate_name;
-                                $this->_fields_show_fild[] = array('field'=>$key, 'name'=>$field_alternate_name,'field-type'=>$field_primary_key);
+                                $this->_fields_show_fild[] = array('field' => $key, 'name' => $field_alternate_name, 'field-type' => $field_primary_key);
                             }
-                            if($field_primary_key=='PRI'){
+                            if ($field_primary_key == 'PRI') {
                                 $this->_key = $key;
                             }
-                            if($field_primary_key=='MUL'){
+                            if ($field_primary_key == 'MUL') {
                                 $this->_fields_relation[] = $key;
                             }
                         }
                     }
-                    if(!empty($structure['FULL']) && $structure['FULL']===true){
-                        foreach($table_fields as $key=> $value){
+                    if (!empty($structure['FULL']) && $structure['FULL'] === true) {
+                        foreach ($table_fields as $key => $value) {
                             $field = $key;
                             $field_alternate_name = $table_fields[$key]['alternatename'];
                             $field_primary_key = $table_fields[$key]['key'];
                             $this->_fields[] = $key;
                             $this->_fields_show[] = $field_alternate_name;
-                            $this->_fields_show_fild[] = array('field'=>$key, 'name'=>$field_alternate_name,'field-type'=>$field_primary_key);
-                            if($field_primary_key=='PRI'){
+                            $this->_fields_show_fild[] = array('field' => $key, 'name' => $field_alternate_name, 'field-type' => $field_primary_key);
+                            if ($field_primary_key == 'PRI') {
                                 $this->_key = $key;
                             }
-                            if($field_primary_key=='MUL'){
+                            if ($field_primary_key == 'MUL') {
                                 $this->_fields_relation[] = $key;
                             }
                         }
@@ -1566,46 +1605,46 @@ class AppBaseController{
                 }
             }
 
-            if (isset($setCamposRules['METHOD']) && is_array($setCamposRules['METHOD'])){
-                foreach ($setCamposRules['METHOD'] as $method){
-                    if($method['GET']===true){
-                        if(isset($_GET)){
-                            foreach($_GET as $var=> $val){
-                                if($this->_f->chek_field($var, $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'])){
-                                    if(!in_array($var,$this->_fields)){
+            if (isset($setCamposRules['METHOD']) && is_array($setCamposRules['METHOD'])) {
+                foreach ($setCamposRules['METHOD'] as $method) {
+                    if ($method['GET'] === true) {
+                        if (isset($_GET)) {
+                            foreach ($_GET as $var => $val) {
+                                if ($this->_f->chek_field($var, $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'])) {
+                                    if (!in_array($var, $this->_fields)) {
                                         $this->_fields[] = $var;
                                     }
                                 }
                             }
                         }
                     }
-                    if($method['POST']===true){
-                        if(isset($_POST)){
-                            foreach($_POST as $var=> $val){
-                                if($this->_f->chek_field($var, $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'])){
-                                    if(!in_array($var,$this->_fields)){
+                    if ($method['POST'] === true) {
+                        if (isset($_POST)) {
+                            foreach ($_POST as $var => $val) {
+                                if ($this->_f->chek_field($var, $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'])) {
+                                    if (!in_array($var, $this->_fields)) {
                                         $this->_fields[] = $var;
                                     }
                                 }
                             }
                         }
                     }
-                    if($method['REQUEST']===true){
-                        if(isset($_REQUEST)){
-                            foreach($_REQUEST as $var=> $val){
-                                if($this->_f->chek_field($var, $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'])){
-                                    if(!in_array($var,$this->_fields)){
+                    if ($method['REQUEST'] === true) {
+                        if (isset($_REQUEST)) {
+                            foreach ($_REQUEST as $var => $val) {
+                                if ($this->_f->chek_field($var, $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'])) {
+                                    if (!in_array($var, $this->_fields)) {
                                         $this->_fields[] = $var;
                                     }
                                 }
                             }
                         }
                     }
-                    if($method['FILES']===true){
-                        if(isset($_FILES)){
-                            foreach($_FILES as $var=> $val){
-                                if($this->_f->chek_field($var, $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'])){
-                                    if(!in_array($var,$this->_fields)){
+                    if ($method['FILES'] === true) {
+                        if (isset($_FILES)) {
+                            foreach ($_FILES as $var => $val) {
+                                if ($this->_f->chek_field($var, $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'])) {
+                                    if (!in_array($var, $this->_fields)) {
                                         $this->_fields[] = $var;
                                     }
                                 }
@@ -1615,17 +1654,17 @@ class AppBaseController{
                 }
             }
 
-            if (isset($setCamposRules['ONLYKEY']) && !empty($setCamposRules['ONLYKEY'])){
-                $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix.$this->_table]['GLOBAL_data'];
+            if (isset($setCamposRules['ONLYKEY']) && !empty($setCamposRules['ONLYKEY'])) {
+                $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
-                foreach($table_fields as $key=> $value){
+                foreach ($table_fields as $key => $value) {
                     $field_primary_key = $table_fields[$key]['key'];
 
-                    if($field_primary_key=='PRI'){
+                    if ($field_primary_key == 'PRI') {
                         $this->_key = $key;
                     }
 
-                    if($field_primary_key=='MUL'){
+                    if ($field_primary_key == 'MUL') {
                         $this->_fields_relation[] = $key;
                     }
                 }
@@ -1637,8 +1676,8 @@ class AppBaseController{
      * Note: Clears the object when it is no longer used
      * @see __destruct()
      */
-    public function __destruct(){
+    public function __destruct()
+    {
         //unset($this);
     }
 }
-?>

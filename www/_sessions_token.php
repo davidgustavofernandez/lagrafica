@@ -85,7 +85,7 @@ if ($_s->getVariable('token_return', true) === false) {
       'ip' => $user_ip,
       'token' => $cookie_token,
       'public_key' => base64_encode(CRYPT_VAR_WEB_SERVICE),
-      'personal_key' => base64_encode('7usWlQCZ4v2L6Q0CrZYKzwwnh'),
+      'personal_key' => base64_encode(PERSONAL_API_TOKEN),
     );
     $_r->setUrl($webservices);
     $_r->setMethod('GET');

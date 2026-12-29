@@ -12,7 +12,8 @@
  * @package {SMVC} Simple Model View Controller
  * @subpackage database
  */
-class Query extends AbstractQuery{
+class Query extends AbstractQuery
+{
     private $_colection = '';
     private $_query = '';
     private $_lastId = '';
@@ -21,19 +22,23 @@ class Query extends AbstractQuery{
      * Constructor sets up
      * @see __construct()
      */
-    public function __construct(){}
+    public function __construct()
+    {
+    }
     /**
      * Destructor sets up
      * @see __destruct()
      */
-    public function __destruct(){
+    public function __destruct()
+    {
         //unset($this);
     }
     /**
      * reset public function
      * Note: Function that resets the variables. The goal is to be able to continue using the connection pointer and not have to re-instantiate the class.
      */
-    public function reset(){
+    public function reset()
+    {
         //$this->conn = '';
         $this->_colection = '';
         $this->_query = '';
@@ -45,7 +50,8 @@ class Query extends AbstractQuery{
      * @uses $conn, Object
      * Note: Function that receives the pointer and makes it available for use.
      */
-    public function setConection($conn){
+    public function setConection($conn)
+    {
         $this->conn = $conn;
     }
     /**
@@ -53,7 +59,8 @@ class Query extends AbstractQuery{
      * @uses $_query, String
      * Note: Function of the query in the form of String.
      */
-    public function setQuery($query){
+    public function setQuery($query)
+    {
         $this->_query = $query;
     }
     /**
@@ -68,7 +75,8 @@ class Query extends AbstractQuery{
      * @uses $id, String
      * Note: Function that leaves the query ID available.
      */
-    public function setLastId($id){
+    public function setLastId($id)
+    {
         $this->_lastId = $id;
     }
     /**
@@ -76,8 +84,9 @@ class Query extends AbstractQuery{
      * @uses $valor, String
      * Note: Function that stores the status of the queries.
      */
-    public function setState($valor){
-        $this->_state = $valor;	
+    public function setState($valor)
+    {
+        $this->_state = $valor;
     }
     /**
      * escapeString public function
@@ -85,10 +94,11 @@ class Query extends AbstractQuery{
      * @return String
      * Note: Function that cleans the Strings.
      */
-    public function escapeString($chain){
-        if(get_magic_quotes_gpc() != 0){
-            $chain = stripslashes($chain);
-        }
+    public function escapeString($chain)
+    {
+        // if(get_magic_quotes_gpc() != 0){
+        //     $chain = stripslashes($chain);
+        // }
         $the_return = $this->conn->real_escape_string($chain);
         return $the_return;
     }
@@ -97,17 +107,19 @@ class Query extends AbstractQuery{
      * @return $this->_state, String
      * Note: Function that sets the state of an action.
      */
-    public function getState(){
-        return $this->_state;	
+    public function getState()
+    {
+        return $this->_state;
     }
     /**
      * getLastId public function
      * @return $this->_lastId, String
      * Note: Function that returns the last ID.
      */
-    public function getLastId(){
+    public function getLastId()
+    {
         return $this->_lastId;
-    }	
+    }
     /**
      * getQuery public function
      * @uses $this->_query, String
@@ -115,11 +127,12 @@ class Query extends AbstractQuery{
      * @return $recordset, Array
      * Note: Function to inject SQL to the Database (selects preferably), resets a state and returns an array with the values of the query.
      */
-    public function getQuery(){
-        if(!empty($this->_query)){
+    public function getQuery()
+    {
+        if (!empty($this->_query)) {
             $recordset = array();
 
-            if( $res = $this->conn->query($this->_query) ){
+            if ($res = $this->conn->query($this->_query)) {
                 $isUpdate = strpos($this->_query, 'UPDATE');
                 $isInsert = strpos($this->_query, 'INSERT');
                 $isDelete = strpos($this->_query, 'DELETE');
@@ -129,35 +142,35 @@ class Query extends AbstractQuery{
 
                     $numRow = $res->num_rows;
 
-                    if(!is_bool($res) and $numRow>0){
-                        while($aux = $res->fetch_object()){
+                    if (!is_bool($res) and $numRow > 0) {
+                        while ($aux = $res->fetch_object()) {
                             $recordset[] = $aux;
                         }
                         $res->free();
                         $this->setState('impact');
 
-                        if(CONFIG_TRIGGER==true){
+                        if (CONFIG_TRIGGER == true) {
                             $this->trigger($this->_query);
                         }
                         return $recordset;
-                    }else{
+                    } else {
                         $this->setState('impact');
 
-                        if(CONFIG_TRIGGER==true){
+                        if (CONFIG_TRIGGER == true) {
                             $this->trigger($this->_query);
                         }
                     }
-                }else{
-                    if ($isUpdate === true){
+                } else {
+                    if ($isUpdate === true) {
                         $this->setLastId($this->conn->insert_id);
                     }
                     $this->setState('impact');
 
-                    if(CONFIG_TRIGGER==true){
+                    if (CONFIG_TRIGGER == true) {
                         $this->trigger($this->_query);
                     }
                 }
-            }else{
+            } else {
                 $this->setState($this->conn->error);
             }
         }
@@ -169,26 +182,27 @@ class Query extends AbstractQuery{
      * @return $recordset, Array
      * Note: Function to inject SQL to the Database (selects preferably), returns the number of records.
      */
-    public function getQueryTotalNum(){
-        if(!empty($this->_query)){
+    public function getQueryTotalNum()
+    {
+        if (!empty($this->_query)) {
             $recordset = array();
 
-            if( $res = $this->conn->query($this->_query) ){
+            if ($res = $this->conn->query($this->_query)) {
                 $numRow = $res->num_rows;
 
-                if(!is_bool($res) and $numRow>0){
+                if (!is_bool($res) and $numRow > 0) {
                     $res->free();
                     $this->setState('impact');
 
-                    if(CONFIG_TRIGGER==true){
+                    if (CONFIG_TRIGGER == true) {
                         $this->trigger($this->_query);
                     }
 
                     return $numRow;
-                }else{
+                } else {
                     $this->setState('impact');
                 }
-            }else{
+            } else {
                 $this->setState($this->conn->error);
             }
         }
@@ -200,15 +214,16 @@ class Query extends AbstractQuery{
      * @uses $this->setLastId, Function
      * Note: Function to make inserts in the Database, returns the ID of the query.
      */
-    public function setInsert(){
-        if( $result = $this->conn->query($this->_query) ){
+    public function setInsert()
+    {
+        if ($result = $this->conn->query($this->_query)) {
             $this->setLastId($this->conn->insert_id);
             $this->setState('impact');
 
-            if(CONFIG_TRIGGER==true){
+            if (CONFIG_TRIGGER == true) {
                 $this->trigger($this->_query);
             }
-        }else{
+        } else {
             $this->setState($this->conn->error);
         }
     }
@@ -218,14 +233,15 @@ class Query extends AbstractQuery{
      * @usee $this->setState, Function
      * Note: Function to manipulate the DELETE.
      */
-    public function setDelete(){
-        if( $result = $this->conn->query($this->_query) ){
+    public function setDelete()
+    {
+        if ($result = $this->conn->query($this->_query)) {
             $this->setState('impact');
 
-            if(CONFIG_TRIGGER==true){
+            if (CONFIG_TRIGGER == true) {
                 $this->trigger($this->_query);
             }
-        }else{
+        } else {
             $this->setState($this->conn->error);
         }
     }
@@ -235,14 +251,15 @@ class Query extends AbstractQuery{
      * @usee $this->setState, Function
      * Note: Function to manipulate the UPDATE.
      */
-    public function setUpdate(){
-        if( $result = $this->conn->query($this->_query) ){
+    public function setUpdate()
+    {
+        if ($result = $this->conn->query($this->_query)) {
             $this->setState('impact');
 
-            if(CONFIG_TRIGGER==true){
+            if (CONFIG_TRIGGER == true) {
                 $this->trigger($this->_query);
             }
-        }else{
+        } else {
             $this->setState($this->conn->error);
         }
     }
@@ -252,24 +269,26 @@ class Query extends AbstractQuery{
      * @usee $this->setState, Function
      * Note: Function to make direct consultations.
      */
-    public function setInjection(){
-        if( $result = $this->conn->query($this->_query) ){
+    public function setInjection()
+    {
+        if ($result = $this->conn->query($this->_query)) {
             $this->setState('impact');
-        }else{
+        } else {
             $this->setState($this->conn->error);
         }
     }
 
-    public function setManyInjection(){
-        $queries = explode('||',$this->_query);
+    public function setManyInjection()
+    {
+        $queries = explode('||', $this->_query);
         $leng_queries = count($queries);
 
-        for($i=0; $i<$leng_queries; $i++){
-            if( $leng_queries-1 == $i ){
+        for ($i = 0; $i < $leng_queries; $i++) {
+            if ($leng_queries - 1 == $i) {
                 $result = $this->conn->query($queries[$i]);
                 $numRow = $result->num_rows;
 
-                if(!is_bool($result) and $numRow>0){
+                if (!is_bool($result) and $numRow > 0) {
 
                     $recordset[] = $result->fetch_object();
                     $result->free();
@@ -279,13 +298,13 @@ class Query extends AbstractQuery{
                     //     $this->trigger($queries[$i]);
                     // }
                     return $recordset;
-                }else{
+                } else {
                     $this->setState('impact');
                     // if(CONFIG_TRIGGER==true){
                     //     $this->trigger($queries[$i]);
                     // }
                 }
-            }else{
+            } else {
                 $this->conn->query($queries[$i]);
             }
         }
@@ -297,10 +316,10 @@ class Query extends AbstractQuery{
      * @uses setTriggerInjection(), Function
      * Note: Generate data log
      */
-    public function trigger($var){
-        require_once( dirname(__FILE__) . "/../../../_lib/trigger/Class.Trigger.Injection.php");
+    public function trigger($var)
+    {
+        require_once(dirname(__FILE__) . "/../../../_lib/trigger/Class.Trigger.Injection.php");
         $t = new TriggerInjection();
         $t->setTriggerInjection(false, $var, CONFIG_TRIGGER, CONFIG_TRIGGER_PUGE, CONFIG_TRIGGER_VARS);
     }
 }
-?>

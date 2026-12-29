@@ -124,7 +124,7 @@ $share_whatsapp_body = $setting_share_whatsapp_body;
 
 $share_copete = $the_section_copete;
 $share_description = $section_meta_description;
-$share_description_utf8 = utf8_decode($share_description);
+$share_description_utf8 = mb_convert_encoding($share_description, 'ISO-8859-1', mb_detect_encoding($share_description));
 
 if (empty($section_title)) {
   $page_title = $setting_title;

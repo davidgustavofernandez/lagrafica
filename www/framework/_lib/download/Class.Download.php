@@ -18,7 +18,7 @@ class Download
 	 * @var string
 	 */
 	private $_file;
-	
+
 	/**
 	 * _filePath Path del archivo
 	 *
@@ -27,7 +27,7 @@ class Download
 	 */
 	private $_filePath;
 	private $_filePathRelated;
-	
+
 	/**
 	 * _browserType Tipo de Browser
 	 *
@@ -35,7 +35,7 @@ class Download
 	 * @var string
 	 */
 	private $_browserType;
-	
+
 	/**
 	 * _mimeType Tipo Mime
 	 *
@@ -43,7 +43,7 @@ class Download
 	 * @var string
 	 */
 	private $_mimeType;
-	
+
 	/**
 	 * _downloadName Nombre del archivo de descarga
 	 *
@@ -51,34 +51,34 @@ class Download
 	 * @var string
 	 */
 	private $_downloadName;
-	
+
 	private $_extPermitidas = array();
 	private $_pathsPermitidos = array();
-	
+
 	/**
 	 * Constructor
 	 * @see __construct()
 	 */
 	public function __construct()
 	{
-		
+
 	}
 	/*public function __construct($file, $mimeType = '', $downloadName = '')
-	{
-		if(!file_exists($file))
-		{
-			return;
-		}
-		
-		$this->_file = $file;
-		$this->_mimeType = $mimeType;
+				   {
+					   if(!file_exists($file))
+					   {
+						   return;
+					   }
+					   
+					   $this->_file = $file;
+					   $this->_mimeType = $mimeType;
 
-		if($downloadName != '')
-			$this->_downloadName = $downloadName;
-		else
-			$this->_downloadName = $file;
-	}*/
-	
+					   if($downloadName != '')
+						   $this->_downloadName = $downloadName;
+					   else
+						   $this->_downloadName = $file;
+				   }*/
+
 	/**
 	 * setFile function
 	 * 
@@ -89,7 +89,7 @@ class Download
 	{
 		$this->_file = $file;
 	}
-	
+
 	/**
 	 * setFilePath function
 	 * 
@@ -120,7 +120,7 @@ class Download
 	{
 		$this->_mimeType = ($this->_browserType == 'Internet Explorer' || $this->_browserType == 'opera') ? 'application/octetstream' : 'application/octet-stream';
 	}
-	
+
 	/**
 	 * setBrowserType function
 	 * 
@@ -131,7 +131,7 @@ class Download
 	{
 		$this->_browserType = $browserType;
 	}
-	
+
 	/**
 	 * setDownloadName function
 	 * 
@@ -142,15 +142,15 @@ class Download
 	{
 		$this->_downloadName = $downloadName;
 	}
-	
+
 	public function setExtPermitidas($extPermitidas)
 	{
-		$this->_extPermitidas = $extPermitidas;	
+		$this->_extPermitidas = $extPermitidas;
 	}
-	
+
 	public function setPathsPermitidos($setPathsPermitidos)
 	{
-		$this->_pathsPermitidos = $setPathsPermitidos;	
+		$this->_pathsPermitidos = $setPathsPermitidos;
 	}
 	/**
 	 * download function
@@ -161,59 +161,48 @@ class Download
 	public function download()
 	{
 		$extencion = explode(".", $this->_file);
-		if(count($extencion)>2)
-		{
+		if (count($extencion) > 2 && $extencion[1] != 'sql') {
 			return 'formato no valido.';
 			exit();
-		};
-		
-		$extArchivo = '.'.strtolower($extencion[1]);
-		
-		if( (in_array($extArchivo, $this->_extPermitidas)) )
-		{
-			if( (in_array($this->_filePath, $this->_pathsPermitidos)) )
-			{
-				if(!file_exists($this->_filePathRelated.$this->_filePath.$this->_file))
-				{
+		}
+		;
+
+		$extArchivo = '.' . strtolower($extencion[1]);
+
+		if ((in_array($extArchivo, $this->_extPermitidas))) {
+			if ((in_array($this->_filePath, $this->_pathsPermitidos))) {
+				if (!file_exists($this->_filePathRelated . $this->_filePath . $this->_file)) {
 					return;
 				}
-				if(!empty($this->_downloadName))
-				{
+				if (!empty($this->_downloadName)) {
 					$this->_downloadName = $this->_file;
 				}
-		
+
 				header('Content-Type: ' . $this->_mimeType);
-				header('Content-Length: ' . filesize($this->_filePathRelated.$this->_filePath.$this->_file));
+				header('Content-Length: ' . filesize($this->_filePathRelated . $this->_filePath . $this->_file));
 				header('Content-Transfer-Encoding: binary');
 				header('Expires: ' . gmdate('D, d M Y H:i:s') . ' GMT');
-				
-				if ($this->_browserType == 'Internet Explorer') 
-				{
+
+				if ($this->_browserType == 'Internet Explorer') {
 					header('Content-Disposition: attachment; filename="' . $this->_downloadName . '"');
 					header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
 					header('Pragma: public');
-				} 
-				else
-				{
+				} else {
 					header('Content-Disposition: attachment; filename="' . $this->_downloadName . '"');
 					header('Pragma: no-cache');
 				}
-				
-				readfile($this->_filePathRelated.$this->_filePath.$this->_file);
-			}
-			else
-			{
+
+				readfile($this->_filePathRelated . $this->_filePath . $this->_file);
+			} else {
 				return 'formato no valido...';
 				exit();
 			}
-		}
-		else
-		{
+		} else {
 			return 'formato no valido..';
 			exit();
 		}
 	}
-	
+
 	/**
 	 * Destructor borra el objeto
 	 * @see __destruct()

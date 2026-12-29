@@ -1,0 +1,57 @@
+.navbar-nav {
+    --bs-nav-link-font-size: 0.85rem;
+    --bs-nav-link-font-weight: 700;
+    --bs-navbar-active-color: var(--accent);
+}
+.navbar-brand {
+    color: transparent !important;
+    &:hover {
+        color: transparent !important;
+    }
+}
+
+.nav-link {
+    letter-spacing: 1px;
+    // &.active {
+    //     color: $primary;
+    // }
+}
+
+body.glued .navbar {
+    padding: 0px 0px 4px 0px;
+    .container {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        border-radius: 0 0 20px 20px;
+    }
+    .btn {
+        --bs-btn-padding-x: 1rem;
+        --bs-btn-padding-y: 0.5rem;
+        // line-height: 100%;
+        // height: 30px;
+        border-color: transparent;
+    }
+    .navbar-brand svg {
+        height: 30px;
+        width: 45px;
+    }
+    .nav-link {
+        padding-top: 6px;
+        padding-bottom: 5px;
+    }
+    .dropdown-toggle {
+        height: 40px;
+        img,
+        svg {
+            width: 45px;
+            height: 30px;
+            margin-top: 0px !important;
+            margin-bottom: 0 !important;
+        }
+    }
+    .navbar-brand {
+        margin: 0;
+        padding: 0;
+        height: 30px;
+    }
+}

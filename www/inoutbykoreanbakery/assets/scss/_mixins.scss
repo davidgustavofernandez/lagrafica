@@ -1,0 +1,221 @@
+// Mixins
+// Background Cover Mixin
+@mixin background-cover {
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+// Font Mixins
+@mixin body-font {
+    font-family: "Quicksand", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+@mixin gradient-theme {
+    background-color: $theme;
+    background-image: linear-gradient(358deg, #542ada, #4c0bce);
+}
+
+@mixin gradient-primary {
+    background-color: $primary;
+    // background-image: linear-gradient(120deg, $primary, $secondary);
+    background-image: linear-gradient(310deg, $secondary, $primary);
+}
+
+@mixin gradient-secondary {
+    background-color: $secondary;
+    background-image: linear-gradient(120deg, $secondary, $tertiary);
+}
+
+@mixin gradient-tertiary {
+    background-color: $tertiary;
+    background-image: linear-gradient(120deg, $tertiary, $secondary);
+}
+
+@mixin gradient-cuaternary {
+    background-color: #1eaf53;
+    background-image: linear-gradient(358deg, #1eaf53, #25d366);
+}
+
+// @mixin background-secondary {
+//   background-color: $primary;
+//   background-image: linear-gradient(120deg, $primary, $tertiary3);
+// }
+
+// @mixin background-tertiary {
+//   background-color: $secondary1;
+//   background-image: linear-gradient(120deg, $primary2, $tertiary3);
+// }
+.btn {
+    --bs-btn-padding-x: 1.5rem;
+    --bs-btn-padding-y: 0.75rem;
+    --bs-btn-font-size: 0.75rem;
+    --bs-btn-font-weight: 700;
+    font-size: var(--bs-btn-font-size);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--bd-theme);
+    --bs-btn-border-color: var(--bd-theme);
+    --bs-btn-hover-color: var(--bd-white);
+    --bs-btn-hover-bg: var(--bd-theme);
+    --bs-btn-hover-border-color: var(--bd-theme);
+    --bs-btn-focus-shadow-rgb: 203, 12, 159;
+    --bs-btn-active-color: var(--bd-white);
+    --bs-btn-active-bg: var(--bd-theme);
+    --bs-btn-active-border-color: var(--bd-theme);
+    --bs-btn-active-shadow: none;
+    --bs-btn-disabled-color: var(--bd-theme);
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var(--bd-theme);
+    --bs-gradient: none;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var($secondary);
+    --bs-btn-border-color: var($secondary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var($secondary);
+    --bs-btn-hover-border-color: var($secondary);
+    --bs-btn-focus-shadow-rgb: 108, 117, 125;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var($secondary);
+    --bs-btn-active-border-color: var($secondary);
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: var($secondary);
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var($secondary);
+    --bs-gradient: none;
+}
+
+// .btn:hover {
+//     color: var(--bs-btn-hover-color);
+//     background-color: var($secondary);
+//     border-color: var($secondary);
+// }
+
+.btn-outline-primary-white {
+    --bs-btn-color: var(--bd-white);
+    --bs-btn-border-color: var(--bd-white);
+    --bs-btn-hover-color: var(--bd-theme);
+    --bs-btn-hover-bg: var(--bd-white);
+    --bs-btn-hover-border-color: var(--bd-white);
+    --bs-btn-focus-shadow-rgb: 203, 12, 159;
+    --bs-btn-active-color: var(--bd-theme);
+    --bs-btn-active-bg: var(--bd-white);
+    --bs-btn-active-border-color: var(--bd-white);
+    --bs-btn-active-shadow: none;
+    --bs-btn-disabled-color: var(--bd-white);
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var(--bd-white);
+    --bs-gradient: none;
+}
+
+.btn-lg {
+    --bs-btn-padding-y: 1rem;
+    --bs-btn-font-size: 0.875rem;
+    --bs-btn-border-radius: 0.5rem;
+}
+
+.btn-sm {
+    --bs-btn-padding-y: 0.5rem;
+    --bs-btn-font-size: 0.75rem;
+    --bs-btn-border-radius: 0.5rem;
+}
+
+.btn-xs {
+    --bs-btn-padding-y: 0.25rem;
+    --bs-btn-padding-x: 0.5rem;
+    --bs-btn-font-size: 0.75rem;
+}
+
+.btn-outline-tertiary {
+    --bs-btn-color: #f69b16;
+    --bs-btn-border-color: #f69b16;
+    --bs-btn-hover-color: var(--bd-white);
+    --bs-btn-hover-bg: var(--bd-theme);
+    --bs-btn-hover-border-color: var(--bd-theme);
+    --bs-btn-focus-shadow-rgb: 203, 12, 159;
+    --bs-btn-active-color: var(--bd-white);
+    --bs-btn-active-bg: var(--bd-theme);
+    --bs-btn-active-border-color: var(--bd-theme);
+    --bs-btn-active-shadow: none;
+    --bs-btn-disabled-color: var(--bd-theme);
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var(--bd-theme);
+    --bs-gradient: none;
+}
+
+// Background
+
+.bg-gradient-theme {
+    background-image: linear-gradient(316deg, #6366f1, #4c0bce);
+}
+
+.bg-gradient-primary {
+    background-image: linear-gradient(310deg, $bg-primary2, $bg-primary);
+}
+
+.bg-gradient-secondary {
+    background-image: linear-gradient(310deg, #627594, #a8b8d8);
+}
+
+.bg-gradient-success {
+    background-image: linear-gradient(310deg, #17ad37, #98ec2d);
+}
+
+.bg-gradient-info {
+    background-image: linear-gradient(310deg, #2152ff, #21d4fd);
+}
+
+.bg-gradient-warning {
+    background-image: linear-gradient(310deg, #f53939, #fbcf33);
+}
+
+.bg-gradient-danger {
+    background-image: linear-gradient(310deg, #ea0606, #ff667c);
+}
+
+.bg-gradient-light {
+    background-image: linear-gradient(310deg, #ced4da, #ebeff4);
+}
+
+.bg-gradient-dark {
+    background-image: linear-gradient(310deg, #141727, #3a416f);
+}
+.bg-gradient-grey {
+    background-image: linear-gradient(0deg, #06070c, #06070c);
+}
+.bg-gradient-grey-two {
+    background-image: linear-gradient(0deg, #fff, #fff);
+}
+
+.bg-theme {
+    background-color: $theme;
+}
+.bg-primary {
+    background-color: $primary;
+}
+.bg-secondary {
+    background-color: $secondary;
+}
+.bg-tertiary {
+    background-color: $tertiary;
+}
+.gradient-theme {
+    @include gradient-theme;
+}
+.gradient-primary {
+    @include gradient-primary;
+}
+.gradient-secondary {
+    @include gradient-secondary;
+}
+.gradient-tertiary {
+    @include gradient-tertiary;
+}
+.gradient-cuaternary {
+    @include gradient-cuaternary;
+}

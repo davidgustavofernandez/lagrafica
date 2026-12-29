@@ -40,7 +40,7 @@ abstract class AbstractQuery{
     /**
      * Configuration protected variable values, 
      * @access protected 
-     * @var string
+     * @var Object
      * @return conn
      */
     public $conn; 
@@ -137,4 +137,3 @@ abstract class AbstractQuery{
      */
     abstract public function trigger($var);
 }
-?>

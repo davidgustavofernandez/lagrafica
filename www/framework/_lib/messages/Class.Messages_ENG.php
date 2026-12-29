@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Messages, System messages
  * 
@@ -12,7 +13,8 @@
  * @package {SMVC} Simple Model View Controller
  * @subpackage framework
  */
-class Messages{	
+class Messages
+{
   /**
    * Configuration values
    * @access private
@@ -23,14 +25,15 @@ class Messages{
    * Constructor sets up
    * @see __construct()
    */
-  public function __construct(){}
+  public function __construct() {}
   /**
    * setMessage function
    * Note: Function that is responsible for setting $_messages according to a given index
    * @uses $indice_1, String
    * @uses $indice_2, String
    */
-  public function setMessage($indice_1, $indice_2){
+  public function setMessage($indice_1, $indice_2)
+  {
     $message = array(
       'global' => array(
         // 2xx: Requests correct
@@ -165,6 +168,7 @@ class Messages{
         'generate_json' => '<i class="fa fa-cogs" aria-hidden="true"></i> Generate Cars</a>',
         'run_migration' => '<i class="fa fa-cogs" aria-hidden="true"></i> Migrate to SECURE</a>',
         'refresh_json' => '<i class="fa fa-refresh" aria-hidden="true"></i> Refresh Cars</a>',
+        'batchStock' => '<i class="fa fa-cogs" aria-hidden="true"></i> Generar Stock</a>',
       ),
       'view_profile_nav' => array(
         'profile' => '<i class="fa fa-user fa-fw"></i> Profile',
@@ -213,7 +217,7 @@ class Messages{
         'api_credentials_1' => 'Below are the credentials to be able to consume the services of the API.<br>',
         'api_credentials_2' => '\'public_Key\' and \'personal_key\' have to be sent encoded in base 64 encode<br><br>',
         'api_credentials_3' => 'List of entities (Controllers) that can be consumed by the API',
-        'api_credentials_4' => '<strong>Note:</strong> \'Administrators\' requires special permits.<br><strong>private_Key:</strong> '.CRYPT_VAR_WEB_SERVICE_KEY.'<br><br>',
+        'api_credentials_4' => '<strong>Note:</strong> \'Administrators\' requires special permits.<br><strong>private_Key:</strong> ' . CRYPT_VAR_WEB_SERVICE_KEY . '<br><br>',
         'api_credentials_5' => 'Pre-defined methods',
         'api_credentials_6' => '<ul><li>List</li><li>Paged listing</li><li>Detail</li><li>Insert</li><li>To update</li><li>Delete</li></ul>',
         'api_credentials_7' => 'Examples',
@@ -289,32 +293,32 @@ class Messages{
         '800' => 'Corroborate: <br/> Province'
       ),
       'login' => array(
-       // 1x Customized errors
-       '10' => 'Incorrect username or password.',
-       // 2xx: Correct requests
-       '200' => 'The data was processed successfully. <br> An email has been sent to retrieve the password ',
-       '201' => 'Your Password was changed correctly <br> <a href="index.php?controller=login&action=login" target="_self" class="btn btn-wm btn-default"> Login </a> ',
-       // 4xx Client errors
-       '400' => 'There was an error in sending the data. <br> Please try again later. <br> Sorry for the inconvenience. ',
-       // 5xx Server errors
-       '500' => 'Account invalidated.',
-       '501' => 'Can not find the user <br> <a href="index.php?controller=login&action=login" target="_self"> Login </a>',
-       '502' => 'This option was used previously. <br> Please manage a new password. <br> You will receive an email with a valid access. <br> Sorry for the inconvenience. <br> <a href = "index.php? controller = login & action = login" target = "_ self "> Login </a> ',
-       // 6xx Perzonalized errors
-       '600' => 'Corroborate: <br/> The session is not created',
-       '601' => 'Corroborate: <br/> The token is not saved in the session',
-       '602' => 'Corroborate: <br/> The token does not match the session',
-       // 7xx Perzonalized errors
-       '700' => 'Corroborate: <br/> Missing TOKEN',
-       '701' => 'Corroborate: <br/> Missing Name',
-       '702' => 'Corroborate: <br/> Missing Company',
-       '703' => 'Corroborate: <br/> Missing Phone',
-       '704' => 'Corroborate: <br/> Missing Email',
-       '705' => 'Corroborate: <br/> Missing Motive',
-       '706' => 'Corroborate: <br/> Missing Message',
-       // 8xx Perzonalized Errors
-       '800' => 'Corroborate: <br/> Province'
-     )
+        // 1x Customized errors
+        '10' => 'Incorrect username or password.',
+        // 2xx: Correct requests
+        '200' => 'The data was processed successfully. <br> An email has been sent to retrieve the password ',
+        '201' => 'Your Password was changed correctly <br> <a href="index.php?controller=login&action=login" target="_self" class="btn btn-wm btn-default"> Login </a> ',
+        // 4xx Client errors
+        '400' => 'There was an error in sending the data. <br> Please try again later. <br> Sorry for the inconvenience. ',
+        // 5xx Server errors
+        '500' => 'Account invalidated.',
+        '501' => 'Can not find the user <br> <a href="index.php?controller=login&action=login" target="_self"> Login </a>',
+        '502' => 'This option was used previously. <br> Please manage a new password. <br> You will receive an email with a valid access. <br> Sorry for the inconvenience. <br> <a href = "index.php? controller = login & action = login" target = "_ self "> Login </a> ',
+        // 6xx Perzonalized errors
+        '600' => 'Corroborate: <br/> The session is not created',
+        '601' => 'Corroborate: <br/> The token is not saved in the session',
+        '602' => 'Corroborate: <br/> The token does not match the session',
+        // 7xx Perzonalized errors
+        '700' => 'Corroborate: <br/> Missing TOKEN',
+        '701' => 'Corroborate: <br/> Missing Name',
+        '702' => 'Corroborate: <br/> Missing Company',
+        '703' => 'Corroborate: <br/> Missing Phone',
+        '704' => 'Corroborate: <br/> Missing Email',
+        '705' => 'Corroborate: <br/> Missing Motive',
+        '706' => 'Corroborate: <br/> Missing Message',
+        // 8xx Perzonalized Errors
+        '800' => 'Corroborate: <br/> Province'
+      )
     );
     $this->_message = isset($message[$indice_1][$indice_2]) ? $message[$indice_1][$indice_2] : 'Error 1001';
   }
@@ -325,7 +329,8 @@ class Messages{
    * @uses $indice_2, String
    * @return string
    */
-  public function getMessage($indice_1, $indice_2){
+  public function getMessage($indice_1, $indice_2)
+  {
     $this->setMessage($indice_1, $indice_2);
     return $this->_message;
   }
@@ -336,8 +341,9 @@ class Messages{
    * @uses $indice_2, String
    * @return string
    */
-  public function getPageMessage($txt_1='', $indice_1, $indice_2, $txt_2=''){
-    $html = utf8_encode($txt_1 . $this->getMessage($indice_1, $indice_2) . $txt_2);
+  public function getPageMessage($txt_1 = '', $indice_1, $indice_2, $txt_2 = '')
+  {
+    $html = mb_convert_encoding($txt_1 . $this->getMessage($indice_1, $indice_2) . $txt_2, 'UTF-8', mb_list_encodings());
     return $html;
   }
   /**
@@ -347,14 +353,15 @@ class Messages{
    * @uses $data, Array
    * @return string
    */
-  private function _parseTpl($filename, $data){
+  private function _parseTpl($filename, $data)
+  {
     $q = file_get_contents($filename);
-    foreach ($data as $key => $value){
-      if( is_array($value) ){
+    foreach ($data as $key => $value) {
+      if (is_array($value)) {
         print_r($value);
         die('Corroborar template de datos');
       }
-      $q = str_replace('{'.$key.'}', $value, $q);
+      $q = str_replace('{' . $key . '}', $value, $q);
     }
     return $q;
   }
@@ -365,7 +372,8 @@ class Messages{
    * @uses $indice_2, String
    * @return string
    */
-  public function getMessageEntites($indice_1, $indice_2){
+  public function getMessageEntites($indice_1, $indice_2)
+  {
     $this->setMessage($indice_1, $indice_2);
     //return htmlentities($this->_message);
     return $this->_message;
@@ -374,8 +382,8 @@ class Messages{
    * Destroyer erases the object when it is no longer used
    * @see __destruct()
    */
-  public function __destruct(){
+  public function __destruct()
+  {
     //unset($this); // Deprecate
   }
 }
-?>

@@ -18,7 +18,7 @@ if( is_array($resultExport) ){
     $cantidadRecords = count($resultExport);
     
     foreach($this->_fields_show_fild as $campo){
-        array_push($arrayTitulos, utf8_decode($campo['name']));
+        array_push($arrayTitulos, mb_convert_encoding($campo['name'], 'ISO-8859-1', 'UTF-8'));
     }
     # Creamos los nombres de los campos
     $excel->newTr($arrayTitulos);
@@ -31,7 +31,7 @@ if( is_array($resultExport) ){
             if($fields['field']=='password'){
                 array_push($arrayConten, '••••••••');
             } else {
-                array_push($arrayConten, utf8_decode($record->{$fields['field']}));
+                array_push($arrayConten, mb_convert_encoding($record->{$fields['field']}, 'ISO-8859-1', 'UTF-8'));
             }
         }
         $excel->newTr($arrayConten);

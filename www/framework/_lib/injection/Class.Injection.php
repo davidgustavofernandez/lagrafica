@@ -102,10 +102,10 @@ class Injection
      */
 	public function escapeString($chain)
 	{
-		if(get_magic_quotes_gpc() != 0)
-		{
-        	$chain = stripslashes($chain);
-		}
+		// if(get_magic_quotes_gpc() != 0)
+		// {
+        // 	$chain = stripslashes($chain);
+		// }
 		$connex = new mysqli(CONFIG_DB_HOST, CONFIG_DB_USER, CONFIG_DB_PASS, CONFIG_DB_NAME, CONFIG_DB_PORT) or trigger_error($connex->error($connex),E_USER_ERROR);
 		$retorno = $connex->real_escape_string($chain);
 		$connex->close();

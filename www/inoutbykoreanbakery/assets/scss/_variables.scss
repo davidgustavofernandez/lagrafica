@@ -1,0 +1,76 @@
+// Variables
+$theme: #ea6927;
+
+// Restated Bootstrap Variables
+$white: #fff !default;
+$gray-100: #f8f9fa !default;
+$gray-200: #e9ecef !default;
+$gray-300: #dee2e6 !default;
+$gray-400: #ced4da !default;
+$gray-500: #adb5bd !default;
+$gray-600: #868e96 !default;
+$gray-700: #495057 !default;
+$gray-800: #343a40 !default;
+$gray-900: #212529 !default;
+$black: #000 !default;
+
+$primary: #ea6927 !default;
+$default: $primary;
+$susses: #198754 !default;
+$info: #0dcaf0 !default;
+$warning: #ffc107 !default;
+$danger: #dc3545 !default;
+
+$secondary: #6c757d !default; //#7928ca
+$tertiary: #2b86c5 !default;
+$quaternary: #ffc107 !default;
+$septuagenarian: #ff2525 !default;
+$whatsapp: #25d366 !default;
+
+$text-default: #344767 !default;
+$text-primary: #cb0c9f !default;
+$text-secondary: $primary !default;
+
+$bg-primary: #ea6927 !default;
+$bg-primary2: #d25414 !default;
+$bg-secondary: #6c757d !default; //#7928ca
+$bg-tertiary: #2b86c5 !default;
+$bg-quaternary: #ffc107 !default;
+$bg-septuagenarian: #ff2525 !default;
+
+$bg-default: $bg-primary;
+$bg-susses: #198754 !default;
+$bg-info: #0dcaf0 !default;
+$bg-warning: #ffc107 !default;
+$bg-danger: #dc3545 !default;
+
+:root {
+    --bs-link-opacity: 0.75;
+    --bs-link-underline-opacity: 0.75;
+    --bs-secondary-rgb: 255, 255, 255;
+
+    --bd-theme: #ea6927;
+    --bd-white: #ffffff;
+    --bd-white-rgb: 255, 255, 255;
+    --bd-white-bg: var(--bd-white);
+
+    --bs-card-color: #ea6927;
+
+    --bd-magenta: #cb0c9f;
+    --bd-magenta-rgb: 227, 0, 155;
+    --bd-magenta-bg: var(--bd-magenta);
+
+    --bd-violet: #712cf9;
+    --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+    --bd-violet-bg: var(--bd-violet);
+
+    --bd-accent: #ffe484;
+    --bd-accent-rgb: 255, 228, 132;
+    --bd-pink-rgb: 214, 51, 132;
+    --bd-teal-rgb: 32, 201, 151;
+    --bd-toc-color: var(--bd-violet);
+    --bd-sidebar-link-bg: rgba(var(--bd-violet-rgb), 0.1);
+    --bd-callout-link: 10, 88, 202;
+    --bd-callout-code-color: #ab296a;
+    --bd-pre-bg: var(--bs-tertiary-bg);
+}

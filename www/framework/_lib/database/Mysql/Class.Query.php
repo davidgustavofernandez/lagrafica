@@ -183,10 +183,10 @@ class Query
      */
 	public function escapeString($chain)
 	{
-		if(get_magic_quotes_gpc() != 0) 
-		{
-        	$chain = stripslashes($chain);
-		}
+		// if(get_magic_quotes_gpc() != 0) 
+		// {
+        // 	$chain = stripslashes($chain);
+		// }
 		$the_return = function_exists("mysql_real_escape_string") ? mysql_real_escape_string($chain) : mysql_escape_string($chain);
 		return $the_return;
 	}

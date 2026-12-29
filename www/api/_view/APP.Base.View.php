@@ -19,34 +19,34 @@ switch ($action) {
     $tpl_main = $retorno;
     break;
 
-    // case 'listar':
-    //   if( is_array($resultSelect) ){
-    //     $cantidadRecords = count($resultSelect);
+  // case 'listar':
+  //   if( is_array($resultSelect) ){
+  //     $cantidadRecords = count($resultSelect);
 
-    //     $data = array(
-    //       'error' => false,
-    //       'controller' => $this->_controller,
-    //       'action' => $this->_action,
-    //       //'pRecords' => $pagerRecords,
-    //       'pCantidad' => $pagerQuantity,
-    //       'pPaginar' => $pagerPage,
-    //       //'pLink' => $pagerLink,
-    //       //'pPropagate' => $pagerPropagate,
-    //       'data' => $resultSelect
-    //     );
-    //     $retorno = json_encode($data);
-    //   }else{
-    //     $data = array(
-    //       'error' => true,
-    //       'controller' => $this->_controller,
-    //       'action' => $this->_action,
-    //       'data' => $sin
-    //     );
-    //     $retorno = json_encode($data);
-    //   }
+  //     $data = array(
+  //       'error' => false,
+  //       'controller' => $this->_controller,
+  //       'action' => $this->_action,
+  //       //'pRecords' => $pagerRecords,
+  //       'pCantidad' => $pagerQuantity,
+  //       'pPaginar' => $pagerPage,
+  //       //'pLink' => $pagerLink,
+  //       //'pPropagate' => $pagerPropagate,
+  //       'data' => $resultSelect
+  //     );
+  //     $retorno = json_encode($data);
+  //   }else{
+  //     $data = array(
+  //       'error' => true,
+  //       'controller' => $this->_controller,
+  //       'action' => $this->_action,
+  //       'data' => $sin
+  //     );
+  //     $retorno = json_encode($data);
+  //   }
 
-    //   $tpl_main = $retorno;
-    // break;
+  //   $tpl_main = $retorno;
+  // break;
 
   case 'listed':
     if (is_array($resultSelect)) {
@@ -160,13 +160,15 @@ switch ($action) {
     break;
 
   case 'detail':
-    if (is_object($resultSingle['0'])) {
+
+    if (is_object($resultSingle['0']['0'])) {
       $data = array(
         'error' => false,
         'controller' => $this->_controller,
         'action' => $this->_action,
         'structure' => $table_fields,
-        'data' => $resultSingle['0']
+        'data' => $resultSingle['0']['0'],
+        'query' => $resultSingle['1']
       );
       $retorno = json_encode($data);
     } else {
@@ -174,7 +176,8 @@ switch ($action) {
         'error' => true,
         'controller' => $this->_controller,
         'action' => $this->_action,
-        'data' => $sin
+        'data' => $sin,
+        'query' => $resultSingle['1']
       );
       $retorno = json_encode($data);
     }
@@ -256,7 +259,8 @@ switch ($action) {
         'error' => false,
         'controller' => $this->_controller,
         'action' => $this->_action,
-        'data' => $result
+        'data' => $result[0],
+        'query' => $result[1]
       );
       $retorno = json_encode($data);
     } else {
@@ -265,7 +269,8 @@ switch ($action) {
         'error' => true,
         'controller' => $this->_controller,
         'action' => $this->_action,
-        'data' => $sin
+        'data' => $sin,
+        'query' => $result[1]
       );
       $retorno = json_encode($data);
     }
@@ -280,7 +285,8 @@ switch ($action) {
         'error' => false,
         'controller' => $this->_controller,
         'action' => $this->_action,
-        'data' => $result
+        'data' => $result[0],
+        'query' => $result[1]
       );
       $retorno = json_encode($data);
     } else {
@@ -289,7 +295,8 @@ switch ($action) {
         'error' => true,
         'controller' => $this->_controller,
         'action' => $this->_action,
-        'data' => $sin
+        'data' => $sin,
+        'query' => $result[1]
       );
       $retorno = json_encode($data);
     }
@@ -471,7 +478,8 @@ switch ($action) {
         'error' => false,
         'controller' => $this->_controller,
         'action' => $this->_action,
-        'data' => $result
+        'data' => $result[0],
+        'query' => $result[1]
       );
       $retorno = json_encode($data);
     } else {
@@ -479,7 +487,8 @@ switch ($action) {
         'error' => true,
         'controller' => $this->_controller,
         'action' => $this->_action,
-        'data' => $sin
+        'data' => $sin,
+        'query' => $result[1]
       );
       $retorno = json_encode($data);
     }
@@ -489,8 +498,30 @@ switch ($action) {
     break;
 
   case 'listedAjax':
-    if ($this->_table == "users_galleries") {
-      $temp_table_name = 'galeria';
+    if ($this->_table == "admissions") {
+      $temp_table_name = 'admision';
+    } elseif ($this->_table == "appointments") {
+      $temp_table_name = 'turnos';
+    } elseif ($this->_table == "patients") {
+      $temp_table_name = 'pacientes';
+    } elseif ($this->_table == "patients_evolutions") {
+      $temp_table_name = 'evolucion';
+    } elseif ($this->_table == "copayments") {
+      $temp_table_name = 'copagos';
+    } elseif ($this->_table == "waiting") {
+      $temp_table_name = 'lista-de-espera';
+    } elseif ($this->_table == "internments") {
+      $temp_table_name = 'internaciones';
+    } elseif ($this->_table == "users") {
+      $temp_table_name = 'profesionales';
+    } elseif ($this->_table == "observations") {
+      $temp_table_name = 'observaciones';
+    } elseif ($this->_table == "users_licenses") {
+      $temp_table_name = 'profesionales-licencias';
+    } elseif ($this->_table == "users_availabilities") {
+      $temp_table_name = 'profesionales-disponibilidades';
+    } elseif ($this->_table == "users_availabilities_modules") {
+      $temp_table_name = 'profesionales-disponibilidades-modulos';
     } else {
       $temp_table_name = '';
     }
@@ -548,10 +579,10 @@ switch ($action) {
                   $in_path = 'media/';
                 }
 
-                if (file_exists($this->_files_path_physical . 'big/' . $resultSelect[$key]->$v)) {
-                  $in_path_big = 'big/';
-                } else if (file_exists($this->_files_path_physical . 'media/' . $resultSelect[$key]->$v)) {
+                if (file_exists($this->_files_path_physical . 'media/' . $resultSelect[$key]->$v)) {
                   $in_path_big = 'media/';
+                } else if (file_exists($this->_files_path_physical . 'big/' . $resultSelect[$key]->$v)) {
+                  $in_path_big = 'big/';
                 } elseif (file_exists($this->_files_path_physical . 'small/' . $resultSelect[$key]->$v)) {
                   $in_path_big = 'small/';
                 } elseif (file_exists($this->_files_path_physical . 'thumb/' . $resultSelect[$key]->$v)) {
@@ -560,7 +591,7 @@ switch ($action) {
 
                 $extencion = explode(".", $resultSelect[$key]->$v);
                 $extArchivo = '.' . strtolower($extencion[1]);
-                $extImages = array(".jpg", ".jpeg", ".gif", ".png", ".svg");
+                $extImages = array(".jpg", ".jpeg", ".gif", ".png", ".svg", ".webp");
 
                 if (in_array($extArchivo, $extImages) && $in_path == 'thumb/') {
                   $imagen_mostrar   = $this->_files_path_host . $in_path . $resultSelect[$key]->$v;
@@ -672,14 +703,12 @@ switch ($action) {
           }
         }
 
-
-
-        // Ver
+        // Cer
         $temp_array['actions'] = '<a href="javascript:void(0);" onClick="$(\'.modal-body\').load($(this).attr(\'data-href\'),function(){ $(\'#myModal\').modal({show:true});});" data-href="' . CONFIG_HOST_NAME_FRONTEND . $temp_table_name . '-ver.php?' . $element_fiel . '=' . $element_id . '&amp;" class="btn btn-primary btn-xxs bot-modal fa fa-eye" title="Ver Detalle"></a>';
         // Usaurios Dashboard
         if ($this->_table == "users_availabilities" || $this->_table == "users_availabilities_modules" || $this->_table == "users") {
           if (!empty($field_id_user) && !empty($field_id_user_value)) {
-            $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . 'profesionales-dashboard.php?' . $field_id_user . '=' . $field_id_user_value . '&amp;" class="btn btn-primary btn-xxs fa fa-th-large" title="Profesionales Dashboard "></a>';
+            $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . 'profesionales-dashboard.php?' . $field_id_user . '=' . $field_id_user_value . '&amp;" class="btn btn-primary btn-xxs fa fa-th-large" title="Profesionales Dashboard" target="_blank"></a>';
           }
         }
         // Editar
@@ -692,29 +721,22 @@ switch ($action) {
             // echo "\n";
             // echo $table_fields[$v]['field'].' | '.$resultSelect[$key]->$v."\n";
 
-            if (!empty($table_fields['over_shift']['field']) && !empty($resultSelect[$key]->over_shift)) {
-              $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . 'sobreturnos-editar.php?' . $element_fiel . '=' . $element_id . '&amp;" class="btn btn-primary btn-xxs fa fa-pencil" title="Editar"></a>';
-            } else {
-              $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . $temp_table_name . '-editar.php?' . $element_fiel . '=' . $element_id . '&amp;" class="btn btn-primary btn-xxs fa fa-pencil" title="Editar"></a>';
-            }
+            // if (!empty($table_fields['over_shift']['field']) && !empty($resultSelect[$key]->over_shift)) {
+            //   $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . 'sobreturnos-editar.php?' . $element_fiel . '=' . $element_id . '&amp;" class="btn btn-primary btn-xxs fa fa-pencil" title="Editar" target="_blank"></a>';
+            // } else {
+            //   $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . $temp_table_name . '-editar.php?' . $element_fiel . '=' . $element_id . '&amp;" class="btn btn-primary btn-xxs fa fa-pencil" title="Editar" target="_blank"></a>';
+            // }
           } else {
-            $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . $temp_table_name . '-editar.php?' . $element_fiel . '=' . $element_id . '&amp;" class="btn btn-primary btn-xxs fa fa-pencil" title="Editar"></a>';
-          }
-        }
-        if (isset($value->$the_status)) {
-          if ($value->$the_status == 1) {
-            $temp_array['actions'] .= ' <a href="_ajax.php?action=' . $temp_table_name . 'State&amp;apply=0&amp;' . $element_fiel . '=' . $element_id . '&amp;token=' . $token . '&amp;" class="btn btn-primary btn-xxs  fa fa-check" title="Activo, click para desactivar"></a>';
-          } else {
-            $temp_array['actions'] .= ' <a href="_ajax.php?action=' . $temp_table_name . 'State&amp;apply=1&amp;' . $element_fiel . '=' . $element_id . '&amp;token=' . $token . '&amp;" class="btn btn-danger btn-xxs  fa fa-times" title="Desactivo, click para activar" style="width: 27px;"></a>';
+            $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . $temp_table_name . '-editar.php?' . $element_fiel . '=' . $element_id . '&amp;" class="btn btn-primary btn-xxs fa fa-pencil" title="Editar" target="_blank"></a>';
           }
         }
         // Borrar
-        if ($this->_table != "patients" && $this->_table != "copayments" && $this->_table != "users") {
-          $temp_array['actions'] .= ' <a href="_ajax.php?action=' . $temp_table_name . 'Erase&amp;' .  $element_fiel . '=' . $element_id . '&amp;token=' . $token . '&amp;" onclick="return confirm(\'Are you sure you want to DELETE this records?\rCAUTION: This action can not be undone! \');" class="btn btn-danger btn-xxs fa fa-trash-o" title="Borrar"></a>';
+        if ($this->_table != "patients" && $this->_table != "copayments" && $this->_table != "users" && $this->_table != "patients_evolutions") {
+          $temp_array['actions'] .= ' <a href="_ajax.php?action=' . $temp_table_name . 'Erase&amp;' . $element_fiel . '=' . $element_id . '&amp;token=' . $token . '&amp;" onclick="return confirm(\'Are you sure you want to DELETE this records?\rCAUTION: This action can not be undone! \');" class="btn btn-danger btn-xxs fa fa-trash-o" title="Borrar"></a>';
         }
         // Listar Evoluciones
         if ($this->_table == "patients") {
-          $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . 'evolucion-listado.php?' . $element_fiel . '=' . $element_id . '&amp;" class="btn btn-primary btn-xxs fa fa-id-card-o" title="Ver Evolución / Historia Cliníca "></a>';
+          $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . 'evolucion-listado.php?' . $element_fiel . '=' . $element_id . '&amp;" class="btn btn-primary btn-xxs fa fa-id-card-o" title="Ver Evolución / Historia Cliníca" target="_blank"></a>';
           $temp_array['actions'] .= ' <a href="' . CONFIG_HOST_NAME_FRONTEND . 'historia-clinica-pdf.php?' . $element_fiel . '=' . $element_id . '&amp;" target="_blank" class="btn btn-primary btn-xxs fa fa-download" title="Descargar Historia Cliníca"></a>';
         }
         // Crear Turno

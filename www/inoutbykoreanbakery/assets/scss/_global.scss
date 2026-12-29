@@ -1,0 +1,69 @@
+:root {
+    --accent: #ea6927;
+    --bs-secondary-color: #212529;
+}
+body {
+    overflow-x: hidden;
+    @include body-font;
+}
+
+p {
+    line-height: 1.75;
+}
+
+a {
+    color: $primary;
+    &:hover {
+        color: darken($primary, 10%);
+    }
+}
+
+.text-primary {
+    color: $primary !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    @include body-font;
+}
+
+h1 {
+    font-weight: 600;
+    font-size: 50px;
+}
+h2 {
+    font-weight: 600;
+    font-size: 35px;
+}
+h3 {
+    font-weight: 600;
+    font-size: 28px;
+}
+h4 {
+    font-size: 24px;
+}
+
+@media (min-width: 992px) {
+    .mobile {
+        display: none !important;
+    }
+
+    .desktop {
+        display: block !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .mobile {
+        display: block !important;
+    }
+
+    .desktop {
+        display: none !important;
+    }
+}

@@ -1,8 +1,7 @@
 # Activar RewriteEngine
-#RewriteEngine On
-#<IfModule mod_headers.c>
-#Header set Access-Control-Allow-Origin "*"
-#</IfModule>
+
+#RewriteEngine On #<IfModule mod_headers.c>
+#Header set Access-Control-Allow-Origin "\*" #</IfModule>
 
 <IfModule mod_headers.c>
 # One year for image files
@@ -39,10 +38,11 @@ ExpiresByType application/x-javascript "access plus 216000 seconds"
 </ifModule>
 
 # BEGIN FRAMEWORK
+
 <IfModule mod_rewrite.c>
 # Activar RewriteEngine
 RewriteEngine On
-RewriteBase /www/api/
+RewriteBase /api/
 RewriteCond %{SCRIPT_FILENAME} !-d
 RewriteCond %{SCRIPT_FILENAME} !-f
 RewriteRule ^([A-Za-z0-9-_]+)/?$ index.php/$1 [L]

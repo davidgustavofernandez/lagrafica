@@ -89,7 +89,7 @@ if($tracking_name!='count_carrito' && $tracking_name!='count_wish' && $tracking_
     'date' => $_f->date_decode(date('Y-m-d h:i:s'), TIME_ZONE, DATETIME_FORMAT),
     'modified' => $_f->date_decode(date('Y-m-d h:i:s'), TIME_ZONE, DATETIME_FORMAT),
     'public_key' => base64_encode(CRYPT_VAR_WEB_SERVICE),
-    'personal_key' => base64_encode('7usWlQCZ4v2L6Q0CrZYKzwwnh'),
+    'personal_key' => base64_encode(PERSONAL_API_TOKEN),
     'status' => '1'
   );
   $_r->setUrl($webservices);

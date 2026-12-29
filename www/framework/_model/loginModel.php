@@ -1,4 +1,5 @@
 <?php
+
 /**
  * loginModel, Model login
  * 
@@ -8,7 +9,8 @@
  * @package {SMVC} Simple Model View Controller
  * @subpackage Controller
  */
-class loginModel extends AppAbstractConnectInstance{
+class loginModel extends AppAbstractConnectInstance
+{
   /**
    * $_table, it will be the name of the table to be implemented (it is implemented as the name of the controller)
    * @access private
@@ -90,7 +92,7 @@ class loginModel extends AppAbstractConnectInstance{
   /**
    * $_p, instance of Propagate
    * @access private
-   * @var string
+   * @var object
    */
   private $_p;
   /**
@@ -118,17 +120,17 @@ class loginModel extends AppAbstractConnectInstance{
    */
   private $_search_on = array();
   /**
-     * $_search_filters, Array of fields and value, to be applied
-     * @access private
-     * @var array
-     */
-    private $_search_filters = array();
-    /**
-     * $_params_filter, Array with fields to be omitted in the insert
-     * @access private
-     * @var array
-     */
-    private $_params_filter = array();
+   * $_search_filters, Array of fields and value, to be applied
+   * @access private
+   * @var array
+   */
+  private $_search_filters = array();
+  /**
+   * $_params_filter, Array with fields to be omitted in the insert
+   * @access private
+   * @var array
+   */
+  private $_params_filter = array();
   /**
    * __construct function
    * @see __construct()
@@ -143,7 +145,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $this->_p, Instance
    * Note: Set the propagate instance
    */
-  public function setPropagate($p){
+  public function setPropagate($p)
+  {
     $this->_p = $p;
   }
   /**
@@ -151,7 +154,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $table, String
    * Note: Controller = name table
    */
-  public function setTable($table){
+  public function setTable($table)
+  {
     $this->_table = $table;
   }
   /**
@@ -159,7 +163,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $fields, Array
    * Note: Set of fields to use
    */
-  public function setFields($fields){
+  public function setFields($fields)
+  {
     $this->_fields = $fields;
   }
   /**
@@ -167,7 +172,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $field_applied, Array
    * Note: Set of specific field to use
    */
-  public function setFieldApplied($field_applied){
+  public function setFieldApplied($field_applied)
+  {
     $this->_field_applied = $field_applied;
   }
   /**
@@ -175,7 +181,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $field_applied_array, Array
    * Note: Set of specific fields to use
    */
-  public function setFieldAppliedArray($field_applied_array){
+  public function setFieldAppliedArray($field_applied_array)
+  {
     $this->_field_applied_array = (array)$field_applied_array;
   }
   /**
@@ -183,7 +190,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses valor, Variable
    * Note: setPager, indicates if pager applies
    */
-  public function setPager($pager=false){
+  public function setPager($pager = false)
+  {
     $this->_pager = $pager;
   }
   /**
@@ -191,7 +199,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $pager_quantity, number
    * Note: Amount per page
    */
-  public function setPagerQuantity($pager_quantity){
+  public function setPagerQuantity($pager_quantity)
+  {
     $this->_pager_quantity = $pager_quantity;
   }
   /**
@@ -199,7 +208,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $pager_page, number
    * Note: Actual page
    */
-  public function setPagerPage($pager_page){
+  public function setPagerPage($pager_page)
+  {
     $this->_pager_page = $pager_page;
   }
   /**
@@ -207,15 +217,17 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $key, number
    * Note: Primary KEY of the table
    */
-  public function setKey($key=''){
-    $this->_key = $key;	
+  public function setKey($key = '')
+  {
+    $this->_key = $key;
   }
   /**
    * setStatus public function
    * @uses $status, number
    * Note: Status field of a table (logical deletion applied)
    */
-  public function setStatus($status=''){
+  public function setStatus($status = '')
+  {
     $this->_status = $status;
   }
   /**
@@ -223,7 +235,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $order, string
    * Note: Field of a table to apply order
    */
-  public function setOrder($order=''){
+  public function setOrder($order = '')
+  {
     $this->_order = $order;
   }
   /**
@@ -231,7 +244,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $sort, string
    * Note: Campo para indicar el orden ASC DESC a aplicar en las consultas
    */
-  public function setSort($sort=''){
+  public function setSort($sort = '')
+  {
     $this->_sort = $sort;
   }
   /**
@@ -239,7 +253,8 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $search_on, String
    * Note: Matrix with fields where the search is applied
    */
-  public function setSearchOn($search_on){
+  public function setSearchOn($search_on)
+  {
     $this->_search_on = $search_on;
   }
   /**
@@ -247,16 +262,18 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses $search_filters, String
    * Note: Array of fields and value, to be applied 
    */
-  public function setSearchFilters($search_filters){
+  public function setSearchFilters($search_filters)
+  {
     $this->_search_filters = $search_filters;
   }
   /**
    * setParamFilter public function
    * @uses $_params_filter, String
    * Note: Function that seta array with fields to be omitted in the insert.
-  */
-  public function setParamFilter($params_filter){
-      $this->_params_filter = $params_filter;	
+   */
+  public function setParamFilter($params_filter)
+  {
+    $this->_params_filter = $params_filter;
   }
   /**
    * getStructureDatabase public function
@@ -270,37 +287,39 @@ class loginModel extends AppAbstractConnectInstance{
    * @uses CONFIG_DB_NAME, Constant
    * Note: Returns the structure of the database is the most important of the implementation of scaffolding. Everything related to the structure and metadata to solve the different views etc. etc. are inherited from the array $structure_bbddv
    */
-  public function getStructureDatabase(){
+  public function getStructureDatabase()
+  {
     $cl = new QueryMethods();
     $cl->setConn($this->_conn);
 
-    $path = dirname(__FILE__).'/../_lib/database/structure/data.inc';
+    $path = dirname(__FILE__) . '/../_lib/database/structure/data.inc';
 
     // Is the bbdd cached?
-    if(file_exists($path)){
+    if (file_exists($path)) {
       $estructura_bbdd = unserialize(file_get_contents($path));
       // Exist
-      if( !array_key_exists(CONFIG_DB_NAME, $estructura_bbdd) ){
+      if (!array_key_exists(CONFIG_DB_NAME, $estructura_bbdd)) {
         // The Database does not match the one in the cache. Delete the cache database
         $estructura_bbdd = $cl->getDatabaseDump(true);
       }
-    }else{ 
+    } else {
       // NO exist;
       $estructura_bbdd = $cl->getDatabaseDump(true);
     }
-    
+
     return $estructura_bbdd;
   }
   /**
-    * destroy public function
-    * Note: Delete the data in session. Use to "log off"
-    */
-  public function distroy(){}
+   * destroy public function
+   * Note: Delete the data in session. Use to "log off"
+   */
+  public function distroy() {}
   /**
    * getLogin public function
    * Note: Returns structure. Use for login
    */
-  public function getLogin(){
+  public function getLogin()
+  {
     $resultEdit = array(
       (object)array(
         'id_administrator' => '',
@@ -311,16 +330,16 @@ class loginModel extends AppAbstractConnectInstance{
         'user' => '',
         'password' => '',
         'moderator' => '',
-        'date' => '0000-00-00 00:00:00',
-        'modified' => '0000-00-00 00:00:00',
+        'create_at' => '0000-00-00 00:00:00',
+        'update_at' => '0000-00-00 00:00:00',
         'status' => '0'
       ),
       'id_administrator'
     );
 
-    if($resultEdit!='error'){
+    if ($resultEdit != 'error') {
       return $resultEdit;
-    }else{
+    } else {
       return 'error1';
     }
   }
@@ -328,7 +347,8 @@ class loginModel extends AppAbstractConnectInstance{
    * getRecover public function
    * Note: Returns structure. Use to recover password
    */
-  public function getRecover(){
+  public function getRecover()
+  {
     $resultRecover = array(
       (object)array(
         'id_administrator' => '',
@@ -339,16 +359,16 @@ class loginModel extends AppAbstractConnectInstance{
         'user' => '',
         'password' => '',
         'moderator' => '',
-        'date' => '0000-00-00 00:00:00',
-        'modified' => '0000-00-00 00:00:00',
+        'create_at' => '0000-00-00 00:00:00',
+        'update_at' => '0000-00-00 00:00:00',
         'status' => '0'
       ),
       'id_administrator'
     );
 
-    if($resultRecover!='error'){
+    if ($resultRecover != 'error') {
       return $resultRecover;
-    }else{
+    } else {
       return 'error1';
     }
   }
@@ -356,7 +376,8 @@ class loginModel extends AppAbstractConnectInstance{
    * getProcessRecover public function
    * Note: Returns a query and its structure. Use to obtain a single record
    */
-  public function getProcessRecover(){
+  public function getProcessRecover()
+  {
     $cl = new QueryMethods();
     $cl->setConn($this->_conn);
     $cl->setTable($this->_table);
@@ -366,9 +387,9 @@ class loginModel extends AppAbstractConnectInstance{
     $cl->setFieldAppliedArray($this->_field_applied_array);
     $resultExist = $cl->existMulti();
 
-    if($resultExist!='error'){
+    if ($resultExist != 'error') {
       return $resultExist;
-    }else{
+    } else {
       return 'error1';
     }
   }
@@ -376,7 +397,8 @@ class loginModel extends AppAbstractConnectInstance{
    * getChange public function
    * Note: Return structure. Use to recover pass
    */
-  public function getChange(){
+  public function getChange()
+  {
     $resultChange = array(
       (object)array(
         'id_administrator'  => '',
@@ -388,16 +410,16 @@ class loginModel extends AppAbstractConnectInstance{
         'password' => '',
         'moderator' => '',
         'password_recover' => '',
-        'date' => '0000-00-00 00:00:00',
-        'modified' => '0000-00-00 00:00:00',
+        'create_at' => '0000-00-00 00:00:00',
+        'update_at' => '0000-00-00 00:00:00',
         'status' => '0'
       ),
       'id_administrator'
     );
 
-    if($resultChange!='error'){
+    if ($resultChange != 'error') {
       return $resultChange;
-    }else{
+    } else {
       return 'error1';
     }
   }
@@ -405,7 +427,8 @@ class loginModel extends AppAbstractConnectInstance{
    * getStructureDatabase public function
    * Note: Return array with list of recordsets, filtering and paging
    */
-  public function getRecordsPaged(){
+  public function getRecordsPaged()
+  {
     $cl = new QueryMethods();
     $cl->setConn($this->_conn);
     $cl->setTable($this->_table);
@@ -420,9 +443,9 @@ class loginModel extends AppAbstractConnectInstance{
     $resultSelect = $cl->select();
     $estadoSelect = $cl->state();
 
-    if($estadoSelect=='impact'){
+    if ($estadoSelect == 'impact') {
       return $resultSelect;
-    }else{
+    } else {
       return 'error';
     }
   }
@@ -430,7 +453,8 @@ class loginModel extends AppAbstractConnectInstance{
    * getProcess public function
    * Note: Returns data and its structure. Use to obtain a single record
    */
-  public function getProcess(){
+  public function getProcess()
+  {
     $cl = new QueryMethods();
     $cl->setConn($this->_conn);
     $cl->setTable($this->_table);
@@ -440,9 +464,9 @@ class loginModel extends AppAbstractConnectInstance{
     $cl->setFieldAppliedArray($this->_field_applied_array);
     $resultExist = $cl->existMulti();
 
-    if($resultExist!='error'){
+    if ($resultExist != 'error') {
       return $resultExist;
-    }else{
+    } else {
       return 'error1';
     }
   }
@@ -450,15 +474,16 @@ class loginModel extends AppAbstractConnectInstance{
    * getInjection public function
    * Note: Inject a query directly into the Use DB to inject code directly
    */
-  public function getInjection($query){
-    if(!empty($query)){
+  public function getInjection($query)
+  {
+    if (!empty($query)) {
       $cl = new QueryMethods();
       $cl->setConn($this->_conn);
       $resultSelect = $cl->injection($query);
       $estadoSelect = $cl->state();
 
       return $resultSelect;
-    }else{
+    } else {
       return 'error';
     }
   }
@@ -468,8 +493,8 @@ class loginModel extends AppAbstractConnectInstance{
    * Note: Clears the object when it is no longer used
    * @see __destruct()
    */
-  public function __destruct(){
+  public function __destruct()
+  {
     //unset($this);
   }
 }
-?>

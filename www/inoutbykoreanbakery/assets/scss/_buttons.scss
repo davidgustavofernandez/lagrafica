@@ -1,0 +1,147 @@
+// Buttons
+button:focus {
+    outline: 0 !important;
+}
+
+.btn {
+    letter-spacing: 1px;
+}
+
+.btn-light {
+    background-color: $white;
+    border: none;
+    color: $theme;
+    // border: 0;
+    &:hover,
+    &:focus,
+    &:active {
+        border-color: $white;
+        color: $theme;
+        background-color: $white !important;
+        -webkit-box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+        -moz-box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+        box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+    }
+}
+
+.btn-theme {
+    background-color: $theme;
+    border-color: $theme;
+    color: $white;
+    // border: 0;
+    &:hover,
+    &:focus,
+    &:active {
+        border-color: $theme;
+        color: #fff;
+        background-color: $theme !important;
+        -webkit-box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+        -moz-box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+        box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+    }
+}
+
+.btn-primary {
+    background-color: $primary;
+    border-color: $primary;
+    color: $white;
+    // border: 0;
+    &:hover,
+    &:focus,
+    &:active {
+        border-color: $primary;
+        color: #fff;
+        background-color: $primary !important;
+        -webkit-box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+        -moz-box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+        box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+    }
+}
+
+.btn-secondary {
+    background-color: $secondary;
+    border-color: $secondary;
+    color: $white;
+    border: 0;
+    &:hover,
+    &:focus,
+    &:active {
+        color: #fff;
+        background-color: $secondary !important;
+        -webkit-box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+        -moz-box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+        box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+    }
+}
+
+.btn-tertiary {
+    background-color: $tertiary;
+    border-color: $tertiary;
+    color: $white;
+    border: 0;
+    &:hover,
+    &:focus,
+    &:active {
+        color: #fff;
+        background-color: $tertiary !important;
+        -webkit-box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+        -moz-box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+        box-shadow: inset 0px -6px 0px -1px rgba(0, 0, 0, 0.23);
+    }
+}
+
+.btn-close {
+    float: right;
+}
+
+.form-control,
+.form-control:focus,
+.has-error .form-control:focus,
+.has-success .form-control:focus,
+.has-warning .form-control:focus,
+.navbar-collapse,
+.navbar-form,
+.navbar-form-custom .form-control:focus,
+.navbar-form-custom .form-control:hover,
+.open .btn.dropdown-toggle,
+.panel,
+.popover,
+.progress,
+.progress-bar {
+    box-shadow: none;
+}
+
+.btn-outline {
+    color: inherit;
+    background-color: transparent;
+    transition: all 0.5s;
+}
+
+.btn-rounded {
+    border-radius: 50px;
+}
+
+.btn:focus {
+    outline: none !important;
+}
+
+.b-whatsapp {
+    background: linear-gradient(45deg, #1eaf53, #25d366);
+    border: none;
+    transition: all 0.3s ease;
+    padding: 6px 7px 7px 7px !important;
+    &:hover,
+    &:focus,
+    &:active {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgb(35 169 8 / 40%);
+    }
+}
+.bi-icons-lg {
+    height: 20px;
+    width: 20px;
+    vertical-align: -6px !important;
+}
+.bi {
+    fill: #fff;
+}

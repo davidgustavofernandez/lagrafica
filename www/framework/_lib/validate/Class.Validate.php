@@ -1,5 +1,6 @@
 <?php
-class Validate extends ArrayObject {
+class Validate extends ArrayObject
+{
 
 	/**
 	 * Creates a new Validation instance.
@@ -19,14 +20,13 @@ class Validate extends ArrayObject {
 	 */
 	public static function not_empty($value)
 	{
-		if (is_object($value) AND $value instanceof ArrayObject)
-		{
+		if (is_object($value) and $value instanceof ArrayObject) {
 			// Get the array from the ArrayObject
 			$value = $value->getArrayCopy();
 		}
 
 		// Value cannot be NULL, FALSE, undefined, '', or an empty array
-		return ! in_array($value, array(NULL, FALSE, 'undefined', '', array()), TRUE);
+		return !in_array($value, array(NULL, FALSE, 'undefined', '', array()), TRUE);
 	}
 
 	/**
@@ -101,8 +101,7 @@ class Validate extends ArrayObject {
 	 */
 	public static function email($email, $strict = FALSE)
 	{
-		if ($strict === TRUE)
-		{
+		if ($strict === TRUE) {
 			$qtext = '[^\\x0d\\x22\\x5c\\x80-\\xff]';
 			$dtext = '[^\\x0d\\x5b-\\x5d\\x80-\\xff]';
 			$atom  = '[^\\x00-\\x20\\x22\\x28\\x29\\x2c\\x2e\\x3a-\\x3c\\x3e\\x40\\x5b-\\x5d\\x7f-\\xff]+';
@@ -116,9 +115,7 @@ class Validate extends ArrayObject {
 			$local_part     = "$word(\\x2e$word)*";
 
 			$expression     = "/^$local_part\\x40$domain$/D";
-		}
-		else
-		{
+		} else {
 			$expression = '/^[-_a-z0-9\'+*$^&%=~!?{}]++(?:\.[-_a-z0-9\'+*$^&%=~!?{}]+)*+@(?:(?![-.])[-a-z0-9.]+(?<![-.])\.[a-z]{2,6}|\d{1,3}(?:\.\d{1,3}){3})(?::\d++)?$/iD';
 		}
 
@@ -149,7 +146,7 @@ class Validate extends ArrayObject {
 	public static function url($url)
 	{
 		// Based on http://www.apps.ietf.org/rfc/rfc1738.html#sec-5
-		if ( ! preg_match(
+		if (!preg_match(
 			'~^
 
 			# scheme
@@ -181,11 +178,14 @@ class Validate extends ArrayObject {
 			# path (optional)
 			(?:/.*)?
 
-			$~iDx', $url, $matches))
+			$~iDx',
+			$url,
+			$matches
+		))
 			return FALSE;
 
 		// We matched an IP address
-		if ( ! isset($matches[1]))
+		if (!isset($matches[1]))
 			return TRUE;
 
 		// Check maximum length of the whole hostname
@@ -211,8 +211,7 @@ class Validate extends ArrayObject {
 		// Do not allow reserved addresses
 		$flags = FILTER_FLAG_NO_RES_RANGE;
 
-		if ($allow_private === FALSE)
-		{
+		if ($allow_private === FALSE) {
 			// Do not allow private or reserved addresses
 			$flags = $flags | FILTER_FLAG_NO_PRIV_RANGE;
 		}
@@ -234,15 +233,11 @@ class Validate extends ArrayObject {
 		if (($number = preg_replace('/\D+/', '', $number)) === '')
 			return FALSE;
 
-		if ($type == NULL)
-		{
+		if ($type == NULL) {
 			// Use the default type
 			$type = 'default';
-		}
-		elseif (is_array($type))
-		{
-			foreach ($type as $t)
-			{
+		} elseif (is_array($type)) {
+			foreach ($type as $t) {
 				// Test each type for validity
 				if (Validate::credit_card($number, $t))
 					return TRUE;
@@ -256,18 +251,18 @@ class Validate extends ArrayObject {
 		// Check card type
 		$type = strtolower($type);
 
-		if ( ! isset($cards[$type]))
+		if (!isset($cards[$type]))
 			return FALSE;
 
 		// Check card number length
 		$length = strlen($number);
 
 		// Validate the card length by the card type
-		if ( ! in_array($length, preg_split('/\D+/', $cards[$type]['length'])))
+		if (!in_array($length, preg_split('/\D+/', $cards[$type]['length'])))
 			return FALSE;
 
 		// Check card number prefix
-		if ( ! preg_match('/^'.$cards[$type]['prefix'].'/', $number))
+		if (!preg_match('/^' . $cards[$type]['prefix'] . '/', $number))
 			return FALSE;
 
 		// No Luhn check required
@@ -290,8 +285,7 @@ class Validate extends ArrayObject {
 		// Converting to an integer may pass PHP_INT_MAX and result in an error!
 		$number = (string) $number;
 
-		if ( ! ctype_digit($number))
-		{
+		if (!ctype_digit($number)) {
 			// Luhn can only be used on numbers!
 			return FALSE;
 		}
@@ -302,14 +296,12 @@ class Validate extends ArrayObject {
 		// Checksum of the card number
 		$checksum = 0;
 
-		for ($i = $length - 1; $i >= 0; $i -= 2)
-		{
+		for ($i = $length - 1; $i >= 0; $i -= 2) {
 			// Add up every 2nd digit, starting from the right
 			$checksum += substr($number, $i, 1);
 		}
 
-		for ($i = $length - 2; $i >= 0; $i -= 2)
-		{
+		for ($i = $length - 2; $i >= 0; $i -= 2) {
 			// Add up every 2nd digit doubled, starting from the right
 			$double = substr($number, $i, 1) * 2;
 
@@ -329,9 +321,8 @@ class Validate extends ArrayObject {
 	 */
 	public static function phone($number, $lengths = NULL)
 	{
-		if ( ! is_array($lengths))
-		{
-			$lengths = array(8,10,11);
+		if (!is_array($lengths)) {
+			$lengths = array(8, 10, 11);
 		}
 
 		// Remove all non-digit characters from the number
@@ -374,27 +365,26 @@ class Validate extends ArrayObject {
 
 	public static function validateNumericArray($data)
 	{
-		if(is_array($data)){
-			foreach($data as $key=>$value)
-			{
-				if(!is_numeric($value)){
+		if (is_array($data)) {
+			foreach ($data as $key => $value) {
+				if (!is_numeric($value)) {
 					return FALSE;
 				}
 			}
 			return TRUE;
-		}else{
+		} else {
 			return FALSE;
 		}
 	}
 	public static function validateArrayLength($data)
 	{
-		if(is_array($data)){
+		if (is_array($data)) {
 			$total = count($data);
-			if($total<=0){
+			if ($total <= 0) {
 				return FALSE;
 			}
 			return TRUE;
-		}else{
+		} else {
 			return FALSE;
 		}
 	}
@@ -411,12 +401,9 @@ class Validate extends ArrayObject {
 		$str = (string) $str;
 		//$str = str_replace(' ','',$str);
 
-		if ($utf8 === TRUE)
-		{
+		if ($utf8 === TRUE) {
 			return (bool) preg_match('/^\pL++$/uD', $str);
-		}
-		else
-		{
+		} else {
 			return ctype_alpha($str);
 		}
 	}
@@ -430,12 +417,9 @@ class Validate extends ArrayObject {
 	 */
 	public static function alpha_numeric($str, $utf8 = FALSE)
 	{
-		if ($utf8 === TRUE)
-		{
+		if ($utf8 === TRUE) {
 			return (bool) preg_match('/^[\pL\pN]++$/uD', $str);
-		}
-		else
-		{
+		} else {
 			return ctype_alnum($str);
 		}
 	}
@@ -449,12 +433,9 @@ class Validate extends ArrayObject {
 	 */
 	public static function alpha_dash($str, $utf8 = FALSE)
 	{
-		if ($utf8 === TRUE)
-		{
+		if ($utf8 === TRUE) {
 			$regex = '/^[-\pL\pN_]++$/uD';
-		}
-		else
-		{
+		} else {
 			$regex = '/^[-a-z0-9_]++$/iD';
 		}
 
@@ -470,13 +451,10 @@ class Validate extends ArrayObject {
 	 */
 	public static function digit($str, $utf8 = FALSE)
 	{
-		if ($utf8 === TRUE)
-		{
+		if ($utf8 === TRUE) {
 			return (bool) preg_match('/^\pN++$/uD', $str);
-		}
-		else
-		{
-			return (is_int($str) AND $str >= 0) OR ctype_digit($str);
+		} else {
+			return (is_int($str) and $str >= 0) or ctype_digit($str);
 		}
 	}
 
@@ -495,7 +473,7 @@ class Validate extends ArrayObject {
 		list($decimal) = array_values(localeconv());
 
 		// A lookahead is used to make sure the string contains at least one digit (before or after the decimal point)
-		return (bool) preg_match('/^-?+(?=.*[0-9])[0-9]*+'.preg_quote($decimal).'?+[0-9]*+$/D', (string) $str);
+		return (bool) preg_match('/^-?+(?=.*[0-9])[0-9]*+' . preg_quote($decimal) . '?+[0-9]*+$/D', (string) $str);
 	}
 
 	/**
@@ -508,7 +486,7 @@ class Validate extends ArrayObject {
 	 */
 	public static function range($number, $min, $max)
 	{
-		return ($number >= $min AND $number <= $max);
+		return ($number >= $min and $number <= $max);
 	}
 
 	/**
@@ -522,13 +500,10 @@ class Validate extends ArrayObject {
 	 */
 	public static function decimal($str, $places = 2, $digits = NULL)
 	{
-		if ($digits > 0)
-		{
+		if ($digits > 0) {
 			// Specific number of digits
-			$digits = '{'. (int) $digits.'}';
-		}
-		else
-		{
+			$digits = '{' . (int) $digits . '}';
+		} else {
 			// Any number of digits
 			$digits = '+';
 		}
@@ -536,7 +511,7 @@ class Validate extends ArrayObject {
 		// Get the decimal point for the current locale
 		list($decimal) = array_values(localeconv());
 
-		return (bool) preg_match('/^[0-9]'.$digits.preg_quote($decimal).'[0-9]{'. (int) $places.'}$/D', $str);
+		return (bool) preg_match('/^[0-9]' . $digits . preg_quote($decimal) . '[0-9]{' . (int) $places . '}$/D', $str);
 	}
 
 	/**
@@ -661,8 +636,7 @@ class Validate extends ArrayObject {
 	 */
 	public function filter($field, $filter, array $params = NULL)
 	{
-		if ($field !== TRUE AND ! isset($this->_labels[$field]))
-		{
+		if ($field !== TRUE and !isset($this->_labels[$field])) {
 			// Set the field label to the field name
 			$this->_labels[$field] = preg_replace('/[^\pL]+/u', ' ', $field);
 		}
@@ -682,8 +656,7 @@ class Validate extends ArrayObject {
 	 */
 	public function filters($field, array $filters)
 	{
-		foreach ($filters as $filter => $params)
-		{
+		foreach ($filters as $filter => $params) {
 			$this->filter($field, $filter, $params);
 		}
 
@@ -705,14 +678,12 @@ class Validate extends ArrayObject {
 	 */
 	public function rule($field, $rule, array $params = NULL)
 	{
-		if ($field !== TRUE AND ! isset($this->_labels[$field]))
-		{
+		if ($field !== TRUE and !isset($this->_labels[$field])) {
 			// Set the field label to the field name
 			$this->_labels[$field] = trim(preg_replace('/[^\pL]+/u', ' ', $field));
 		}
 
-		if ('matches' === $rule AND ! isset($this->_labels[$params[0]]))
-		{
+		if ('matches' === $rule and !isset($this->_labels[$params[0]])) {
 			$match_field = $params[0];
 			$this->_labels[$match_field] = trim(preg_replace('/[^\pL]+/u', ' ', $match_field));
 		}
@@ -733,8 +704,7 @@ class Validate extends ArrayObject {
 	public function rules($field, array $rules)
 	{
 
-		foreach ($rules as $rule => $params)
-		{
+		foreach ($rules as $rule => $params) {
 			$this->rule($field, $rule, $params);
 		}
 
@@ -756,20 +726,17 @@ class Validate extends ArrayObject {
 	 */
 	public function callback($field, $callback, array $params = array())
 	{
-		if ( ! isset($this->_callbacks[$field]))
-		{
+		if (!isset($this->_callbacks[$field])) {
 			// Create the list for this field
 			$this->_callbacks[$field] = array();
 		}
 
-		if ($field !== TRUE AND ! isset($this->_labels[$field]))
-		{
+		if ($field !== TRUE and !isset($this->_labels[$field])) {
 			// Set the field label to the field name
 			$this->_labels[$field] = preg_replace('/[^\pL]+/u', ' ', $field);
 		}
 
-		if ( ! in_array($callback, $this->_callbacks[$field], TRUE))
-		{
+		if (!in_array($callback, $this->_callbacks[$field], TRUE)) {
 			// Store the callback
 			$this->_callbacks[$field][] = array($callback, $params);
 		}
@@ -786,8 +753,7 @@ class Validate extends ArrayObject {
 	 */
 	public function callbacks($field, array $callbacks)
 	{
-		foreach ($callbacks as $callback)
-		{
+		foreach ($callbacks as $callback) {
 			$this->callback($field, $callback);
 		}
 
@@ -822,26 +788,20 @@ class Validate extends ArrayObject {
 		$rules     = $this->_rules;
 		$callbacks = $this->_callbacks;
 
-		foreach ($expected as $field)
-		{
-			if (isset($this[$field]))
-			{
+		foreach ($expected as $field) {
+			if (isset($this[$field])) {
 				// Some data has been submitted, continue validation
 				$submitted = TRUE;
 
 				// Use the submitted value
 				$data[$field] = $this[$field];
-			}
-			else
-			{
+			} else {
 				// No data exists for this field
 				$data[$field] = NULL;
 			}
 
-			if (isset($filters[TRUE]))
-			{
-				if ( ! isset($filters[$field]))
-				{
+			if (isset($filters[TRUE])) {
+				if (!isset($filters[$field])) {
 					// Initialize the filters for this field
 					$filters[$field] = array();
 				}
@@ -850,10 +810,8 @@ class Validate extends ArrayObject {
 				$filters[$field] += $filters[TRUE];
 			}
 
-			if (isset($rules[TRUE]))
-			{
-				if ( ! isset($rules[$field]))
-				{
+			if (isset($rules[TRUE])) {
+				if (!isset($rules[$field])) {
 					// Initialize the rules for this field
 					$rules[$field] = array();
 				}
@@ -862,10 +820,8 @@ class Validate extends ArrayObject {
 				$rules[$field] += $rules[TRUE];
 			}
 
-			if (isset($callbacks[TRUE]))
-			{
-				if ( ! isset($callbacks[$field]))
-				{
+			if (isset($callbacks[TRUE])) {
+				if (!isset($callbacks[$field])) {
 					// Initialize the callbacks for this field
 					$callbacks[$field] = array();
 				}
@@ -878,8 +834,7 @@ class Validate extends ArrayObject {
 		// Overload the current array with the new one
 		$this->exchangeArray($data);
 
-		if ($submitted === FALSE AND ! $allow_empty)
-		{
+		if ($submitted === FALSE and !$allow_empty) {
 			// Because no data was submitted, validation will not be forced
 			return FALSE;
 		}
@@ -889,26 +844,21 @@ class Validate extends ArrayObject {
 
 		// Execute the filters
 
-		foreach ($filters as $field => $set)
-		{
+		foreach ($filters as $field => $set) {
 			// Get the field value
 			$value = $this[$field];
 
-			foreach ($set as $filter => $params)
-			{
+			foreach ($set as $filter => $params) {
 				// Add the field value to the parameters
 				array_unshift($params, $value);
 
-				if (strpos($filter, '::') === FALSE)
-				{
+				if (strpos($filter, '::') === FALSE) {
 					// Use a function call
 					$function = new ReflectionFunction($filter);
 
 					// Call $function($this[$field], $param, ...) with Reflection
 					$value = $function->invokeArgs($params);
-				}
-				else
-				{
+				} else {
 					// Split the class and method of the rule
 					list($class, $method) = explode('::', $filter, 2);
 
@@ -926,15 +876,12 @@ class Validate extends ArrayObject {
 
 		// Execute the rules
 
-		foreach ($rules as $field => $set)
-		{
+		foreach ($rules as $field => $set) {
 			// Get the field value
 			$value = $this[$field];
 
-			foreach ($set as $rule => $params)
-			{
-				if ( ! in_array($rule, $this->_empty_rules) AND ! Validate::not_empty($value))
-				{
+			foreach ($set as $rule => $params) {
+				if (!in_array($rule, $this->_empty_rules) and !Validate::not_empty($value)) {
 					// Skip this rule for empty fields
 					continue;
 				}
@@ -942,32 +889,24 @@ class Validate extends ArrayObject {
 				// Add the field value to the parameters
 				array_unshift($params, $value);
 
-				if (method_exists($this, $rule))
-				{
+				if (method_exists($this, $rule)) {
 					// Use a method in this object
 					$method = new ReflectionMethod($this, $rule);
 
-					if ($method->isStatic())
-					{
+					if ($method->isStatic()) {
 						// Call static::$rule($this[$field], $param, ...) with Reflection
 						$passed = $method->invokeArgs(NULL, $params);
-					}
-					else
-					{
+					} else {
 						// Do not use Reflection here, the method may be protected
 						$passed = call_user_func_array(array($this, $rule), $params);
 					}
-				}
-				elseif (strpos($rule, '::') === FALSE)
-				{
+				} elseif (strpos($rule, '::') === FALSE) {
 					// Use a function call
 					$function = new ReflectionFunction($rule);
 
 					// Call $function($this[$field], $param, ...) with Reflection
 					$passed = $function->invokeArgs($params);
-				}
-				else
-				{
+				} else {
 					// Split the class and method of the rule
 					list($class, $method) = explode('::', $rule, 2);
 
@@ -978,8 +917,7 @@ class Validate extends ArrayObject {
 					$passed = $method->invokeArgs(NULL, $params);
 				}
 
-				if ($passed === FALSE)
-				{
+				if ($passed === FALSE) {
 					// Remove the field value from the parameters
 					array_shift($params);
 
@@ -994,43 +932,35 @@ class Validate extends ArrayObject {
 
 		// Execute the callbacks
 
-		foreach ($callbacks as $field => $set)
-		{
-			if (isset($this->_errors[$field]))
-			{
+		foreach ($callbacks as $field => $set) {
+			if (isset($this->_errors[$field])) {
 				// Skip any field that already has an error
 				continue;
 			}
 
-			foreach ($set as $callback_array)
-			{
+			foreach ($set as $callback_array) {
 				list($callback, $params) = $callback_array;
 
-				if (is_string($callback) AND strpos($callback, '::') !== FALSE)
-				{
+				if (is_string($callback) and strpos($callback, '::') !== FALSE) {
 					// Make the static callback into an array
 					$callback = explode('::', $callback, 2);
 				}
 
-				if (is_array($callback))
-				{
+				if (is_array($callback)) {
 					// Separate the object and method
-					list ($object, $method) = $callback;
+					list($object, $method) = $callback;
 
 					// Use a method in the given object
 					$method = new ReflectionMethod($object, $method);
 
-					if ( ! is_object($object))
-					{
+					if (!is_object($object)) {
 						// The object must be NULL for static calls
 						$object = NULL;
 					}
 
 					// Call $object->$method($this, $field, $errors) with Reflection
 					$method->invoke($object, $this, $field, $params);
-				}
-				else
-				{
+				} else {
 					// Use a function call
 					$function = new ReflectionFunction($callback);
 
@@ -1038,16 +968,14 @@ class Validate extends ArrayObject {
 					$function->invoke($this, $field, $params);
 				}
 
-				if (isset($this->_errors[$field]))
-				{
+				if (isset($this->_errors[$field])) {
 					// An error was added, stop processing callbacks
 					break;
 				}
 			}
 		}
 
-		if (isset($benchmark))
-		{
+		if (isset($benchmark)) {
 			// Stop benchmarking
 			Profiler::stop($benchmark);
 		}
@@ -1092,8 +1020,7 @@ class Validate extends ArrayObject {
 		// Create a new message list
 		$messages = array();
 
-		foreach ($this->_errors as $field => $set)
-		{
+		foreach ($this->_errors as $field => $set) {
 			list($error, $params) = $set;
 
 			// Get the label for this field
@@ -1105,32 +1032,26 @@ class Validate extends ArrayObject {
 				':value' => $this[$field],
 			);
 
-			if (is_array($values[':value']))
-			{
+			if (is_array($values[':value'])) {
 				// All values must be strings
 				$values[':value'] = implode(', ', Arr::flatten($values[':value']));
 			}
 
-			if ($params)
-			{
-				foreach ($params as $key => $value)
-				{
-					if (is_array($value))
-					{
+			if ($params) {
+				foreach ($params as $key => $value) {
+					if (is_array($value)) {
 						// All values must be strings
 						$value = implode(', ', Arr::flatten($value));
 					}
 
 					// Check if a label for this parameter exists
-					if (isset($this->_labels[$value]))
-					{
+					if (isset($this->_labels[$value])) {
 						// Use the label as the value, eg: related field name for "matches"
 						$value = $this->_labels[$value];
-
 					}
 
 					// Add each parameter as a numbered value, starting from 1
-					$values[':param'.($key + 1)] = $value;
+					$values[':param' . ($key + 1)] = $value;
 				}
 			}
 
@@ -1157,5 +1078,4 @@ class Validate extends ArrayObject {
 	{
 		return ($value === $this[$match]);
 	}
-
 } // End Validation

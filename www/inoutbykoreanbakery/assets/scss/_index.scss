@@ -1,0 +1,24 @@
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: $primary;
+}
+#contacto {
+    .map {
+        -webkit-background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center center;
+        height: 432px !important;
+        &:hover {
+            -webkit-background-size: 146%;
+            -moz-background-size: 146%;
+            -o-background-size: 146%;
+            background-size: 146%;
+        }
+    }
+}

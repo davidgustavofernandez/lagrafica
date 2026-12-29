@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>In Out by Borean Bakery</title>
+        <!-- Bootstrap 5 CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="./assets/css/styles.css" rel="stylesheet" />
+        <style>
+            /* Estilos personalizados para aproximar el layout del sitio de referencia */
+
+            .hero {
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.03));
+                padding: 4rem 0;
+            }
+            .card-product {
+                border: 0;
+                border-radius: 0.8rem;
+                transition: transform 0.18s ease, box-shadow 0.18s ease;
+            }
+            .card-product:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+            .badge-tag {
+                background: rgba(255, 255, 255, 0.06);
+                border-radius: 0.5rem;
+                padding: 0.25rem 0.5rem;
+                font-size: 0.8rem;
+            }
+            .nav-scrolled {
+                background: #ffffff;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+            }
+
+            /* Responsive tweaks */
+            @media (max-width: 767px) {
+                .hero {
+                    padding: 2rem 0;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Topbar similar -->
+        <div class="topbar text-center">
+            <div class="container d-flex justify-content-between align-items-center">
+                <div class="d-none d-md-block">Envíos a domicilio</div>
+                <div class="logo">In out by korean bakery</div>
+                <div class="d-none d-md-block">Contacto: +57 310 5502996</div>
+            </div>
+        </div>
+
+        <!-- Navbar -->
+        <nav id="mainNav" class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="#"><img src="./assets/img/brand.svg" alt="logo" /></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    </ul>
+                    <form class="d-flex ms-lg-3" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Buscar" />
+                        <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <section class="hero-section section-padding30 my-5">
+            <div class="container">
+                <div class="row">
+                    <h1 class="fw-normal">Bg Gridients</h1>
+                </div>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+
+
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center bg-gradient-primary rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">bg-gradient-primary</p>
+                        </div>
+                    </div>
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center bg-gradient-secondary rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">bg-gradient-secondary</p>
+                        </div>
+                    </div>
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center bg-gradient-success rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">bg-gradient-success</p>
+                        </div>
+                    </div>
+
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center bg-gradient-info rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">bg-gradient-info</p>
+                        </div>
+                    </div>
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center bg-gradient-warning rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">bg-gradient-warning</p>
+                        </div>
+                    </div>
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center bg-gradient-danger rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">bg-gradient-danger</p>
+                        </div>
+                    </div>
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center bg-gradient-light rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">bg-gradient-light</p>
+                        </div>
+                    </div>
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center bg-gradient-dark rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">bg-gradient-dark</p>
+                        </div>
+                    </div>
+
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center gradient-theme rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">gradient-theme</p>
+                        </div>
+                    </div>
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center gradient-primary rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">gradient-primary</p>
+                        </div>
+                    </div>
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center gradient-secondary rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">gradient-secondary</p>
+                        </div>
+                    </div>
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center gradient-tertiary rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">gradient-tertiary</p>
+                        </div>
+                    </div>
+                    <div class="col align-items-start">
+                        <div class="my-2 py-3 text-center gradient-cuaternary rounded-3">
+                            <p class="col-lg-8 mx-auto text-muted m-0">gradient-cuaternary</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container mt-5">
+            <div class="row">
+
+                <div class="col-lg-12">
+                    <div class="ibox " id="ibox1">
+                        <div class="ibox-title">
+                            <h5>Colors buttons</h5>
+                        </div>
+                        <div class="ibox-content float-e-margins">
+                            <div class="sk-spinner sk-spinner-wave">
+                                <div class="sk-rect1"></div>
+                                <div class="sk-rect2"></div>
+                                <div class="sk-rect3"></div>
+                                <div class="sk-rect4"></div>
+                                <div class="sk-rect5"></div>
+                            </div>
+                            <p>
+                                Use any of the available button classes to quickly create a styled button.
+                            </p>
+
+                            <h3 class="font-bold">
+                                Normal buttons
+                            </h3>
+                            <p>
+                                <button type="button" class="btn btn-default btn-lg">Default</button>
+                                <button type="button" class="btn btn-primary btn-lg">Primary</button>
+                                <button type="button" class="btn btn-success btn-lg">Success</button>
+                                <button type="button" class="btn btn-info btn-lg">Info</button>
+                                <button type="button" class="btn btn-warning btn-lg">Warning</button>
+                                <button type="button" class="btn btn-danger btn-lg">Danger</button>
+                                <button type="button" class="btn btn-link btn-lg">Link</button>
+                            </p>
+                            <p>
+                                <button type="button" class="btn btn-default">Default</button>
+                                <button type="button" class="btn btn-primary ladda-button" data-style="zoom-in">Primary</button>
+                                <button type="button" class="btn btn-success">Success</button>
+                                <button type="button" class="btn btn-info">Info</button>
+                                <button type="button" class="btn btn-warning">Warning</button>
+                                <button type="button" class="btn btn-danger">Danger</button>
+                                <button type="button" class="btn btn-link">Link</button>
+                            </p>
+                            <p>
+                                <button type="button" class="btn btn-default btn-sm">Default</button>
+                                <button type="button" class="btn btn-primary btn-sm">Primary</button>
+                                <button type="button" class="btn btn-success btn-sm">Success</button>
+                                <button type="button" class="btn btn-info btn-sm">Info</button>
+                                <button type="button" class="btn btn-warning btn-sm">Warning</button>
+                                <button type="button" class="btn btn-danger btn-sm">Danger</button>
+                                <button type="button" class="btn btn-link btn-sm">Link</button>
+                            </p>
+                            <p>
+                                <button type="button" class="btn btn-default btn-xs">Default</button>
+                                <button type="button" class="btn btn-primary btn-xs">Primary</button>
+                                <button type="button" class="btn btn-success btn-xs">Success</button>
+                                <button type="button" class="btn btn-info btn-xs">Info</button>
+                                <button type="button" class="btn btn-warning btn-xs">Warning</button>
+                                <button type="button" class="btn btn-danger btn-xs">Danger</button>
+                                <button type="button" class="btn btn-link btn-xs">Link</button>
+                            </p>
+
+                            <p>
+                                <button type="button" class="btn btn-outline-primary">Primary</button>
+                                <button type="button" class="btn btn-outline-secondary">Secondary</button>
+                                <button type="button" class="btn btn-outline-info">Info</button>
+                                <button type="button" class="btn btn-outline-success">Success</button>
+                                <button type="button" class="btn btn-outline-warning">Warning</button>
+                                <button type="button" class="btn btn-outline-danger">Danger</button>
+                                <button type="button" class="btn btn-outline-light">Light</button>
+                                <button type="button" class="btn btn-outline-dark">Dark</button>
+                                <button type="button" class="btn btn-outline-white">White</button>
+                            </p>
+
+
+                            <h3 class="font-bold">Destacados</h3>
+                            <p>
+                            <div class="bg-muted p-xs b-r-xs"> Example muted</div>
+                            <div class="bg-primary p-xs b-r-xs"> Example primary</div>
+                            <div class="bg-success p-xs b-r-xs"> Example success</div>
+                            <div class="bg-info p-xs b-r-xs"> Example info</div>
+                            <div class="bg-warning p-xs b-r-xs"> Example warning</div>
+                            <div class="bg-danger p-xs b-r-xs"> Example danger</div>
+                            </p>
+
+
+                            <h3 class="font-bold">
+                                Colors
+                            </h3>
+                            <p>
+                            <div class="bg_gray-100 circle"></div>
+                            <div class="bg_gray-200 circle"></div>
+                            <div class="bg_gray-300 circle"></div>
+                            <div class="bg_gray-400 circle"></div>
+                            <div class="bg_gray-500 circle"></div>
+                            <div class="bg_gray-600 circle"></div>
+                            <div class="bg_gray-700 circle"></div>
+                            <div class="bg_gray-800 circle"></div>
+                            <div class="bg_gray-900 circle"></div>
+
+                            <div class="bg_black circle"></div>
+
+                            <div class="bg_navy circle"></div>
+                            <div class="bg_dark-gray circle"></div>
+                            <div class="bg_blue circle"></div>
+                            <div class="bg_lazur circle"></div>
+                            <div class="bg_yellow circle"></div>
+                            <div class="bg_red circle"></div>
+                            <div class="bg_red2 circle"></div>
+
+                            <div class="bg_text-color circle"></div>
+                            <div class="bg_gray circle"></div>
+                            <div class="bg_light-gray circle"></div>
+                            <div class="bg_label-badge-color circle"></div>
+                            <div class="bg_light-blue circle"></div>
+                            <div class="bg_white circle"></div>
+
+                            <div class="bg_primary circle"></div>
+                            <div class="bg_primary1 circle"></div>
+                            <div class="bg_primary2 circle"></div>
+                            <div class="bg_primary3 circle"></div>
+                            <div class="bg_primary4 circle"></div>
+
+                            <div class="bg_secondary circle"></div>
+                            <div class="bg_secondary1 circle"></div>
+                            <div class="bg_secondary2 circle"></div>
+
+                            <div class="bg_tertiary circle"></div>
+                            <div class="bg_tertiary1 circle"></div>
+                            <div class="bg_tertiary2 circle"></div>
+                            <div class="bg_tertiary3 circle"></div>
+                            </p>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 mb-5">
+                    <div class="ibox">
+                        <div class="ibox-title">
+                            <h5>Links Colors</h5>
+                        </div>
+                        <div class="ibox-content float-e-margins">
+
+                            <p>
+                                <a href="#" class="link-primary">Primary link</a>
+                                <a href="#" class="link-secondary">Secondary link</a>
+                                <a href="#" class="link-success">Success link</a>
+                                <a href="#" class="link-danger">Danger link</a>
+                                <a href="#" class="link-warning">Warning link</a>
+                                <a href="#" class="link-info">Info link</a>
+                                <a href="#" class="link-light">Light link</a>
+                                <a href="#" class="link-dark">Dark link</a>
+                            </p>
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="col-lg-12 mb-5">
+                    <div class="ibox">
+                        <div class="ibox-title">
+                            <h5>Text</h5>
+                        </div>
+                        <div class="ibox-content float-e-margins">
+
+                            <h1>H1</h1>
+                            <h2>H2</h2>
+                            <h3>H3</h3>
+                            <h4>H4</h4>
+                            <h5>H5</h5>
+                            <h6>H6</h6>
+                            <p>Paragraph</p>
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="mb-3">In Out by Borean Bakery</h5>
+                        <p class="small text-muted">Diseño de ejemplo replicando la estructura visual del sitio de referencia.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <small>© <span id="year"></span> In Out by Borean Bakery - Todos los derechos reservados.</small>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Quick view modal -->
+        <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Vista rápida</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img src="https://placehold.co/560x360?text=Producto" class="img-fluid rounded" alt="prod" />
+                            </div>
+                            <div class="col-md-6">
+                                <h5 id="modalProductTitle">Producto</h5>
+                                <p class="small text-muted">Descripción extendida del producto para la vista rápida.</p>
+                                <p><strong>$12,990</strong></p>
+                                <div class="d-grid">
+                                    <button class="btn btn-primary">Agregar al carrito</button>
+                                    <button class="btn btn-outline-secondary mt-2" data-bs-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            // Pequeñas interacciones JS para mejorar la réplica
+            document.getElementById("year").textContent = new Date().getFullYear();
+
+            // Cambiar estilo del navbar al hacer scroll
+            window.addEventListener("scroll", function () {
+                const nav = document.getElementById("mainNav");
+                if (window.scrollY > 10) nav.classList.add("nav-scrolled");
+                else nav.classList.remove("nav-scrolled");
+            });
+
+            // Manejar envío de formulario (simulado)
+            document.getElementById("contactForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const name = document.getElementById("name").value;
+                alert("Gracias, " + name + "! Tu mensaje fue enviado (simulado).");
+                this.reset();
+            });
+
+            // Rellenar modal con datos del producto
+            const quickModal = document.getElementById("quickViewModal");
+            quickModal.addEventListener("show.bs.modal", function (event) {
+                const button = event.relatedTarget;
+                const product = button.getAttribute("data-product") || "Producto";
+                document.getElementById("modalProductTitle").textContent = product;
+            });
+        </script>
+    </body>
+</html>

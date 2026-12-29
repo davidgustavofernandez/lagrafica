@@ -40,25 +40,25 @@ class AppBaseController
     /**
      * $_rules, will be the set of rules to apply when a KEY is foreign
      * @access private
-     * @var string
+     * @var object
      */
     private $_rules;
     /**
      * $_rules_instructions, when a KEY is foreign, it arranges the parameterized queries to apply for the realizations between tables
      * @access private
-     * @var string
+     * @var array
      */
     private $_rules_instructions = array();
     /**
      * $_p, instance of Propagate
      * @access private
-     * @var string
+     * @var object
      */
     private $_p;
     /**
      * $_f, instance of Functions
      * @access private
-     * @var string
+     * @var object
      */
     private $_f;
     /**
@@ -103,6 +103,12 @@ class AppBaseController
      * @var array
      */
     private $_fields_show = array();
+    /**
+     * $_fields_show_fild, fields to be displayed in lists and forms (It is configured) 
+     * @access private
+     * @var array
+     */
+    private $_fields_show_fild = array();
     /**
      * $_fields_relation, will be the set of fields in a table that have a relation with another table (KEY FORANEO)
      * @access private
@@ -218,13 +224,23 @@ class AppBaseController
      */
     private $_save_data_on_file = false;
     /**
+     * $_query_result, last sql applied
+     * @access private
+     * @var array
+     */
+    private $_query_applied = '';
+    /**
+     * $_crypter, instance of the Crypt class. Used to store and retrieve the data of the session in an "encrypted" way
+     * @access private
+     * @var object
+     */
+    private $_crypter;
+    /**
      * __construct function
      * @see __construct()
      * Note: Constructor
      */
-    function __construct()
-    {
-    }
+    function __construct() {}
     /**
      * setMessages public function
      * @uses setMessages(), Class
@@ -560,7 +576,7 @@ class AppBaseController
                 'FORM' => true
             )),
             'METHOD' => array(array(
-                'GET' => true,
+                'GET' => false,
                 'POST' => false,
                 'REQUEST' => false,
                 'FILES' => false
@@ -747,10 +763,6 @@ class AppBaseController
 
         $resultInsertar = $this->_model->getTalos01();
 
-        // if($this->_save_data_on_file==true){
-        //     $this->_model->getMakeFile();
-        // }
-
         $action = $this->_action;
         require_once($this->getView());
     }
@@ -787,10 +799,6 @@ class AppBaseController
 
         $result = $this->_model->getPosicion();
 
-        // if($this->_save_data_on_file==true){
-        //     $this->_model->getMakeFile();
-        // }
-
         $action = $this->_action;
         require_once($this->getView());
     }
@@ -821,10 +829,6 @@ class AppBaseController
 
         $resultUpdate = $this->_model->getTalos02();
 
-        // if($this->_save_data_on_file==true){
-        //     $this->_model->getMakeFile();
-        // }
-
         $action = $this->_action;
         require_once($this->getView());
     }
@@ -854,10 +858,6 @@ class AppBaseController
         $this->_model->setSaveOnFile($this->_save_data_on_file);
 
         $resultDelete = $this->_model->getTalos03();
-
-        // if($this->_save_data_on_file==true){
-        //     $this->_model->getMakeFile();
-        // }
 
         $action = $this->_action;
         require_once($this->getView());
@@ -965,9 +965,6 @@ class AppBaseController
         $this->_model->setSaveOnFile($this->_save_data_on_file);
 
         $resultDuplicate = $this->_model->getDuplicate();
-        // if($this->_save_data_on_file==true){
-        //     $this->_model->getMakeFile();
-        // }
 
         $action = $this->_action;
         require_once($this->getView());
@@ -994,16 +991,6 @@ class AppBaseController
         }
         if (!empty($_REQUEST['draw'])) {
             $draw = $this->_p->spread('request', 'draw', 0);
-        }
-
-        if (!empty($_GET['order'])) {
-            $order = $this->_p->spread('get', 'order', '');
-        }
-        if (!empty($_POST['order'])) {
-            $order = $this->_p->spread('post', 'order', '');
-        }
-        if (!empty($_REQUEST['order'])) {
-            $order = $this->_p->spread('request', 'order', '');
         }
 
         if (!empty($_GET['columns'])) {
@@ -1087,9 +1074,14 @@ class AppBaseController
         $order = !empty($order) ? $this->_order = $columns[$order[0]['column']]['data'] : $this->_order;
 
         // print_r($search);
-        // exit();
+        // print_r($this->_search_filters);
+
 
         if (empty($search['value'])) {
+
+            // echo '1';
+            // exit();
+
             $setCamposRules = array(
                 'TYPE' => array(array('LIST' => true, 'FORM' => false)),
                 'METHOD' => array(array('GET' => false, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
@@ -1117,6 +1109,10 @@ class AppBaseController
             // We ask the model for all the items
             $resultSelect = $this->_model->getRecordsPagedAjax();
         } else {
+            // echo '2';
+            // exit();
+
+
             $setCamposRules = array(
                 'TYPE' => array(array('LIST' => true, 'FORM' => false)),
                 'METHOD' => array(array('GET' => true, 'POST' => false, 'REQUEST' => false, 'FILES' => false)),
@@ -1185,11 +1181,11 @@ class AppBaseController
         // $arrayFields = $this->_fields;
         // $this->_model->setFieldAppliedArray($arrayFields);
         $result = $this->_model->getSeeker();
-        // print_r($this->_params_filter);
+        // print_r($this->_search_filters);
         // exit();
 
-        $table_name             = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
-        $table_fields             = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
+        $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
+        $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
         $action = $this->_action;
         require_once($this->getView());
@@ -1226,10 +1222,6 @@ class AppBaseController
 
         $resultDelete = $this->_model->getDelete01();
 
-        // if($this->_save_data_on_file==true){
-        //     $this->_model->getMakeFile();
-        // }
-
         $action = $this->_action;
         require_once($this->getView());
     }
@@ -1251,6 +1243,27 @@ class AppBaseController
      * Note: list, treat a list of record sets but filtered and paged
      */
     public function filterPaged()
+    {
+        $filterPagedData = $this->getFilterPagedData();
+        $resultFilter = $filterPagedData['data'];
+        $pagerActive = $filterPagedData['pagerActive'];
+        $pagerType = $filterPagedData['pagerType'];
+        $pagerUrl = $filterPagedData['pagerUrl'];
+        $pagerPage = $filterPagedData['pagerPage'];
+        $pagerQuantity = $filterPagedData['pagerQuantity'];
+        $pagerPropagate = $filterPagedData['pagerPropagate'];
+        $table_name = $filterPagedData['tableName'];
+        $table_fields = $filterPagedData['tableFields'];
+
+        $action = $this->_action;
+        require_once($this->getView());
+    }
+
+    /**
+     * Obtain filtered and paged records without rendering the API view.
+     * When no request is supplied, the existing API contract continues to use $_GET.
+     */
+    public function getFilterPagedData($request = null)
     {
         $this->setPager(true);
         $setCamposRules = array(
@@ -1285,6 +1298,7 @@ class AppBaseController
             $pagerQuantity = $this->_pager_quantity;
             $pagerPropagate = $this->_pager_propagate;
 
+            $this->_model->setPagerType($pagerType);
             $this->_model->setPager($pagerActive);
             $this->_model->setPagerUrl($pagerUrl);
             $this->_model->setPagerPage($pagerPage);
@@ -1292,13 +1306,23 @@ class AppBaseController
             // $this->_model->setPagerPropagate($pagerPropagate);
         }
 
-        $resultFilter = $this->_model->getFilterPaged();
+        $resultFilter = $this->_model->getFilterPaged($request);
 
         $table_name = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_alternatename'];
         $table_fields = $this->_estructuraBbdd[$this->_database][$this->_prefix . $this->_table]['GLOBAL_data'];
 
-        $action = $this->_action;
-        require_once($this->getView());
+        return array(
+            'data' => $resultFilter,
+            'total' => $this->_model->getTotalRecords(),
+            'pagerActive' => $pagerActive,
+            'pagerType' => $pagerType,
+            'pagerUrl' => $pagerUrl,
+            'pagerPage' => $pagerPage,
+            'pagerQuantity' => $pagerQuantity,
+            'pagerPropagate' => $pagerPropagate,
+            'tableName' => $table_name,
+            'tableFields' => $table_fields
+        );
     }
     /*
      * Injection paged
