@@ -1,8 +1,42 @@
-# Node artifact files
-node_modules/
-dist/
-.env
+# Applications
+*.app
+*.exe
+*.war
+
+# Large media files
+*.mp4
+*.tiff
+*.avi
+*.flv
+*.mov
+*.wmv
+*.zip
+
+*.htaccess
+_MANAGEMENT/
 MATERIAL/
-www/material/
+BBDD/
+html/database_backups/
+html/DOWNLOAD/
+html/ERRORES/
+html/composer.json
+html/composer.lock
+html/composer.phar
+html/material/
+html/framework/_common/Class.Config.php
+# html/framework/_lib/handler/log/
+html/framework/_lib/ztester/database/
+html/framework/_lib_full/
+html/framework/_lib/geo_ip/
+html/framework/_lib/trigger/trigger_sql.xml
+html/framework/_lib/database/structure/data.inc
+html/framework/_view/menu.inc
+html/js/fullcalendar-5.8.0/
+html/client_secret_*
+html/google_client/
+
+# Administrative files and secret files
 *.bak
 *.todo
+*.pem
+*.conf
