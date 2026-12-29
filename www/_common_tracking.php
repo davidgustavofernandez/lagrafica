@@ -41,9 +41,13 @@ $__cookie->setDomain(CONFIG_HOST);
 $__cookie->setSecure(COOKIE_SECURE);
 $__cookie->setName(COOKIE_NAME);
 
-if($__cookie->ifExist() === true)
+$tracking_cookie_exists = $__cookie->ifExist() === true;
+$colection = $tracking_cookie_exists ? $__cookie->getCookie() : null;
+
+if(is_array($colection) && isset($colection[0]) && is_array($colection[0])
+  && isset($colection[0]['cookie_token']) && is_string($colection[0]['cookie_token'])
+  && trim($colection[0]['cookie_token']) !== '')
 {
-  $colection = $__cookie->getCookie(COOKIE_NAME);
   $cookie_token = $colection[0]['cookie_token'];
   
   // We ask if the id_user was saved in the Cookie, if so, we use it only to insert it in the records
@@ -59,6 +63,10 @@ if($__cookie->ifExist() === true)
 }
 else
 {
+  if($tracking_cookie_exists)
+  {
+    $__cookie->setDelete();
+  }
   $__cookie->setValue($cookie_data);
   $__cookie->setIni();
 }
