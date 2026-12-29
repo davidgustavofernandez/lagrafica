@@ -16,24 +16,24 @@
 _MANAGEMENT/
 MATERIAL/
 BBDD/
-html/database_backups/
-html/DOWNLOAD/
-html/ERRORES/
-html/composer.json
-html/composer.lock
-html/composer.phar
-html/material/
-html/framework/_common/Class.Config.php
-# html/framework/_lib/handler/log/
-html/framework/_lib/ztester/database/
-html/framework/_lib_full/
-html/framework/_lib/geo_ip/
-html/framework/_lib/trigger/trigger_sql.xml
-html/framework/_lib/database/structure/data.inc
-html/framework/_view/menu.inc
-html/js/fullcalendar-5.8.0/
-html/client_secret_*
-html/google_client/
+www/database_backups/
+www/DOWNLOAD/
+www/ERRORES/
+www/composer.json
+www/composer.lock
+www/composer.phar
+www/material/
+www/framework/_common/Class.Config.php
+# www/framework/_lib/handler/log/
+www/framework/_lib/ztester/database/
+www/framework/_lib_full/
+www/framework/_lib/geo_ip/
+www/framework/_lib/trigger/trigger_sql.xml
+www/framework/_lib/database/structure/data.inc
+www/framework/_view/menu.inc
+www/js/fullcalendar-5.8.0/
+www/client_secret_*
+www/google_client/
 
 # Administrative files and secret files
 *.bak
