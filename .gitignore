@@ -24,7 +24,7 @@ www/composer.lock
 www/composer.phar
 www/material/
 www/framework/_common/Class.Config.php
-# www/framework/_lib/handler/log/
+www/framework/_lib/handler/log/
 www/framework/_lib/ztester/database/
 www/framework/_lib_full/
 www/framework/_lib/geo_ip/
