@@ -178,6 +178,91 @@ $data_hero = $_f->getArrayOnArrayByIndice($static_sections_heros_array, 'id_sect
 <!-- Bx Slider -->
 <link rel="stylesheet" type="text/css" href="<?php echo CONFIG_HOST_NAME_FRONTEND; ?>assets/lib/bxslider/4.2.12/jquery.bxslider.css">
 
+<style>
+/* .quizell-resultPage-main .item-1, .quizell-resultPage-main .item-2 {
+    display: none
+}
+.quizell-resultPage-main .item-o p {
+    display: none
+}
+
+.quizell-resultPage-main div.w-full {
+    overflow-y: hidden!important;
+}
+
+.quizell-resultPage-main div p, .quizell-resultPage-main div button {
+    display: none
+}
+
+.quizell-resultPage-main div img {
+    width: 255px !important;
+    height: 255px !important;
+} */
+</style>
+<style>
+#preview div.w-1\/2:first-child {
+    display: none
+}
+
+#preview div.w-1\/2 .px-3 {
+    display: none
+}
+
+#preview div.w-1\/2 .flex-1 .flex-1{
+    display: none
+}
+
+#preview div.w-1\/2 .flex-1 .mt-auto div:first-child{
+    display: none
+}
+
+</style>
+
+<style>
+    .quizell-resultPage-main .item-6 #preview div.w-1\/2:first-child {
+        display: none;
+    }
+    .quizell-resultPage-main .item-6 #preview div.w-1\/2 .px-3 p {
+        display: none;
+    }
+    .quizell-resultPage-main .item-6 #preview .w-full.m-0.p-0.flex.flex-wrap {
+        height: auto !important;
+    }
+    .quizell-resultPage-main .item-6 #preview div.w-1\/2 div.flex.flex-col.justify-between.flex-1 {
+        flex: 0;
+    }
+    .quizell-resultPage-main .item-6 #preview div.w-1\/2 div.flex.flex-col.justify-between.flex-1 .flex-1 {
+        display: none;
+    }
+</style>
+
+
+<style>
+    .quizell-resultPage-main .item-6{
+        padding-left: 30px;
+    }
+    .quizell-resultPage-main .item-6 #preview div.w-1\/2:first-child {
+        display: none;
+    }
+    .quizell-resultPage-main .item-6 #preview div.w-1\/2 .px-3 p {
+        display: none;
+    }
+    .quizell-resultPage-main .item-6 #preview .w-full.m-0.p-0.flex.flex-wrap {
+        height: auto !important;
+    }
+    .quizell-resultPage-main .item-6 #preview div.w-1\/2 div.flex.flex-col.justify-between.flex-1 {
+        flex: 0;
+    }
+    .quizell-resultPage-main .item-6 #preview div.w-1\/2 div.flex.flex-col.justify-between.flex-1 .flex-1 {
+        display: none;
+    }
+
+    .quizell-resultPage-main .item-6 #preview div.VueCarousel-inner div.w-full.m-0.p-0.flex.flex-wrap {
+        display: none;
+    }
+    
+</style>
+
 </head>
 
 <body>
